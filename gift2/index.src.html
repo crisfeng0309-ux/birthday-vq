@@ -152,6 +152,64 @@ main{position:relative;z-index:4;height:100%}
 }
 
 /* ============================================================
+   2.6 玉桂狗（抠好的透明 PNG，当贴纸用）
+   ============================================================ */
+.cute{position:absolute;pointer-events:none;z-index:6}
+.cute img{
+  display:block;width:100%;height:auto;
+  filter:drop-shadow(0 10px 26px rgba(110,160,215,.30)) drop-shadow(0 2px 6px rgba(0,0,0,.42));
+}
+/* 第一屏：底下中间挥手那只 */
+.cute.s1{
+  left:50%;transform:translateX(-50%);
+  bottom:5.5%;
+  width:clamp(66px,7.4vw,104px);
+  cursor:pointer;pointer-events:auto;
+  -webkit-tap-highlight-color:transparent;
+}
+.cute.s1 img{animation:cuteBob 7.5s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes cuteBob{
+  0%,100%{transform:rotate(3.5deg) translateY(0)}
+  50%{transform:rotate(-2.5deg) translateY(-9px)}
+}
+.cute.s1 img.hop{animation:hop .68s cubic-bezier(.2,.8,.3,1)}
+@keyframes hop{
+  0%{transform:translateY(0) scale(1)}
+  26%{transform:translateY(-18px) scale(1.05) rotate(-4deg)}
+  56%{transform:translateY(0) scale(.97) rotate(2deg)}
+  76%{transform:translateY(-7px) scale(1.01)}
+  100%{transform:translateY(0) scale(1)}
+}
+/* 第二屏：右上角偷笑那只（跟着第二屏一起出现）
+   挂在 #s2（fixed inset:0）上，用 calc(50% + …) 贴着中间那列浮，
+   这样手机和桌面都在数字右边，不会跑到屏幕角落去 */
+.cute.s2{
+  left:calc(50% + min(212px, 25vw));
+  top:13%;
+  width:clamp(50px,5.4vw,78px);
+  opacity:0;transform:rotate(8deg) scale(.92);
+  transition:opacity 1s ease 1s, transform 1.2s var(--ease) 1s;
+}
+body.on20 .cute.s2{opacity:1;transform:rotate(8deg) scale(1)}
+.cute.s2 img{animation:cuteTilt 8.5s ease-in-out 2s infinite}
+@keyframes cuteTilt{
+  0%,100%{transform:rotate(0deg)}
+  50%{transform:rotate(-5deg)}
+}
+/* 拍立得角上那张小贴纸（贴在横的那张左下角，别挡住人） */
+.shot .sticker{
+  position:absolute;left:-7%;bottom:2%;
+  width:36%;height:auto;
+  transform:rotate(-11deg);
+  filter:drop-shadow(0 8px 16px rgba(0,0,0,.5));
+}
+@media (max-width:819px){
+  .cute.s1{width:72px;bottom:4.5%}
+  .cute.s2{top:12%;width:52px;left:calc(50% + min(150px, 28vw))}
+  .shot .sticker{width:42%;left:-9%}
+}
+
+/* ============================================================
    3. 第一屏 · 开场
    ============================================================ */
 #s1{
@@ -409,12 +467,13 @@ body.on20 #s2 .stage{transform:none}
 <!-- 两张照片 -->
 <div class="shots" id="shots" aria-hidden="true">
   <figure class="shot a"><img src="__PHOTO_A__" alt=""></figure>
-  <figure class="shot b"><img src="__PHOTO_B__" alt=""></figure>
+  <figure class="shot b"><img src="__PHOTO_B__" alt=""><img class="sticker" src="__CUTE_3__" alt=""></figure>
 </div>
 
 <main>
   <!-- ================= 第一屏 · 开场 ================= -->
   <section class="screen" id="s1" aria-label="开场">
+    <div class="cute s1" id="pup1"><img src="__CUTE_1__" alt=""></div>
     <div class="stage">
       <svg class="orn fi d1" viewBox="0 0 100 100" aria-hidden="true">
         <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
@@ -442,6 +501,7 @@ body.on20 #s2 .stage{transform:none}
 
   <!-- ================= 第二屏 · 二十岁 ================= -->
   <section class="screen" id="s2" aria-label="二十岁" aria-hidden="true">
+    <div class="cute s2"><img src="__CUTE_2__" alt=""></div>
     <div class="stage">
       <p class="date">2026 · 11 · 27</p>
       <div class="num">20</div>
@@ -938,6 +998,19 @@ sndBtn.addEventListener("click", () => {
   sndBtn.setAttribute("aria-label", muted ? "打开声音" : "关闭声音");
   if (!muted) Sound.start();
 });
+
+/* 戳一下右下角那只玉桂狗，它会跳一下 */
+const pup1 = $("#pup1");
+if (pup1) {
+  pup1.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const img = pup1.querySelector("img");
+    if (!img) return;
+    img.classList.remove("hop");
+    void img.offsetWidth;          /* 强制重排，让动画能重放 */
+    img.classList.add("hop");
+  });
+}
 
 /* 键盘：回车/空格推开，Esc 回开头 */
 window.addEventListener("keydown", (e) => {

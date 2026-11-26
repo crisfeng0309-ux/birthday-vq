@@ -1,28 +1,35 @@
-"""把两张照片内联进页面，产出单文件 dist/生日快乐VQ.html。
+"""把两张照片 + 三张玉桂狗贴纸内联进页面，产出单文件。
 
-源文件是 index.src.html（里面有 __PHOTO_A__ / __PHOTO_B__ 两个占位符），
-这样源码保持可读，构建产物是一个零外部依赖的 HTML。
+源文件 index.src.html 里用占位符（__PHOTO_A__ / __CUTE_1__ …），
+构建时替换成 base64，成品零外部依赖。
+
+用法：
+    python build.py                     # → ../dist/生日快乐VQ.html
+    python build.py --out index.html    # 指定输出（仓库里用这个）
 """
 import base64
 import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SITE = os.path.dirname(HERE)                       # birthday-site/
+SITE = os.path.dirname(HERE)
 SRC = os.path.join(HERE, "index.src.html")
 ASSETS = os.path.join(HERE, "assets")
 DEFAULT_OUT = os.path.join(SITE, "dist", "生日快乐VQ.html")
 
-PHOTOS = {
-    "__PHOTO_A__": "photo-a.jpg",                  # 银杏树下的她（竖）
-    "__PHOTO_B__": "photo-b.jpg",                  # 拍立得和狗狗（横）
-}
+# 占位符 -> (文件名, mime)
+ASSET_MAP = [
+    ("__PHOTO_A__", "photo-a.jpg", "image/jpeg"),   # 银杏树下的她（竖）
+    ("__PHOTO_B__", "photo-b.jpg", "image/jpeg"),   # 拍立得和狗狗（横）
+    ("__CUTE_1__", "cinnamo-1.png", "image/png"),   # 挥手
+    ("__CUTE_2__", "cinnamo-2.png", "image/png"),   # 眯眼偷笑
+    ("__CUTE_3__", "cinnamo-3.png", "image/png"),   # 招手（拍立得上的贴纸）
+]
 
 
-def data_uri(name):
-    path = os.path.join(ASSETS, name)
-    raw = open(path, "rb").read()
-    return f"data:image/jpeg;base64,{base64.b64encode(raw).decode('ascii')}", len(raw)
+def data_uri(name, mime):
+    raw = open(os.path.join(ASSETS, name), "rb").read()
+    return f"data:{mime};base64,{base64.b64encode(raw).decode('ascii')}", len(raw)
 
 
 def main():
@@ -34,19 +41,20 @@ def main():
 
     html = open(SRC, encoding="utf-8").read()
     total = 0
-    for token, name in PHOTOS.items():
+    for token, name, mime in ASSET_MAP:
         if html.count(token) != 1:
             sys.exit(f"[FAIL] {token} 出现 {html.count(token)} 次，应该正好 1 次")
-        uri, size = data_uri(name)
+        uri, size = data_uri(name, mime)
         total += size
         html = html.replace(token, uri)
 
-    if "__PHOTO_" in html:
-        sys.exit("[FAIL] 还有没替换的占位符")
+    left = [t for t, _, _ in ASSET_MAP if t in html]
+    if left:
+        sys.exit(f"[FAIL] 还有没替换的占位符: {left}")
 
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, "w", encoding="utf-8", newline="\n").write(html)
-    print(f"photos: 2 ({total/1024:.0f} KB raw)")
+    print(f"assets: {len(ASSET_MAP)} ({total/1024:.0f} KB raw)")
     print(f"out:    {out}")
     print(f"size:   {os.path.getsize(out)/1024:.0f} KB")
 

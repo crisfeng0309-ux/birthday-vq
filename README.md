@@ -30,6 +30,7 @@
 - **两屏是一张画布上的两层**：第一屏淡出、第二屏淡入，天空配色一起过渡，所以星星不会跳。
 - **烟花层在文字背后**，炸点自动避开中间文字区；点击监听挂在 `document` 上——canvas 在文字层后面收不到 pointer 事件，这点踩过坑。
 - **照片是拍立得**：CSS 画相纸（白边 + 下缘留白 + 投影），照片本身按长边 1200px / q84 处理过，EXIF（含定位）已丢。
+- **玉桂狗是抠好的透明 PNG**：`gift2/cutout.py` 用「逐行取边缘背景色 + 从四边泛洪」把浅蓝底抠掉，只从画布四边泛洪所以角色内部的白色不会误杀；再收 1px + 羽化去彩边，顺手丢掉孤立小碎块。三只分别用在：开场底部（可点击，会跳一下）、二十岁页「20」右侧、横版拍立得角上的小贴纸。
 - **降级安全**：入场动画的「透明」初态只写在 `prefers-reduced-motion: no-preference` 里，默认可见——任何不跑动画的环境（打印、截图、老 WebView）都不会白屏。
 - 尊重 `prefers-reduced-motion`；`margin:auto` 居中，小屏放不下能滚动而不是被裁掉。
 
@@ -62,3 +63,5 @@ $py = "C:\Users\ni\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\pyt
 ## 许可
 
 MIT。`The world's mine oyster` 出自莎士比亚《温莎的风流娘儿们》。
+
+玉桂狗（Cinnamoroll）是 Sanrio 的角色，这里只作为私人礼物的装饰素材，未用于任何分发或商业用途。**这个仓库如果公开，照片和角色素材都会跟着公开**——建议保持 private。

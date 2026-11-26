@@ -29,7 +29,8 @@ check("名字与日期", "VQ" in html and "2026 · 11 · 27" in html and "2006" 
 check("六行祝福", html.count("--i:") == 6, html.count("--i:"))
 check("20 字样", '<div class="num">20</div>' in html)
 check("两张照片已内联", html.count("data:image/jpeg;base64,") == 2, html.count("data:image/jpeg;base64,"))
-check("没有残留占位符", "__PHOTO_" not in html)
+check("三张玉桂狗已内联", html.count("data:image/png;base64,") == 3, html.count("data:image/png;base64,"))
+check("没有残留占位符", "__PHOTO_" not in html and "__CUTE_" not in html)
 check("照片在 DOM 里", html.count('class="shot a"') == 1 and html.count('class="shot b"') == 1,
       f'{html.count(chr(34)+"shot a"+chr(34))}/{html.count(chr(34)+"shot b"+chr(34))}')
 check("无外部请求", not re.search(r'(src|href)="https?://', html))
