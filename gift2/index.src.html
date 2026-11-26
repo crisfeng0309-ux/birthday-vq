@@ -23,6 +23,9 @@
   --sans:"PingFang SC","Hiragino Sans GB","Yuanti SC","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;
   --kai:"Kaiti SC","STKaiti","KaiTi","楷体","Songti SC",serif;
   --ease:cubic-bezier(.16,1,.3,1);
+  --cute-1:url("__CUTE_1__");
+  --cute-2:url("__CUTE_2__");
+  --cute-3:url("__CUTE_3__");
 }
 
 *,*::before,*::after{box-sizing:border-box}
@@ -118,13 +121,13 @@ main{position:relative;z-index:4;height:100%}
 /* 相纸下缘留白，拍立得的味道 */
 .shot::after{content:"";display:block;height:20px}
 .shot.a{
-  left:6.5%;bottom:15%;
-  width:clamp(118px,10.5vw,164px);
+  left:6%;bottom:14%;
+  width:clamp(146px,12.6vw,206px);
   animation:floatA 11s ease-in-out infinite;
 }
 .shot.b{
-  right:6.5%;bottom:19%;
-  width:clamp(138px,12.5vw,192px);
+  right:6%;bottom:17%;
+  width:clamp(176px,15vw,248px);
   animation:floatB 13s ease-in-out infinite;
 }
 @keyframes floatA{
@@ -139,24 +142,30 @@ main{position:relative;z-index:4;height:100%}
 /* 桌面上进了第二屏：照片退到角落、变淡，把画面让给字和烟花 */
 @media (min-width:820px){
   .shot{transition:left 1.3s var(--ease),bottom 1.3s var(--ease),width 1.3s var(--ease)}
-  body.on20 .shots{opacity:.40}
-  body.on20 .shot.a{left:3.5%;bottom:8%;width:clamp(94px,7.6vw,124px)}
-  body.on20 .shot.b{right:3.5%;bottom:10%;width:clamp(108px,9vw,142px)}
+  body.on20 .shots{opacity:.46}
+  body.on20 .shot.a{left:3.2%;bottom:7%;width:clamp(118px,9.2vw,152px)}
+  body.on20 .shot.b{right:3.2%;bottom:9%;width:clamp(132px,10.4vw,172px)}
 }
 /* 手机上第二屏：只留右下角那张，缩到很小、压暗，不挤按钮 */
 @media (max-width:819px){
   .shot{transition:left 1.3s var(--ease),bottom 1.3s var(--ease),width 1.3s var(--ease),opacity 1.1s var(--ease)}
-  .shot.a{left:5%;bottom:8.5%;width:94px}
+  .shot.a{left:5%;bottom:8%;width:112px}
   .shot.b{display:none}
-  body.on20 .shot.a{left:4.5%;bottom:2.4%;width:66px;opacity:.5}
+  body.on20 .shot.a{left:3%;bottom:1.2%;width:62px;opacity:.5}
 }
 
 /* ============================================================
    2.6 玉桂狗（抠好的透明 PNG，当贴纸用）
    ============================================================ */
 .cute{position:absolute;pointer-events:none;z-index:6}
-.cute img{
-  display:block;width:100%;height:auto;
+.art{
+  display:block;width:100%;
+  background-repeat:no-repeat;background-position:center;background-size:contain;
+}
+.art-1{background-image:var(--cute-1);aspect-ratio:360/234}
+.art-2{background-image:var(--cute-2);aspect-ratio:360/210}
+.art-3{background-image:var(--cute-3);aspect-ratio:360/220}
+.cute .art{
   filter:drop-shadow(0 10px 26px rgba(110,160,215,.30)) drop-shadow(0 2px 6px rgba(0,0,0,.42));
 }
 /* 第一屏：底下中间挥手那只 */
@@ -167,12 +176,12 @@ main{position:relative;z-index:4;height:100%}
   cursor:pointer;pointer-events:auto;
   -webkit-tap-highlight-color:transparent;
 }
-.cute.s1 img{animation:cuteBob 7.5s ease-in-out infinite;transform-origin:50% 90%}
+.cute.s1 .art{animation:cuteBob 7.5s ease-in-out infinite;transform-origin:50% 90%}
 @keyframes cuteBob{
   0%,100%{transform:rotate(3.5deg) translateY(0)}
   50%{transform:rotate(-2.5deg) translateY(-9px)}
 }
-.cute.s1 img.hop{animation:hop .68s cubic-bezier(.2,.8,.3,1)}
+.cute.s1 .art.hop{animation:hop .68s cubic-bezier(.2,.8,.3,1)}
 @keyframes hop{
   0%{transform:translateY(0) scale(1)}
   26%{transform:translateY(-18px) scale(1.05) rotate(-4deg)}
@@ -191,7 +200,7 @@ main{position:relative;z-index:4;height:100%}
   transition:opacity 1s ease 1s, transform 1.2s var(--ease) 1s;
 }
 body.on20 .cute.s2{opacity:1;transform:rotate(8deg) scale(1)}
-.cute.s2 img{animation:cuteTilt 8.5s ease-in-out 2s infinite}
+.cute.s2 .art{animation:cuteTilt 8.5s ease-in-out 2s infinite}
 @keyframes cuteTilt{
   0%,100%{transform:rotate(0deg)}
   50%{transform:rotate(-5deg)}
@@ -199,7 +208,7 @@ body.on20 .cute.s2{opacity:1;transform:rotate(8deg) scale(1)}
 /* 拍立得角上那张小贴纸（贴在横的那张左下角，别挡住人） */
 .shot .sticker{
   position:absolute;left:-7%;bottom:2%;
-  width:36%;height:auto;
+  width:36%;
   transform:rotate(-11deg);
   filter:drop-shadow(0 8px 16px rgba(0,0,0,.5));
 }
@@ -207,6 +216,72 @@ body.on20 .cute.s2{opacity:1;transform:rotate(8deg) scale(1)}
   .cute.s1{width:72px;bottom:4.5%}
   .cute.s2{top:12%;width:52px;left:calc(50% + min(150px, 28vw))}
   .shot .sticker{width:42%;left:-9%}
+}
+
+/* 开场再补两只，屏幕别太空 */
+.cute.p1{right:7%;top:12%;width:clamp(54px,6vw,84px);opacity:.9;transform:scaleX(-1)}
+.cute.p1 .art{animation:cuteBob 9s ease-in-out infinite .8s}
+.cute.p2{left:6%;top:40%;width:clamp(44px,5vw,68px);opacity:.72}
+.cute.p2 .art{animation:cuteTilt 9.5s ease-in-out infinite}
+@media (max-width:819px){
+  .cute.p1{right:5%;top:auto;bottom:14%;width:56px}
+  .cute.p2{left:4%;top:28%;width:50px;opacity:.68}
+}
+
+/* ============================================================
+   2.7 生日元素：气球 / 彩纸 / 蛋糕
+   ============================================================ */
+.balloons,.confetti{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+
+.bl{
+  position:absolute;width:40px;height:50px;
+  border-radius:50% 50% 47% 47%/56% 56% 44% 44%;
+  background:
+    radial-gradient(circle at 34% 26%, rgba(255,255,255,.5) 0 9%, rgba(255,255,255,0) 40%),
+    radial-gradient(circle at 44% 38%, var(--b1) 0%, var(--b2) 62%, var(--b3) 100%);
+  box-shadow:inset -5px -7px 14px rgba(0,0,0,.16), 0 12px 26px rgba(0,0,0,.26);
+  animation:blFloat 8.5s ease-in-out infinite;
+  transition:opacity 1s ease;
+}
+.bl::after{
+  content:"";position:absolute;left:50%;top:100%;width:1px;height:36px;
+  background:linear-gradient(rgba(255,255,255,.4), rgba(255,255,255,0));
+}
+@keyframes blFloat{
+  0%,100%{transform:translateY(0) rotate(-3deg)}
+  50%{transform:translateY(-16px) rotate(3deg)}
+}
+.bl.rose{--b1:#FFE6F0;--b2:#FFAFCC;--b3:#D9739C}
+.bl.gold{--b1:#FFF1D6;--b2:#F7D9A6;--b3:#D9A45E}
+.bl.ice{--b1:#E6F6FF;--b2:#A9DDF8;--b3:#6FAFD0}
+.bl.violet{--b1:#F0EAFF;--b2:#C9B8FF;--b3:#8E76C9}
+body.on20 .bl.s1{opacity:0}
+.bl.s2{opacity:0}
+body.on20 .bl.s2{opacity:1}
+
+.confetti{opacity:0;transition:opacity 1.2s ease .5s}
+body.on20 .confetti{opacity:1}
+.confetti i{
+  position:absolute;top:0;border-radius:1px;opacity:.85;
+  animation-name:cfFall;animation-timing-function:linear;animation-iteration-count:infinite;
+  will-change:transform;
+}
+@keyframes cfFall{
+  0%{transform:translate3d(0,-12vh,0) rotate(0deg)}
+  100%{transform:translate3d(var(--dx,0px),112vh,0) rotate(720deg)}
+}
+@media (max-width:819px){
+  .hide-sm{display:none}
+}
+
+.cakewrap{margin-top:24px;width:clamp(74px,9.2vw,102px);opacity:0;transform:translateY(10px)}
+body.on20 .cakewrap{animation:wordIn 1.1s var(--ease) 2s forwards}
+.cake{display:block;width:100%;height:auto;filter:drop-shadow(0 14px 28px rgba(255,170,120,.2))}
+.cake .flame{transform-origin:50% 100%;animation:flame 1.4s ease-in-out infinite alternate}
+.cake .flame2{animation-delay:-.65s}
+@keyframes flame{
+  0%{transform:scale(.9) translateY(1px);opacity:.82}
+  100%{transform:scale(1.08) translateY(-1.5px);opacity:1}
 }
 
 /* ============================================================
@@ -449,6 +524,9 @@ body.on20 #s2 .stage{transform:none}
   *,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;transition-duration:.15s!important}
   .fi,.words li,.sign,.acts{opacity:1!important;transform:none!important;filter:none!important}
   .enter::before,.enter::after,.orn{animation:none!important}
+  /* 无限循环的装饰直接停掉：不然 .001s 的循环会变成频闪 */
+  .bl,.cute .art,.cake .flame,.stack,.shot{animation:none!important}
+  .confetti{display:none!important}
 }
 @media (max-width:390px){
   .words{line-height:2.1}
@@ -464,16 +542,30 @@ body.on20 #s2 .stage{transform:none}
 <canvas id="fw" aria-hidden="true"></canvas>
 <div class="grain" aria-hidden="true"></div>
 
+<!-- 气球（第一屏三只，第二屏两只） -->
+<div class="balloons" aria-hidden="true">
+  <div class="bl rose s1" style="left:8%;top:14%;width:46px;height:57px;animation-delay:-1.2s"></div>
+  <div class="bl ice s1 hide-sm" style="left:21%;top:7%;width:34px;height:43px;animation-delay:-3.4s"></div>
+  <div class="bl gold s1" style="right:15%;top:8%;width:40px;height:50px;animation-delay:-2.1s"></div>
+  <div class="bl violet s2" style="left:7%;top:13%;width:40px;height:50px;animation-delay:-.8s"></div>
+  <div class="bl rose s2 hide-sm" style="right:8%;top:17%;width:34px;height:43px;animation-delay:-4.2s"></div>
+</div>
+
+<!-- 彩纸（第二屏才下） -->
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+
 <!-- 两张照片 -->
 <div class="shots" id="shots" aria-hidden="true">
   <figure class="shot a"><img src="__PHOTO_A__" alt=""></figure>
-  <figure class="shot b"><img src="__PHOTO_B__" alt=""><img class="sticker" src="__CUTE_3__" alt=""></figure>
+  <figure class="shot b"><img src="__PHOTO_B__" alt=""><span class="sticker art art-3"></span></figure>
 </div>
 
 <main>
   <!-- ================= 第一屏 · 开场 ================= -->
   <section class="screen" id="s1" aria-label="开场">
-    <div class="cute s1" id="pup1"><img src="__CUTE_1__" alt=""></div>
+    <div class="cute s1" id="pup1"><span class="art art-1"></span></div>
+    <div class="cute p1"><span class="art art-2"></span></div>
+    <div class="cute p2"><span class="art art-3"></span></div>
     <div class="stage">
       <svg class="orn fi d1" viewBox="0 0 100 100" aria-hidden="true">
         <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
@@ -501,7 +593,7 @@ body.on20 #s2 .stage{transform:none}
 
   <!-- ================= 第二屏 · 二十岁 ================= -->
   <section class="screen" id="s2" aria-label="二十岁" aria-hidden="true">
-    <div class="cute s2"><img src="__CUTE_2__" alt=""></div>
+    <div class="cute s2"><span class="art art-2"></span></div>
     <div class="stage">
       <p class="date">2026 · 11 · 27</p>
       <div class="num">20</div>
@@ -516,6 +608,53 @@ body.on20 #s2 .stage{transform:none}
         <li class="en" style="--i:4">Happy Birthday!</li>
         <li class="en last" style="--i:5">May all good things come to you!</li>
       </ul>
+
+      <div class="cakewrap" aria-hidden="true">
+        <svg class="cake" viewBox="0 0 120 118">
+          <defs>
+            <linearGradient id="ckBody" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFF8EC"/>
+              <stop offset="100%" stop-color="#EFCFA4"/>
+            </linearGradient>
+            <linearGradient id="ckFrost" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFF0F7"/>
+              <stop offset="100%" stop-color="#FFC0D6"/>
+            </linearGradient>
+            <linearGradient id="ckCandle" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFEAF3"/>
+              <stop offset="100%" stop-color="#FFAFCB"/>
+            </linearGradient>
+            <radialGradient id="ckFlame" cx="50%" cy="64%" r="62%">
+              <stop offset="0%" stop-color="#FFFCE8"/>
+              <stop offset="46%" stop-color="#FFD97A"/>
+              <stop offset="100%" stop-color="#FF9A3C" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <ellipse cx="60" cy="110" rx="48" ry="6.5" fill="#FFFFFF" opacity=".13"/>
+
+          <rect x="20" y="74" width="80" height="28" rx="9" fill="url(#ckBody)"/>
+          <path d="M20 76 q8 10 16 0 q8 10 16 0 q8 10 16 0 q8 10 16 0 q8 10 16 0 L100 71 L20 71 Z"
+                fill="url(#ckFrost)"/>
+          <rect x="36" y="50" width="48" height="26" rx="8" fill="url(#ckBody)"/>
+          <path d="M36 52 q8 9 16 0 q8 9 16 0 q8 9 16 0 L84 47 L36 47 Z" fill="url(#ckFrost)"/>
+
+          <rect x="50.6" y="31" width="4.6" height="19" rx="2.2" fill="url(#ckCandle)"/>
+          <rect x="64.8" y="31" width="4.6" height="19" rx="2.2" fill="url(#ckCandle)"/>
+
+          <ellipse class="flame" cx="52.9" cy="24" rx="3.6" ry="5.6" fill="url(#ckFlame)"/>
+          <ellipse class="flame flame2" cx="67.1" cy="24" rx="3.6" ry="5.6" fill="url(#ckFlame)"/>
+
+          <g opacity=".85">
+            <circle cx="33" cy="88" r="2" fill="#FFC7DA"/>
+            <circle cx="47" cy="92" r="1.7" fill="#A9DDF8"/>
+            <circle cx="75" cy="87" r="2" fill="#F7D9A6"/>
+            <circle cx="89" cy="93" r="1.7" fill="#C9B8FF"/>
+            <circle cx="46" cy="61" r="1.6" fill="#FFC7DA"/>
+            <circle cx="73" cy="65" r="1.6" fill="#A9DDF8"/>
+          </g>
+        </svg>
+      </div>
 
       <p class="sign">—— 爱你的ff</p>
 
@@ -538,6 +677,7 @@ body.on20 #s2 .stage{transform:none}
 const $ = (s) => document.querySelector(s);
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const rand = (a, b) => a + Math.random() * (b - a);
+const pick = (arr) => arr[(Math.random() * arr.length) | 0];
 const TAU = Math.PI * 2;
 const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const COARSE = window.matchMedia("(pointer: coarse)").matches;
@@ -1004,7 +1144,7 @@ const pup1 = $("#pup1");
 if (pup1) {
   pup1.addEventListener("click", (e) => {
     e.stopPropagation();
-    const img = pup1.querySelector("img");
+    const img = pup1.querySelector(".art");
     if (!img) return;
     img.classList.remove("hop");
     void img.offsetWidth;          /* 强制重排，让动画能重放 */
@@ -1038,6 +1178,7 @@ if (!COARSE && !REDUCED) {
   }, 60);
 }
 
+
 /* ============================================================
    6. 启动
    ============================================================ */
@@ -1051,6 +1192,28 @@ document.addEventListener("visibilitychange", () => {
   if (document.hidden) { lastT = 0; }
 });
 requestAnimationFrame(loop);
+
+/* 彩纸：只在第二屏落，位置/速度/颜色随机 */
+(function buildConfetti() {
+  const box = $("#confetti");
+  if (!box) return;
+  const colors = ["#FFD9A8", "#FFB3CB", "#A9DDF8", "#C9B8FF", "#FFF3DC", "#FFC98A"];
+  const n = W < 640 ? 12 : 20;
+  let html = "";
+  for (let i = 0; i < n; i++) {
+    const left = rand(1, 98).toFixed(1);
+    const w = rand(4, 8).toFixed(1);
+    const h = rand(7, 13).toFixed(1);
+    const dur = rand(9, 17).toFixed(1);
+    const delay = rand(-15, 0).toFixed(1);
+    const dx = rand(-26, 26).toFixed(0);
+    const op = rand(0.32, 0.78).toFixed(2);
+    html += `<i style="left:${left}%;width:${w}px;height:${h}px;background:${pick(colors)};` +
+            `--dx:${dx}px;animation-duration:${dur}s;animation-delay:${delay}s;opacity:${op}"></i>`;
+  }
+  box.innerHTML = html;
+})();
+
 </script>
 </body>
 </html>
