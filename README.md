@@ -1,4 +1,4 @@
-# 生日快乐，VQ 🎂
+﻿# 生日快乐，VQ 🎂
 
 两屏的生日礼物网页：一屏星空开场，一屏二十岁祝福配烟花。没有城市、没有收集、没有相册——只有画面本身。
 
@@ -51,7 +51,7 @@ $py = "C:\Users\ni\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\pyt
 | 年份 | `2006`、`第 20 年` |
 | 大数字 | `<div class="num">20</div>` |
 | 祝福语 | `<ul class="words">` 里的 `<li>`（入场延迟按 `--i` 顺延） |
-| 落款 | `—— 爱你的我` |
+| 落款 | `—— 爱你的ff` |
 | 照片 | `gift2/assets/photo-a.jpg`（竖）、`photo-b.jpg`（横），同名替换后重新构建 |
 | 配色 | `:root` 变量；烟花配色在 `PALETTES` 数组 |
 
