@@ -32,7 +32,7 @@ check("六行祝福", html.count("--i:") == 6, html.count("--i:"))
 check("20 字样", '<div class="num">20</div>' in html)
 check("四张照片已内联", html.count("data:image/jpeg;base64,") == 4, html.count("data:image/jpeg;base64,"))
 check("九张卡通素材已内联", html.count("data:image/png;base64,") == 9, html.count("data:image/png;base64,"))
-check("散落贴纸 12 个", html.count('class="dc') == 12, html.count('class="dc'))
+check("散落贴纸 24 个", html.count('class="dc') == 24, html.count('class="dc'))
 check("照片上不再有贴纸", html.count('class="dgo') == 0 and html.count('class="sticker') == 0)
 check("没有残留占位符", "__PHOTO_" not in html and "__CUTE_" not in html)
 check("四张拍立得都在", all(html.count(f'class="shot {c}"') == 1 for c in "abcd"),

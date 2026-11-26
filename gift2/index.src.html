@@ -669,12 +669,18 @@ body.on20 #s2 .stage{transform:none}
     <div class="cute p2"><span class="art art-3"></span></div>
 
     <div class="deco" aria-hidden="true">
-      <span class="dc keep" style="left:29%;top:4%;width:64px;--d:-.5s"><span class="art art-8"></span></span>
-      <span class="dc keep" style="left:43%;top:2%;width:52px;--d:-1.6s"><span class="art art-2"></span></span>
-      <span class="dc" style="right:27%;top:5%;width:58px;--d:-2.4s"><span class="art art-9"></span></span>
+      <span class="dc keep" style="left:29%;top:7%;width:64px;--d:-.5s"><span class="art art-8"></span></span>
+      <span class="dc keep" style="left:43%;top:6%;width:52px;--d:-1.6s"><span class="art art-2"></span></span>
+      <span class="dc" style="right:27%;top:8%;width:58px;--d:-2.4s"><span class="art art-9"></span></span>
       <span class="dc" style="left:22%;bottom:11%;width:60px;--d:-.9s"><span class="art art-5"></span></span>
       <span class="dc" style="right:24%;bottom:11%;width:54px;--d:-3.1s"><span class="art art-7"></span></span>
       <span class="dc" style="right:33%;top:19%;width:46px;--d:-1.9s"><span class="art art-6"></span></span>
+      <span class="dc" style="left:17%;top:8%;width:42px;--d:-4.1s"><span class="art art-9"></span></span>
+      <span class="dc" style="left:26%;top:30%;width:34px;--d:-2.9s"><span class="art art-2"></span></span>
+      <span class="dc" style="right:17%;top:10%;width:40px;--d:-3.6s"><span class="art art-6"></span></span>
+      <span class="dc" style="right:27%;top:32%;width:34px;--d:-1.3s"><span class="art art-5"></span></span>
+      <span class="dc" style="left:20%;bottom:30%;width:38px;--d:-.6s"><span class="art art-7"></span></span>
+      <span class="dc" style="right:21%;bottom:32%;width:36px;--d:-2.2s"><span class="art art-8"></span></span>
     </div>
     <div class="stage">
       <svg class="orn fi d1" viewBox="0 0 100 100" aria-hidden="true">
@@ -712,6 +718,12 @@ body.on20 #s2 .stage{transform:none}
       <span class="dc" style="right:21%;bottom:15%;width:54px;--d:-3s"><span class="art art-6"></span></span>
       <span class="dc" style="right:32%;bottom:26%;width:44px;--d:-1.1s"><span class="art art-7"></span></span>
       <span class="dc" style="left:15%;top:27%;width:46px;--d:-2.7s"><span class="art art-3"></span></span>
+      <span class="dc" style="left:16%;top:20%;width:40px;--d:-1.7s"><span class="art art-5"></span></span>
+      <span class="dc" style="right:16%;top:22%;width:38px;--d:-2.8s"><span class="art art-9"></span></span>
+      <span class="dc" style="left:24%;top:40%;width:30px;--d:-3.9s"><span class="art art-3"></span></span>
+      <span class="dc" style="right:24%;top:42%;width:30px;--d:-.9s"><span class="art art-2"></span></span>
+      <span class="dc" style="left:17%;bottom:24%;width:36px;--d:-2.5s"><span class="art art-6"></span></span>
+      <span class="dc" style="right:18%;bottom:26%;width:34px;--d:-4.4s"><span class="art art-7"></span></span>
     </div>
 
   <div class="head" aria-hidden="true">
@@ -849,13 +861,13 @@ const starCtx = starCv.getContext("2d");
 const fwCv = $("#fw");
 const fwCtx = fwCv.getContext("2d");
 
-let stars = [], dust = [], shoot = null, shootAt = 0;
+let stars = [], dust = [], meteors = [], nextMeteorAt = 0;
 
 function buildStars() {
-  const n = Math.round(clamp((W * H) / 9000, 90, 240));
+  const n = Math.round(clamp((W * H) / 4600, 170, 460));
   stars = [];
   for (let i = 0; i < n; i++) {
-    const bright = Math.random() < 0.06;
+    const bright = Math.random() < 0.05;
     stars.push({
       x: Math.random() * W,
       y: Math.random() * H,
@@ -879,7 +891,7 @@ function buildStars() {
       a: rand(0.06, 0.20)
     });
   }
-  shootAt = performance.now() + rand(2600, 5200);
+  nextMeteorAt = performance.now() + rand(1200, 2600);
 }
 
 function drawStars(t, dt, dustAlpha) {
@@ -929,33 +941,50 @@ function drawStars(t, dt, dustAlpha) {
     }
   }
 
-  /* 偶尔一颗流星 */
+  /* 流星：隔几秒就来一颗，偶尔两颗一起 */
   if (!REDUCED) {
-    if (!shoot && t > shootAt) {
-      const fromX = rand(W * 0.05, W * 0.85);
-      const fromY = rand(-40, H * 0.35);
-      const ang = rand(0.28, 0.62);
-      shoot = { x: fromX, y: fromY, vx: Math.cos(ang) * 0.62, vy: Math.sin(ang) * 0.62, life: 1 };
+    if (t > nextMeteorAt) {
+      const count = Math.random() < 0.28 ? 2 : 1;
+      for (let i = 0; i < count; i++) {
+        const fromLeft = Math.random() < 0.72;
+        meteors.push({
+          x: fromLeft ? rand(-0.12 * W, W * 0.72) : rand(W * 0.28, W * 1.12),
+          y: rand(-0.08 * H, H * 0.42),
+          vx: (fromLeft ? 1 : -1) * rand(0.55, 0.95),
+          vy: rand(0.26, 0.6),
+          life: 1, decay: rand(0.00028, 0.00052),
+          len: rand(150, 320), w: rand(1.1, 2.3)
+        });
+      }
+      nextMeteorAt = t + rand(2300, 4800);
     }
-    if (shoot) {
-      shoot.x += shoot.vx * dt; shoot.y += shoot.vy * dt; shoot.life -= dt * 0.00042;
-      const tail = 132;
-      const g = starCtx.createLinearGradient(shoot.x, shoot.y,
-        shoot.x - shoot.vx * tail, shoot.y - shoot.vy * tail);
-      g.addColorStop(0, `rgba(255,250,240,${0.85 * shoot.life})`);
-      g.addColorStop(0.4, `rgba(255,232,196,${0.3 * shoot.life})`);
-      g.addColorStop(1, "rgba(255,232,196,0)");
+    for (let i = meteors.length - 1; i >= 0; i--) {
+      const m = meteors[i];
+      m.x += m.vx * dt;
+      m.y += m.vy * dt;
+      m.life -= m.decay * dt;
+      if (m.life <= 0 || m.x < -320 || m.x > W + 320 || m.y > H + 220) {
+        meteors.splice(i, 1);
+        continue;
+      }
+      const tailX = m.x - m.vx * m.len;
+      const tailY = m.y - m.vy * m.len;
+      const g = starCtx.createLinearGradient(m.x, m.y, tailX, tailY);
+      g.addColorStop(0, `rgba(255,252,244,${0.95 * m.life})`);
+      g.addColorStop(0.35, `rgba(255,234,200,${0.45 * m.life})`);
+      g.addColorStop(1, "rgba(255,234,200,0)");
       starCtx.strokeStyle = g;
-      starCtx.lineWidth = 1.5;
+      starCtx.lineWidth = m.w;
       starCtx.lineCap = "round";
       starCtx.beginPath();
-      starCtx.moveTo(shoot.x, shoot.y);
-      starCtx.lineTo(shoot.x - shoot.vx * tail, shoot.y - shoot.vy * tail);
+      starCtx.moveTo(m.x, m.y);
+      starCtx.lineTo(tailX, tailY);
       starCtx.stroke();
-      if (shoot.life <= 0 || shoot.y > H + 60 || shoot.x > W + 60) {
-        shoot = null;
-        shootAt = t + rand(5200, 11000);
-      }
+      /* 流星头一点亮 */
+      starCtx.fillStyle = `rgba(255,253,246,${0.9 * m.life})`;
+      starCtx.beginPath();
+      starCtx.arc(m.x, m.y, 1.6, 0, TAU);
+      starCtx.fill();
     }
   }
 }
