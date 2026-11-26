@@ -2,6 +2,5 @@
 照片原图/
 __pycache__/
 *.pyc
-.edgeprofile/
 Thumbs.db
 .DS_Store

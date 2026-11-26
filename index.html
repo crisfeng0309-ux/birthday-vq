@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>生日快乐，VQ 🎂</title>
+<meta name="description" content="给 VQ 的二十岁生日。">
+<meta name="theme-color" content="#070a14">
+<style>
+/* ============================================================
+   0. 变量
+   ============================================================ */
+:root{
+  --ink:#F6EFE2;
+  --ink-dim:rgba(246,239,226,.62);
+  --ink-faint:rgba(246,239,226,.34);
+  --gold:#F7D9A6;
+  --gold-2:#E9B877;
+  --rose:#FFC7DA;
+  --violet:#C9B8FF;
+  --hair:rgba(255,226,186,.34);
+  --serif:"Georgia","Times New Roman","Songti SC","Noto Serif SC",serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Yuanti SC","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;
+  --kai:"Kaiti SC","STKaiti","KaiTi","楷体","Songti SC",serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:#070a14;
+  color:var(--ink);
+  font-family:var(--sans);
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  touch-action:manipulation;
+}
+
+/* ============================================================
+   1. 天空：渐变 + 星空 + 烟花 + 颗粒
+   ============================================================ */
+.sky{
+  position:fixed;inset:0;z-index:0;
+  background:
+    radial-gradient(1200px 780px at 18% 6%, rgba(58,78,158,.42) 0%, rgba(58,78,158,0) 62%),
+    radial-gradient(1000px 720px at 88% 92%, rgba(126,66,132,.34) 0%, rgba(126,66,132,0) 66%),
+    radial-gradient(760px 560px at 76% 16%, rgba(40,96,140,.22) 0%, rgba(40,96,140,0) 70%),
+    linear-gradient(168deg,#060912 0%,#0a1024 42%,#0a0810 100%);
+  transition:background 1.6s var(--ease), filter 1.6s var(--ease);
+}
+body.on20 .sky{
+  background:
+    radial-gradient(1100px 700px at 50% 8%, rgba(96,66,44,.30) 0%, rgba(96,66,44,0) 64%),
+    radial-gradient(900px 700px at 12% 88%, rgba(40,48,110,.26) 0%, rgba(40,48,110,0) 70%),
+    linear-gradient(172deg,#05060c 0%,#0a0910 48%,#0b0806 100%);
+}
+/* 暗角，把视线收到中间 */
+.sky::after{
+  content:"";position:absolute;inset:-10%;
+  background:radial-gradient(58% 52% at 50% 48%, rgba(0,0,0,0) 42%, rgba(0,0,0,.42) 100%);
+  pointer-events:none;
+}
+#stars,#fw{position:fixed;inset:0;width:100%;height:100%;display:block}
+#stars{z-index:1}
+#fw{z-index:2;opacity:0;transition:opacity 1.1s ease}
+body.on20 #fw{opacity:1}
+/* 极淡的胶片颗粒，避免大面积渐变显得干净过头 */
+.grain{
+  position:fixed;inset:0;z-index:3;pointer-events:none;opacity:.055;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='180' height='180' filter='url(%23n)'/></svg>");
+}
+
+/* ============================================================
+   2. 两屏的公共骨架
+   ============================================================ */
+main{position:relative;z-index:4;height:100%}
+.screen{
+  position:fixed;inset:0;
+  display:flex;flex-direction:column;align-items:center;
+  padding:max(30px,env(safe-area-inset-top)) 24px max(30px,env(safe-area-inset-bottom));
+  overflow-y:auto;overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.screen::-webkit-scrollbar{display:none}
+/* margin:auto 是「有空间就居中、没空间就滚动」的关键 */
+.stage{
+  position:relative;width:100%;max-width:640px;margin:auto;
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  flex:0 0 auto;
+}
+
+/* ============================================================
+   3. 第一屏 · 开场
+   ============================================================ */
+#s1{
+  transition:opacity .85s ease, transform 1.05s var(--ease), filter .85s ease;
+}
+body.gone1 #s1{
+  opacity:0;transform:translateY(-18px) scale(.985);filter:blur(6px);
+  pointer-events:none;
+}
+
+.orn{
+  width:52px;height:52px;margin-bottom:34px;color:var(--gold);
+  filter:drop-shadow(0 0 16px rgba(247,217,166,.45));
+  animation:ornPulse 5.5s ease-in-out infinite;
+}
+@keyframes ornPulse{
+  0%,100%{opacity:.72;transform:scale(1) rotate(0deg)}
+  50%{opacity:1;transform:scale(1.06) rotate(6deg)}
+}
+
+.hi{
+  margin:0;
+  font-size:clamp(31px,8.4vw,52px);
+  font-weight:500;
+  letter-spacing:.12em;
+  line-height:1.24;
+  padding-left:.12em; /* 抵消 letter-spacing 造成的视觉偏移 */
+  background:linear-gradient(176deg,#FFFDF8 0%,#FFE9CE 42%,#F3C9D6 78%,#D9C3F5 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 10px 34px rgba(255,214,180,.22)) drop-shadow(0 0 60px rgba(255,196,160,.14));
+}
+.hi .nm{
+  display:inline-block;
+  background:linear-gradient(176deg,#FFE8C0 0%,#F7C9A0 55%,#E9A7C4 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+
+.epi{
+  margin:22px 0 0;
+  font-family:var(--serif);
+  font-size:clamp(9.5px,2.35vw,11.5px);
+  letter-spacing:.42em;
+  padding-left:.42em;
+  color:rgba(246,239,226,.46);
+  text-transform:uppercase;
+}
+
+.hair{
+  width:64px;height:1px;margin:30px 0 26px;
+  background:linear-gradient(90deg,rgba(255,226,186,0),rgba(255,226,186,.7),rgba(255,226,186,0));
+}
+
+.meta{
+  display:flex;align-items:center;justify-content:center;gap:14px;
+  font-size:clamp(11px,2.7vw,12.5px);
+  letter-spacing:.26em;
+  color:rgba(246,239,226,.56);
+}
+.meta i{display:block;width:3px;height:3px;border-radius:50%;background:rgba(255,226,186,.5)}
+
+.enter{
+  position:relative;
+  margin-top:46px;
+  padding:15px 40px 15px 44px;
+  border-radius:999px;
+  border:1px solid rgba(255,226,186,.42);
+  background:linear-gradient(180deg,rgba(255,236,206,.14),rgba(255,236,206,.05));
+  color:#FFF6E6;
+  font-family:var(--sans);
+  font-size:clamp(13px,3.3vw,15px);
+  letter-spacing:.3em;
+  cursor:pointer;
+  overflow:hidden;
+  transition:transform .45s var(--ease), box-shadow .45s var(--ease), background .45s ease, border-color .45s ease;
+  box-shadow:0 10px 34px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.16);
+  -webkit-tap-highlight-color:transparent;
+}
+.enter span{position:relative;z-index:1}
+.enter::before{ /* 缓慢扫过的高光 */
+  content:"";position:absolute;top:0;left:-160%;width:120%;height:100%;
+  background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.30),rgba(255,255,255,0));
+  transform:skewX(-18deg);
+  animation:sheen 5.2s ease-in-out infinite 1.6s;
+}
+@keyframes sheen{0%{left:-160%}46%,100%{left:160%}}
+.enter::after{ /* 呼吸光晕 */
+  content:"";position:absolute;inset:-2px;border-radius:999px;
+  box-shadow:0 0 0 0 rgba(255,214,168,.34);
+  animation:halo 3.6s ease-out infinite;
+}
+@keyframes halo{
+  0%{box-shadow:0 0 0 0 rgba(255,214,168,.30)}
+  70%{box-shadow:0 0 0 22px rgba(255,214,168,0)}
+  100%{box-shadow:0 0 0 0 rgba(255,214,168,0)}
+}
+.enter:hover,.enter:focus-visible{
+  transform:translateY(-2px);
+  border-color:rgba(255,236,206,.7);
+  background:linear-gradient(180deg,rgba(255,240,214,.22),rgba(255,240,214,.08));
+  box-shadow:0 16px 44px rgba(255,196,150,.22), inset 0 1px 0 rgba(255,255,255,.22);
+  outline:none;
+}
+.enter:active{transform:translateY(0) scale(.985)}
+
+.hint{
+  margin:26px 0 0;font-size:clamp(10px,2.4vw,11px);letter-spacing:.2em;
+  color:rgba(246,239,226,.34);
+}
+
+/* 第一屏入场
+   注意：默认状态就是「可见」。只有在系统允许动效时才把初始态设成透明再播，
+   这样任何没跑动画的环境（打印、截图、老旧 WebView）都不会出现空白页。 */
+.fi{opacity:1}
+@keyframes fi{from{opacity:0;transform:translateY(14px);filter:blur(5px)}
+  to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes hiIn{
+  from{opacity:0;transform:translateY(16px) scale(.99);filter:blur(8px);letter-spacing:.34em}
+  to{opacity:1;transform:none;filter:blur(0);letter-spacing:.12em}
+}
+@media (prefers-reduced-motion: no-preference){
+  .fi{opacity:0;animation:fi 1.5s var(--ease) forwards}
+  .fi.d1{animation-delay:.15s}.fi.d2{animation-delay:.5s}
+  .fi.d3{animation-delay:.85s}.fi.d4{animation-delay:1.05s}
+  .fi.d5{animation-delay:1.3s}.fi.d6{animation-delay:1.5s}
+  /* 标题额外做一次「字距收拢」，比纯淡入更贵一点 */
+  .hi.fi{animation-name:hiIn;animation-duration:2.1s}
+}
+
+/* ============================================================
+   4. 第二屏 · 二十岁
+   ============================================================ */
+#s2{opacity:0;pointer-events:none;transition:opacity 1.2s ease}
+body.on20 #s2{opacity:1;pointer-events:auto}
+#s2 .stage{padding:6vh 0}
+
+.date{
+  margin:0;font-size:clamp(10px,2.5vw,11.5px);letter-spacing:.5em;padding-left:.5em;
+  color:rgba(255,226,186,.52);
+  font-family:var(--serif);
+}
+.num{
+  margin:10px 0 0;line-height:.78;
+  font-family:var(--serif);
+  font-size:clamp(104px,27vw,196px);
+  font-weight:400;letter-spacing:-.02em;
+  background:linear-gradient(168deg,#FFF6E2 0%,#F8D9A4 36%,#E9AE68 70%,#C98A46 100%);
+  background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 18px 56px rgba(233,174,104,.26)) drop-shadow(0 0 92px rgba(255,186,116,.20));
+  animation:numSheen 15s ease-in-out infinite;
+}
+@keyframes numSheen{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.htwo{
+  margin:16px 0 0;font-size:clamp(17px,4.3vw,23px);font-weight:600;
+  letter-spacing:.34em;padding-left:.34em;color:#FFF8EC;
+  text-shadow:0 6px 30px rgba(255,196,140,.18);
+}
+.rule{
+  width:88px;height:1px;margin:30px auto 0;
+  background:linear-gradient(90deg,rgba(255,222,170,0),rgba(255,222,170,.68),rgba(255,222,170,0));
+}
+.words{
+  list-style:none;margin:28px 0 0;padding:0;
+  font-family:var(--kai);
+  font-size:clamp(13.5px,3.55vw,17px);
+  line-height:2.32;
+  letter-spacing:.06em;
+  color:rgba(250,245,236,.9);
+  text-shadow:0 2px 18px rgba(0,0,0,.55);
+}
+.words li{opacity:1;transform:none}
+@keyframes wordIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: no-preference){
+  .words li{opacity:0;transform:translateY(12px)}
+  body.on20 .words li{animation:wordIn 1.1s var(--ease) forwards;
+    animation-delay:calc(.9s + var(--i) * .18s)}
+}
+.words .en{font-family:var(--serif);letter-spacing:.1em}
+.words .last{
+  color:rgba(255,231,198,.94);
+  letter-spacing:.06em;
+}
+.sign{
+  margin:36px 0 0;font-size:clamp(10.5px,2.6vw,12px);letter-spacing:.3em;
+  color:rgba(246,239,226,.42);
+}
+.acts{
+  margin-top:38px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;
+}
+@media (prefers-reduced-motion: no-preference){
+  .sign{opacity:0;transform:translateY(10px)}
+  .acts{opacity:0;transform:translateY(12px)}
+  body.on20 .sign{animation:wordIn 1.2s var(--ease) 2.1s forwards}
+  body.on20 .acts{animation:wordIn 1.2s var(--ease) 2.4s forwards}
+}
+.btn{
+  padding:12px 26px;border-radius:999px;cursor:pointer;
+  font-family:var(--sans);font-size:clamp(11.5px,2.9vw,13px);letter-spacing:.14em;
+  color:rgba(255,246,232,.9);
+  background:rgba(255,236,206,.09);
+  border:1px solid rgba(255,224,180,.3);
+  transition:all .35s var(--ease);
+  -webkit-tap-highlight-color:transparent;
+}
+.btn:hover,.btn:focus-visible{
+  background:rgba(255,236,206,.17);border-color:rgba(255,224,180,.62);
+  transform:translateY(-2px);box-shadow:0 12px 30px rgba(255,190,140,.16);outline:none;
+}
+.btn.ghost{background:transparent;border-color:rgba(255,255,255,.16);color:rgba(246,239,226,.6)}
+.btn.ghost:hover{background:rgba(255,255,255,.06);color:rgba(246,239,226,.85);box-shadow:none}
+
+/* 第二屏入场：整块先轻微放大再归位 */
+#s2 .stage{transition:transform 1.6s var(--ease)}
+body.on20 #s2 .stage{transform:none}
+
+/* ============================================================
+   5. 声音开关
+   ============================================================ */
+.sound{
+  position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));
+  z-index:6;width:42px;height:42px;border-radius:50%;
+  display:grid;place-items:center;
+  background:rgba(255,236,206,.06);
+  border:1px solid rgba(255,236,206,.18);
+  color:rgba(246,239,226,.55);
+  cursor:pointer;font-size:15px;line-height:1;
+  transition:all .3s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.sound:hover{background:rgba(255,236,206,.12);color:rgba(246,239,226,.9)}
+
+/* ============================================================
+   6. 无障碍 / 降级
+   ============================================================ */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;transition-duration:.15s!important}
+  .fi,.words li,.sign,.acts{opacity:1!important;transform:none!important;filter:none!important}
+  .enter::before,.enter::after,.orn{animation:none!important}
+}
+@media (max-width:390px){
+  .words{line-height:2.1}
+  .hi{letter-spacing:.09em;padding-left:.09em}
+  @keyframes hiIn{from{opacity:0;filter:blur(8px);letter-spacing:.24em}to{opacity:1;letter-spacing:.09em}}
+}
+</style>
+</head>
+<body>
+
+<div class="sky"></div>
+<canvas id="stars" aria-hidden="true"></canvas>
+<canvas id="fw" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<main>
+  <!-- ================= 第一屏 · 开场 ================= -->
+  <section class="screen" id="s1" aria-label="开场">
+    <div class="stage">
+      <svg class="orn fi d1" viewBox="0 0 100 100" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
+          <path d="M50 6 L50 94 M6 50 L94 50" opacity=".55"/>
+          <path d="M50 24 L50 76 M24 50 L76 50" opacity=".28"/>
+          <path d="M27 27 L73 73 M73 27 L27 73" opacity=".18"/>
+        </g>
+        <circle cx="50" cy="50" r="3.4" fill="currentColor" opacity=".9"/>
+        <circle cx="50" cy="50" r="9" fill="currentColor" opacity=".1"/>
+      </svg>
+
+      <h1 class="hi fi d2">生日快乐，<span class="nm">VQ</span></h1>
+      <p class="epi fi d3">The world&rsquo;s mine oyster</p>
+
+      <div class="hair fi d4"></div>
+
+      <div class="meta fi d5">
+        <span>2006</span><i></i><span>至今</span><i></i><span>第 20 年</span>
+      </div>
+
+      <button class="enter fi d6" id="go" type="button"><span>撬开它</span></button>
+      <p class="hint fi d6">点一下就好</p>
+    </div>
+  </section>
+
+  <!-- ================= 第二屏 · 二十岁 ================= -->
+  <section class="screen" id="s2" aria-label="二十岁" aria-hidden="true">
+    <div class="stage">
+      <p class="date">2026 · 11 · 27</p>
+      <div class="num">20</div>
+      <h2 class="htwo">生日快乐</h2>
+      <div class="rule"></div>
+
+      <ul class="words">
+        <li style="--i:0">20 岁生日快乐，VQ！❤️</li>
+        <li style="--i:1">愿你新的一岁依然自由、勇敢、快乐</li>
+        <li style="--i:2">去看更大的世界，成为自己喜欢的模样</li>
+        <li style="--i:3">变成更好的自己</li>
+        <li class="en" style="--i:4">Happy Birthday!</li>
+        <li class="en last" style="--i:5">May all good things come to you!</li>
+      </ul>
+
+      <p class="sign">—— 爱你的我</p>
+
+      <div class="acts">
+        <button class="btn" id="again" type="button">再看一遍烟花</button>
+        <button class="btn ghost" id="back" type="button">回到开头</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<button class="sound" id="snd" type="button" aria-label="开/关声音">🔊</button>
+<p class="sr" id="srLive" aria-live="polite"></p>
+
+<script>
+"use strict";
+/* ============================================================
+   工具
+   ============================================================ */
+const $ = (s) => document.querySelector(s);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const rand = (a, b) => a + Math.random() * (b - a);
+const TAU = Math.PI * 2;
+const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const COARSE = window.matchMedia("(pointer: coarse)").matches;
+
+let W = 0, H = 0, DPR = 1;
+function fitCanvases() {
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = window.innerWidth;
+  H = window.innerHeight;
+  for (const c of [starCv, fwCv]) {
+    c.width = Math.round(W * DPR);
+    c.height = Math.round(H * DPR);
+    c.getContext("2d").setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+}
+
+/* ============================================================
+   1. 星空
+   ============================================================ */
+const starCv = $("#stars");
+const starCtx = starCv.getContext("2d");
+const fwCv = $("#fw");
+const fwCtx = fwCv.getContext("2d");
+
+let stars = [], dust = [], shoot = null, shootAt = 0;
+
+function buildStars() {
+  const n = Math.round(clamp((W * H) / 9000, 90, 240));
+  stars = [];
+  for (let i = 0; i < n; i++) {
+    const bright = Math.random() < 0.06;
+    stars.push({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: bright ? rand(1.3, 2.0) : rand(0.35, 1.15),
+      a: bright ? rand(0.72, 0.95) : rand(0.18, 0.62),
+      ph: Math.random() * TAU,
+      sp: rand(0.35, 1.5),
+      warm: Math.random() < 0.28,
+      bright
+    });
+  }
+  dust = [];
+  for (let i = 0; i < (W < 640 ? 24 : 40); i++) {
+    dust.push({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: rand(0.7, 1.9),
+      vy: rand(0.06, 0.20),
+      sway: rand(0.4, 1.4),
+      ph: Math.random() * TAU,
+      a: rand(0.06, 0.20)
+    });
+  }
+  shootAt = performance.now() + rand(2600, 5200);
+}
+
+function drawStars(t, dt, dustAlpha) {
+  starCtx.clearRect(0, 0, W, H);
+
+  /* 星点 */
+  for (const s of stars) {
+    const tw = 0.55 + 0.45 * Math.sin(t * 0.001 * s.sp + s.ph);
+    const a = s.a * tw;
+    const col = s.warm ? `rgba(255,236,206,${a})` : `rgba(226,238,255,${a})`;
+    starCtx.beginPath();
+    starCtx.arc(s.x, s.y, s.r, 0, TAU);
+    starCtx.fillStyle = col;
+    starCtx.fill();
+    if (s.bright) {
+      const g = starCtx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 9);
+      g.addColorStop(0, s.warm ? `rgba(255,226,186,${a * 0.34})` : `rgba(206,226,255,${a * 0.3})`);
+      g.addColorStop(1, "rgba(0,0,0,0)");
+      starCtx.fillStyle = g;
+      starCtx.beginPath();
+      starCtx.arc(s.x, s.y, s.r * 9, 0, TAU);
+      starCtx.fill();
+      /* 十字星芒 */
+      starCtx.save();
+      starCtx.translate(s.x, s.y);
+      starCtx.strokeStyle = s.warm ? `rgba(255,232,196,${a * 0.42})` : `rgba(220,236,255,${a * 0.38})`;
+      starCtx.lineWidth = 0.7;
+      const L = s.r * 7 * (0.7 + 0.3 * tw);
+      starCtx.beginPath();
+      starCtx.moveTo(-L, 0); starCtx.lineTo(L, 0);
+      starCtx.moveTo(0, -L); starCtx.lineTo(0, L);
+      starCtx.stroke();
+      starCtx.restore();
+    }
+  }
+
+  /* 飘落的细雪 */
+  if (dustAlpha > 0.01) {
+    for (const p of dust) {
+      p.y += p.vy * dt * 0.06;
+      p.x += Math.sin(t * 0.0006 + p.ph) * p.sway * dt * 0.02;
+      if (p.y > H + 6) { p.y = -6; p.x = Math.random() * W; }
+      starCtx.beginPath();
+      starCtx.arc(p.x, p.y, p.r, 0, TAU);
+      starCtx.fillStyle = `rgba(232,242,255,${p.a * dustAlpha})`;
+      starCtx.fill();
+    }
+  }
+
+  /* 偶尔一颗流星 */
+  if (!REDUCED) {
+    if (!shoot && t > shootAt) {
+      const fromX = rand(W * 0.05, W * 0.85);
+      const fromY = rand(-40, H * 0.35);
+      const ang = rand(0.28, 0.62);
+      shoot = { x: fromX, y: fromY, vx: Math.cos(ang) * 0.62, vy: Math.sin(ang) * 0.62, life: 1 };
+    }
+    if (shoot) {
+      shoot.x += shoot.vx * dt; shoot.y += shoot.vy * dt; shoot.life -= dt * 0.00042;
+      const tail = 132;
+      const g = starCtx.createLinearGradient(shoot.x, shoot.y,
+        shoot.x - shoot.vx * tail, shoot.y - shoot.vy * tail);
+      g.addColorStop(0, `rgba(255,250,240,${0.85 * shoot.life})`);
+      g.addColorStop(0.4, `rgba(255,232,196,${0.3 * shoot.life})`);
+      g.addColorStop(1, "rgba(255,232,196,0)");
+      starCtx.strokeStyle = g;
+      starCtx.lineWidth = 1.5;
+      starCtx.lineCap = "round";
+      starCtx.beginPath();
+      starCtx.moveTo(shoot.x, shoot.y);
+      starCtx.lineTo(shoot.x - shoot.vx * tail, shoot.y - shoot.vy * tail);
+      starCtx.stroke();
+      if (shoot.life <= 0 || shoot.y > H + 60 || shoot.x > W + 60) {
+        shoot = null;
+        shootAt = t + rand(5200, 11000);
+      }
+    }
+  }
+}
+
+/* ============================================================
+   2. 烟花
+   ============================================================ */
+const PALETTES = [
+  ["#FFE9B0", "#FFC46B", "#FF9E6B", "#FFF8E6"],            /* 金 */
+  ["#FFD1E3", "#FF9EC4", "#F06BA8", "#FFF2F8"],            /* 粉 */
+  ["#C9F0FF", "#8FD8FF", "#5FB8EF", "#EAF8FF"],            /* 冰蓝 */
+  ["#DCD0FF", "#B79CFF", "#8A6BF0", "#F3EDFF"],            /* 紫 */
+  ["#D8FFD9", "#9BEFB4", "#63D68C", "#F0FFF3"]             /* 薄荷绿 */
+];
+let sparks = [], fwOn = false, autoBurstAt = 0, lastT = 0;
+
+function addSparks(x, y, n, colors, power, sizeMax) {
+  for (let i = 0; i < n; i++) {
+    const ang = Math.random() * TAU;
+    const sp = Math.pow(Math.random(), 0.62) * power;
+    sparks.push({
+      x, y,
+      vx: Math.cos(ang) * sp,
+      vy: Math.sin(ang) * sp,
+      life: rand(0.8, 1.5),
+      decay: rand(0.006, 0.014),
+      size: rand(0.7, sizeMax || 1.8),
+      col: colors[(Math.random() * colors.length) | 0],
+      drag: rand(0.972, 0.988),
+      g: rand(0.010, 0.026)
+    });
+  }
+}
+
+function burst(x, y, power, big) {
+  const main = PALETTES[(Math.random() * PALETTES.length) | 0];
+  /* 主色 + 一次配色的点缀，比单一颜色更像真烟花 */
+  const accent = PALETTES[(Math.random() * PALETTES.length) | 0];
+  const mix = Math.random() < 0.55
+    ? main.concat(accent.slice(0, 2))
+    : main;
+
+  addSparks(x, y, big ? 118 : 70, mix, power || 4.4, 2.1);
+  /* 内核：更亮、更慢、更小 */
+  addSparks(x, y, big ? 30 : 18, ["#FFFFFF", "#FFF6E0"], (power || 4.4) * 0.40, 1.3);
+  /* 几点白热的高光，炸开的瞬间最抓眼 */
+  addSparks(x, y, big ? 14 : 8, ["#FFFFFF"], (power || 4.4) * 0.86, 1.1);
+  /* 落下的金色碎火星 */
+  if (big) {
+    for (let i = 0; i < 26; i++) {
+      sparks.push({
+        x, y, vx: rand(-1.1, 1.1), vy: rand(-0.7, 0.5),
+        life: rand(1.4, 2.3), decay: rand(0.004, 0.007),
+        size: rand(0.6, 1.5), col: Math.random() < 0.7 ? "#FFDFA8" : "#FFFFFF",
+        drag: 0.995, g: 0.028
+      });
+    }
+  }
+}
+
+/* 尽量炸在文字以外的地方，别糊住祝福语 */
+function freeSpot() {
+  const cx = W / 2, cy = H * 0.46;
+  const rx = W * (W > 700 ? 0.20 : 0.34), ry = H * 0.30;
+  for (let k = 0; k < 10; k++) {
+    const x = rand(W * 0.07, W * 0.93);
+    const y = rand(H * 0.07, H * 0.66);
+    const d = ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2;
+    if (d > 1) return { x, y };
+  }
+  return { x: rand(W * 0.05, W * 0.2), y: rand(H * 0.1, H * 0.5) };
+}
+
+function drawFireworks(dt) {
+  /* 用 destination-out 衰减上一帧，得到拖尾，同时保持背景透明 */
+  fwCtx.globalCompositeOperation = "destination-out";
+  fwCtx.fillStyle = "rgba(0,0,0,0.20)";
+  fwCtx.fillRect(0, 0, W, H);
+
+  fwCtx.globalCompositeOperation = "lighter";
+  for (let i = sparks.length - 1; i >= 0; i--) {
+    const s = sparks[i];
+    s.vx *= s.drag;
+    s.vy = s.vy * s.drag + s.g;
+    s.x += s.vx * dt * 0.06;
+    s.y += s.vy * dt * 0.06;
+    s.life -= s.decay * dt * 0.06;
+    if (s.life <= 0) { sparks.splice(i, 1); continue; }
+    const a = clamp(s.life, 0, 1);
+    fwCtx.globalAlpha = a * 0.95;
+    fwCtx.fillStyle = s.col;
+    fwCtx.beginPath();
+    fwCtx.arc(s.x, s.y, s.size * (0.6 + a * 0.7), 0, TAU);
+    fwCtx.fill();
+  }
+  fwCtx.globalAlpha = 1;
+  fwCtx.globalCompositeOperation = "source-over";
+}
+
+/* ============================================================
+   3. 主循环
+   ============================================================ */
+let dustAlpha = 1;
+
+function loop(now) {
+  const dt = Math.min(48, now - (lastT || now));
+  lastT = now;
+
+  /* 第一屏有细雪，进第二屏后淡出 */
+  const target = fwOn ? 0 : 1;
+  dustAlpha += (target - dustAlpha) * Math.min(1, dt * 0.0016);
+  drawStars(now, dt, REDUCED ? 0 : dustAlpha);
+
+  if (fwOn) {
+    if (!REDUCED && now > autoBurstAt) {
+      const p = freeSpot();
+      burst(p.x, p.y, rand(3.6, 5.2), Math.random() < 0.34);
+      autoBurstAt = now + rand(900, 2100);
+    }
+    drawFireworks(dt);
+  }
+  requestAnimationFrame(loop);
+}
+
+/* ============================================================
+   4. 声音（实时合成，无音频文件）
+   ============================================================ */
+const Sound = (() => {
+  let ctx = null, master = null, padBus = null, wet = null;
+  let on = false, started = false, muted = false;
+  let chordTimer = null, bellTimer = null, idx = 0;
+
+  /* Cmaj9 → Am9 → Fmaj7(add9) → G6 —— 只是很轻的铺垫 */
+  const CHORDS = [
+    [130.81, 196.00, 246.94, 329.63, 587.33],
+    [110.00, 164.81, 261.63, 329.63, 523.25],
+    [87.31, 174.61, 220.00, 261.63, 349.23],
+    [98.00, 196.00, 246.94, 293.66, 392.00]
+  ];
+
+  function ensure() {
+    if (ctx) return ctx;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    ctx = new AC();
+    master = ctx.createGain();
+    master.gain.value = 0;
+    master.connect(ctx.destination);
+
+    wet = ctx.createGain();
+    wet.gain.value = 0.42;
+    const conv = ctx.createConvolver();
+    conv.buffer = (() => {
+      const len = Math.floor(ctx.sampleRate * 3.4);
+      const b = ctx.createBuffer(2, len, ctx.sampleRate);
+      for (let c = 0; c < 2; c++) {
+        const d = b.getChannelData(c);
+        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6);
+      }
+      return b;
+    })();
+    conv.connect(wet);
+    wet.connect(master);
+
+    padBus = ctx.createGain();
+    padBus.gain.value = 0.5;
+    padBus.connect(master);
+    padBus.connect(conv);
+    return ctx;
+  }
+
+  function pad(f, t, dur) {
+    const lp = ctx.createBiquadFilter();
+    lp.type = "lowpass";
+    lp.frequency.value = 780;
+    lp.Q.value = 0.4;
+
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(0.16, t + 2.4);
+    g.gain.linearRampToValueAtTime(0.13, t + dur - 2.2);
+    g.gain.linearRampToValueAtTime(0, t + dur);
+    lp.connect(g);
+    g.connect(padBus);
+
+    [-5, 5].forEach((det) => {
+      const o = ctx.createOscillator();
+      o.type = "triangle";
+      o.frequency.value = f;
+      o.detune.value = det;
+      o.connect(lp);
+      o.start(t);
+      o.stop(t + dur + 0.1);
+    });
+  }
+
+  function bell(f, vol, t, dur) {
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = "sine";
+    o.frequency.setValueAtTime(f, t);
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(vol, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g);
+    g.connect(master);
+    g.connect(wet);
+    o.start(t);
+    o.stop(t + dur + 0.05);
+  }
+
+  function chordNow() {
+    if (!ctx) return;
+    const t = ctx.currentTime + 0.05;
+    const ch = CHORDS[idx % CHORDS.length];
+    ch.forEach((f, i) => pad(f, t + i * 0.14, 9.2));
+    idx++;
+  }
+
+  function bellNow() {
+    if (!ctx || muted) return;
+    const t = ctx.currentTime + 0.1;
+    const scale = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50];
+    bell(scale[(Math.random() * scale.length) | 0], 0.055, t, 3.4);
+    if (Math.random() < 0.4) bell(scale[(Math.random() * scale.length) | 0] * 2, 0.026, t + 0.5, 2.6);
+  }
+
+  return {
+    get on() { return on; },
+    start() {
+      try {
+        if (!ensure()) return;
+        if (ctx.state === "suspended") ctx.resume();
+        if (started) {
+          master.gain.linearRampToValueAtTime(muted ? 0 : 0.9, ctx.currentTime + 1.2);
+          return;
+        }
+        started = true;
+        on = true;
+        master.gain.setValueAtTime(0, ctx.currentTime);
+        master.gain.linearRampToValueAtTime(muted ? 0 : 0.9, ctx.currentTime + 3.2);
+        chordNow();
+        chordTimer = setInterval(chordNow, 9000);
+        bellTimer = setInterval(bellNow, 6400);
+      } catch (e) {}
+    },
+    toggle() {
+      muted = !muted;
+      try {
+        if (ctx) master.gain.linearRampToValueAtTime(muted ? 0 : 0.9, ctx.currentTime + 0.5);
+      } catch (e) {}
+      return muted;
+    },
+    pop(vol) { /* 烟花炸开时的一点呼应 */
+      if (!ctx || muted) return;
+      try { bell(rand(180, 260), vol || 0.05, ctx.currentTime + 0.02, 1.1); } catch (e) {}
+    }
+  };
+})();
+
+/* ============================================================
+   5. 交互
+   ============================================================ */
+const body = document.body;
+const s1 = $("#s1");
+const s2 = $("#s2");
+const sndBtn = $("#snd");
+const srLive = $("#srLive");
+
+function go20() {
+  if (body.classList.contains("on20")) return;
+  body.classList.add("gone1");
+  body.classList.add("on20");
+  s2.setAttribute("aria-hidden", "false");
+  s1.setAttribute("aria-hidden", "true");
+  /* 淡出结束后彻底藏起来，免得键盘还能 tab 到看不见的按钮 */
+  setTimeout(() => { s1.style.visibility = "hidden"; }, 900);
+  setTimeout(() => { fwOn = true; autoBurstAt = performance.now() + 420; }, 520);
+  srLive.textContent = "2·0·2·6 · 11 · 27 · 生日快乐";
+}
+
+function backToStart() {
+  body.classList.remove("on20");
+  body.classList.remove("gone1");
+  s2.setAttribute("aria-hidden", "true");
+  s1.setAttribute("aria-hidden", "false");
+  s1.style.visibility = "";
+  fwOn = false;
+  sparks.length = 0;
+  fwCtx.clearRect(0, 0, W, H);
+}
+
+$("#go").addEventListener("click", () => {
+  Sound.start();
+  go20();
+});
+
+$("#again").addEventListener("click", () => {
+  const spots = [
+    { x: W * 0.5, y: H * 0.30 },
+    { x: W * 0.24, y: H * 0.44 },
+    { x: W * 0.76, y: H * 0.42 }
+  ];
+  spots.forEach((p, i) => setTimeout(() => {
+    burst(p.x, p.y, rand(4.6, 6.0), true);
+    Sound.pop(0.06);
+  }, i * 320));
+});
+
+$("#back").addEventListener("click", backToStart);
+
+/* 点画面：在指尖炸一朵 */
+fwCv.addEventListener("pointerdown", (e) => {
+  if (!fwOn) return;
+  burst(e.clientX, e.clientY, rand(3.4, 5.4), Math.random() < 0.5);
+  Sound.pop(0.05);
+});
+
+sndBtn.addEventListener("click", () => {
+  const muted = Sound.toggle();
+  sndBtn.textContent = muted ? "🔇" : "🔊";
+  sndBtn.setAttribute("aria-label", muted ? "打开声音" : "关闭声音");
+  if (!muted) Sound.start();
+});
+
+/* 键盘：回车/空格推开，Esc 回开头 */
+window.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") backToStart();
+  if (body.classList.contains("on20")) return;
+  if (e.key === "Enter" || e.key === " ") {
+    e.preventDefault();
+    Sound.start();
+    go20();
+  }
+});
+
+/* 桌面端：鼠标位置带来极轻微的视差 */
+if (!COARSE && !REDUCED) {
+  let px = 0, py = 0, tx = 0, ty = 0;
+  window.addEventListener("pointermove", (e) => {
+    tx = (e.clientX / W - 0.5) * 2;
+    ty = (e.clientY / H - 0.5) * 2;
+  });
+  setInterval(() => {
+    px += (tx - px) * 0.06;
+    py += (ty - py) * 0.06;
+    starCv.style.transform = `translate3d(${(-px * 6).toFixed(2)}px,${(-py * 6).toFixed(2)}px,0)`;
+    fwCv.style.transform = starCv.style.transform;
+  }, 60);
+}
+
+/* ============================================================
+   6. 启动
+   ============================================================ */
+window.addEventListener("resize", () => {
+  fitCanvases();
+  buildStars();
+});
+fitCanvases();
+buildStars();
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) { lastT = 0; }
+});
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
