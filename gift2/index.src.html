@@ -6,6 +6,7 @@
 <title>生日快乐，VQ 🎂</title>
 <meta name="description" content="给 VQ 的二十岁生日。">
 <meta name="theme-color" content="#070a14">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <style>
 /* ============================================================
    0. 变量
@@ -421,6 +422,15 @@ body.gone1 #s1{
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
 
+.sub{
+  margin:18px 0 0;max-width:24em;
+  font-family:var(--kai);
+  font-size:clamp(12.5px,2.85vw,16.5px);
+  line-height:1.95;letter-spacing:.1em;padding-left:.1em;
+  color:rgba(255,236,206,.86);
+  text-shadow:0 2px 14px rgba(0,0,0,.45);
+}
+
 .epi{
   margin:22px 0 0;
   font-family:var(--serif);
@@ -507,7 +517,8 @@ body.gone1 #s1{
   .fi{opacity:0;animation:fi 1.5s var(--ease) forwards}
   .fi.d1{animation-delay:.15s}.fi.d2{animation-delay:.5s}
   .fi.d3{animation-delay:.85s}.fi.d4{animation-delay:1.05s}
-  .fi.d5{animation-delay:1.3s}.fi.d6{animation-delay:1.5s}
+  .fi.d5{animation-delay:1.15s}.fi.d6{animation-delay:1.32s}
+  .fi.d7{animation-delay:1.5s}
   /* 标题额外做一次「字距收拢」，比纯淡入更贵一点 */
   .hi.fi{animation-name:hiIn;animation-duration:2.1s}
 }
@@ -628,6 +639,10 @@ body.on20 #s2 .stage{transform:none}
   .confetti{display:none!important}
 }
 @media (max-width:390px){
+  .sub{margin-top:14px;line-height:1.85}
+  .epi{margin-top:16px}
+  .hair{margin:22px 0 20px}
+  .enter{margin-top:34px}
   .words{line-height:2.1}
   .hi{letter-spacing:.09em;padding-left:.09em}
   @keyframes hiIn{from{opacity:0;filter:blur(8px);letter-spacing:.24em}to{opacity:1;letter-spacing:.09em}}
@@ -693,17 +708,18 @@ body.on20 #s2 .stage{transform:none}
         <circle cx="50" cy="50" r="9" fill="currentColor" opacity=".1"/>
       </svg>
 
-      <h1 class="hi fi d2">生日快乐，<span class="nm">VQ</span></h1>
-      <p class="epi fi d3">The world&rsquo;s mine oyster</p>
+      <h1 class="hi fi d2">生日快乐呀，<span class="nm">VQ</span>！</h1>
+      <p class="sub fi d3">恭喜你，进入了人生的又一个新阶段</p>
+      <p class="epi fi d4">The world&rsquo;s mine oyster</p>
 
-      <div class="hair fi d4"></div>
+      <div class="hair fi d5"></div>
 
-      <div class="meta fi d5">
+      <div class="meta fi d6">
         <span>2006</span><i></i><span>至今</span><i></i><span>第 20 年</span>
       </div>
 
-      <button class="enter fi d6" id="go" type="button"><span>撬开它</span></button>
-      <p class="hint fi d6">点一下就好</p>
+      <button class="enter fi d7" id="go" type="button"><span>撬开它</span></button>
+      <p class="hint fi d7">点一下就好</p>
     </div>
   </section>
 
