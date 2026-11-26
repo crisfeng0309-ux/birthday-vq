@@ -28,9 +28,11 @@ check("没有城市/收集/相册的残留", not re.search(r"CITIES|s0\d-\d|走�
 check("名字与日期", "VQ" in html and "2026 · 11 · 27" in html and "2006" in html)
 check("六行祝福", html.count("--i:") == 6, html.count("--i:"))
 check("20 字样", '<div class="num">20</div>' in html)
-check("两张照片已内联", html.count("data:image/jpeg;base64,") == 2, html.count("data:image/jpeg;base64,"))
+check("四张照片已内联", html.count("data:image/jpeg;base64,") == 4, html.count("data:image/jpeg;base64,"))
 check("四张卡通素材已内联", html.count("data:image/png;base64,") == 4, html.count("data:image/png;base64,"))
 check("没有残留占位符", "__PHOTO_" not in html and "__CUTE_" not in html)
+check("四张拍立得都在", all(html.count(f'class="shot {c}"') == 1 for c in "abcd"),
+      [c for c in "abcd" if html.count(f'class="shot {c}"') != 1])
 check("照片在 DOM 里", html.count('class="shot a"') == 1 and html.count('class="shot b"') == 1,
       f'{html.count(chr(34)+"shot a"+chr(34))}/{html.count(chr(34)+"shot b"+chr(34))}')
 check("无外部请求", not re.search(r'(src|href)="https?://', html))
