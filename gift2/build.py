@@ -1,4 +1,4 @@
-﻿"""把两张照片 + 三张玉桂狗贴纸内联进页面，产出单文件。
+"""把两张照片 + 三张玉桂狗贴纸内联进页面，产出单文件。
 
 源文件 index.src.html 里用占位符（__PHOTO_A__ / __CUTE_1__ …），
 构建时替换成 base64，成品零外部依赖。
@@ -32,6 +32,9 @@ ASSET_MAP = [
     ("__CUTE_7__", "dog-3.png", "image/png"),       # 哈士奇
     ("__CUTE_8__", "dog-4.png", "image/png"),       # 萨摩耶 1
     ("__CUTE_9__", "dog-5.png", "image/png"),       # 萨摩耶 2
+    ("__CUTE_10__", "dog-6.png", "image/png"),      # 贵宾
+    ("__CUTE_11__", "dog-7.png", "image/png"),      # 柯基
+    ("__CUTE_12__", "dog-8.png", "image/png"),      # 金毛
 ]
 
 
