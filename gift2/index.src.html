@@ -596,20 +596,12 @@ body.on20 #s2{opacity:1;pointer-events:auto}
 .btn.ghost:hover{background:rgba(255,255,255,.06);color:rgba(246,239,226,.85);box-shadow:none}
 
 /* 第二屏入场：整块先轻微放大再归位 */
-#s2 .stage{transition:transform 1.6s var(--ease)}
+#s2 .stage{transition:transform 1.6s var(--ease), opacity .55s ease}
 body.on20 #s2 .stage{transform:none}
 
 /* ============================================================
    4.5 「点击看烟花」的大场面图层
    ============================================================ */
-.scrim{
-  position:fixed;inset:0;z-index:6;pointer-events:none;
-  background:radial-gradient(62% 58% at 50% 46%, rgba(4,5,11,.72), rgba(4,5,11,.38) 72%, rgba(4,5,11,.2));
-  opacity:0;transition:opacity .6s ease;
-}
-body.grand .scrim{opacity:1}
-/* 大场面期间把烟花画布抬到压暗层之上，字和气球再高一层 */
-body.grand #fw{z-index:7}
 .grand{
   position:fixed;inset:0;z-index:8;pointer-events:none;overflow:hidden;
   opacity:0;transition:opacity .5s ease;
@@ -621,7 +613,7 @@ body.grand .grand{opacity:1}
   letter-spacing:.3em;padding-left:.3em;line-height:1.1;
   background:linear-gradient(168deg,#FFF9EC 0%,#FFE0AE 44%,#EFAE63 74%,#D9903F 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 12px 34px rgba(255,176,104,.5));
+  filter:drop-shadow(0 6px 18px rgba(255,176,104,.35));
   opacity:0;transform:translateY(16px) scale(.96);
 }
 body.grand .g-word{animation:gWord 1.2s var(--ease) .2s forwards}
@@ -864,7 +856,6 @@ body.grand .g-cf{animation:gBang 1.9s cubic-bezier(.16,.9,.3,1) forwards}
   </section>
 </main>
 
-<div class="scrim" id="scrim" aria-hidden="true"></div>
 <div class="grand" id="grand" aria-hidden="true"></div>
 <button class="sound" id="snd" type="button" aria-label="开/关声音">🔊</button>
 <p class="sr" id="srLive" aria-live="polite"></p>
@@ -1307,8 +1298,30 @@ $("#go").addEventListener("click", () => {
 });
 
 /* 点击看烟花：九连发 + 柳枝 + 彩纸炸开 + 气球升空 + 大金字 */
+let dimmedEls = [];
+function dimForGrand() {
+  const list = [document.querySelector("#s2 .stage"),
+                document.querySelector(".shots")]
+    .concat(Array.from(document.querySelectorAll(".deco")));
+  dimmedEls = [];
+  list.forEach((el) => {
+    if (!el) return;
+    dimmedEls.push([el, el.style.opacity]);
+    el.style.transition = "opacity .5s ease";
+    el.style.opacity = "0.14";
+  });
+}
+function undimGrand() {
+  dimmedEls.forEach(([el, prev]) => { el.style.opacity = prev; });
+  dimmedEls = [];
+}
+
 function grandShow() {
   if (body.classList.contains("grand")) return;
+  /* 无论中间出什么错，6.8 秒后一定收场，绝不把页面留在黑屏状态 */
+  clearTimeout(grandShow._t);
+  grandShow._t = setTimeout(() => { body.classList.remove("grand"); undimGrand(); }, 6800);
+  try {
   const g = $("#grand");
   if (g) {
     const blCols = ["rose", "gold", "ice", "violet", "rose", "gold"];
@@ -1328,6 +1341,7 @@ function grandShow() {
     g.innerHTML = html;
   }
   body.classList.add("grand");
+  dimForGrand();
   fwOn = true;
 
   let n = 0;
@@ -1347,7 +1361,10 @@ function grandShow() {
     }
   }, 280);
 
-  setTimeout(() => body.classList.remove("grand"), 6800);
+  } catch (e) {
+    body.classList.remove("grand");
+    undimGrand();
+  }
 }
 
 $("#again").addEventListener("click", grandShow);

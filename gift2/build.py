@@ -61,7 +61,13 @@ def main():
         sys.exit(f"[FAIL] 还有没替换的占位符: {left}")
 
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    open(out, "w", encoding="utf-8", newline="\n").write(html)
+    # 原子写入：先写临时文件再替换，避免浏览器读到写了一半的文件
+    tmp = out + ".tmp"
+    with open(tmp, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(html)
+        fh.flush()
+        os.fsync(fh.fileno())
+    os.replace(tmp, out)
     print(f"assets: {len(ASSET_MAP)} ({total/1024:.0f} KB raw)")
     print(f"out:    {out}")
     print(f"size:   {os.path.getsize(out)/1024:.0f} KB")

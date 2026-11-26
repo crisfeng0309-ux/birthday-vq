@@ -1,4 +1,4 @@
-"""静态检查：默认查构建产物 dist/生日快乐VQ.html（也可以传路径）。"""
+﻿"""静态检查：默认查构建产物 dist/生日快乐VQ.html（也可以传路径）。"""
 import os
 import re
 import subprocess
@@ -23,6 +23,8 @@ def check(label, cond, extra=""):
 
 
 print(f"{os.path.basename(PAGE)}  {len(html)} chars  {os.path.getsize(PAGE)/1024:.0f} KB")
+check("文件完整（以 </html> 结尾）", html.rstrip().endswith("</html>"), html.strip()[-20:].replace(chr(10), " "))
+check("没有被写半截（页面主体在）", html.count("<body") == 1 and html.count("</body>") == 1)
 check("两屏都在", html.count('class="screen"') == 2, html.count('class="screen"'))
 check("没有城市/收集/相册的残留", not re.search(r"CITIES|s0\d-\d|走马灯|相册", html))
 check("名字与日期", "VQ" in html and "2026 · 11 · 27" in html and "2006" in html)
