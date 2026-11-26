@@ -1,0 +1,3778 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>Starry Birthday · 生日礼物网页模板</title>
+<meta name="description" content="Starry Birthday · 用雪花解锁城市、收集回忆的生日礼物网页模板（生日祝福互动页）">
+<style>
+/* hidden 兜底：有些容器写了 display:flex/column，会盖掉原生 hidden */
+[hidden]{display:none !important}
+
+/* ============================================================
+   世界是一个值得探索的牡蛎
+   —— 一个关于记忆的小游戏
+   撬开之后，是一个有很多珍贵记忆的游乐园。
+   ============================================================ */
+
+:root{
+  --ink:#F7F3FF;
+  --ink-dim:rgba(247,243,255,.55);
+  --ink-faint:rgba(247,243,255,.32);
+  --pink:#FFAFC9;
+  --mint:#9BE9D2;
+  --butter:#FFE29A;
+  --lilac:#C9B8FF;
+  --aqua:#A7DBFF;
+  --paper:#FFF9ED;
+  --glass:rgba(255,255,255,.055);
+  --glass-line:rgba(255,255,255,.13);
+  --r-lg:24px;
+  --r-md:16px;
+  --r-sm:10px;
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:#05060f;
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  user-select:none;
+  -webkit-user-select:none;
+}
+button{font-family:inherit;border:0;background:none;color:inherit;cursor:pointer;padding:0}
+h1,h2,h3,p{margin:0}
+img{display:block;max-width:100%}
+
+.round{ font-family:"Yuanti SC","STYuanti","Hiragino Maru Gothic ProN","PingFang SC",system-ui,sans-serif; }
+.hand{ font-family:"Kaiti SC","STKaiti","KaiTi","Songti SC",serif; }
+
+/* ---------- 背景 ---------- */
+#bg{position:fixed;inset:0;z-index:0;overflow:hidden;
+  background:
+    radial-gradient(1100px 780px at 18% 6%, #1c2350 0%, rgba(28,35,80,0) 62%),
+    radial-gradient(900px 700px at 88% 82%, #331c40 0%, rgba(51,28,64,0) 62%),
+    radial-gradient(1000px 900px at 50% 116%, #102a44 0%, rgba(16,42,68,0) 66%),
+    linear-gradient(#04050d 0%, #070a18 42%, #090b1e 100%);
+}
+.aurora{position:absolute;border-radius:50%;filter:blur(90px);opacity:.3;pointer-events:none;mix-blend-mode:screen}
+.aurora.a1{width:52vw;height:52vw;left:-14vw;top:-12vw;background:radial-gradient(circle,#4a6bff,transparent 70%);animation:drift1 34s ease-in-out infinite}
+.aurora.a2{width:46vw;height:46vw;right:-12vw;bottom:-16vw;background:radial-gradient(circle,#ff6fb5,transparent 70%);animation:drift2 41s ease-in-out infinite}
+.aurora.a3{width:34vw;height:34vw;left:38vw;top:52vh;background:radial-gradient(circle,#3ee0c0,transparent 70%);opacity:.16;animation:drift3 29s ease-in-out infinite}
+@keyframes drift1{0%,100%{transform:translate(0,0)}50%{transform:translate(6vw,4vh)}}
+@keyframes drift2{0%,100%{transform:translate(0,0)}50%{transform:translate(-5vw,-5vh)}}
+@keyframes drift3{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-4vw,3vh) scale(1.12)}}
+
+.stars{position:absolute;inset:0;pointer-events:none}
+.star{position:absolute;border-radius:50%;background:#fff;animation:twinkle 4s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.12;transform:scale(.7)}50%{opacity:.92;transform:scale(1)}}
+
+.vignette{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 100% at 50% 45%, transparent 40%, rgba(2,3,9,.62) 100%)}
+
+/* ---------- 雪花画布 ---------- */
+#snow{position:fixed;inset:0;z-index:5;touch-action:none;cursor:crosshair}
+
+/* ---------- 开场 ---------- */
+.intro{
+  position:fixed;inset:0;z-index:30;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:32px 24px;
+  transition:opacity .8s ease, transform .8s ease;
+}
+.intro.hide{opacity:0;transform:scale(1.06);pointer-events:none}
+
+.shell-wrap{position:relative;margin-bottom:30px}
+.shell{
+  font-size:94px;line-height:1;display:block;
+  filter:drop-shadow(0 0 26px rgba(255,214,236,.55)) drop-shadow(0 10px 30px rgba(0,0,0,.5));
+  animation:bob 4.2s ease-in-out infinite;
+}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-11px) rotate(3deg)}}
+.shell-halo{
+  position:absolute;left:50%;top:50%;width:190px;height:190px;transform:translate(-50%,-50%);
+  border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle, rgba(255,203,232,.34) 0%, rgba(201,184,255,.14) 45%, transparent 70%);
+  animation:halo 4.2s ease-in-out infinite;
+}
+@keyframes halo{0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(.92)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}}
+
+.intro h1{
+  font-size:clamp(26px, 5.4vw, 44px);
+  letter-spacing:.02em;line-height:1.38;font-weight:700;
+  background:linear-gradient(96deg,#FFFFFF 8%,#FFD7E9 38%,#C9B8FF 66%,#9BE9D2 96%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 22px rgba(180,160,255,.32));
+}
+.intro .en{
+  margin-top:14px;font-size:12.5px;letter-spacing:.3em;text-transform:uppercase;
+  color:rgba(247,243,255,.4);
+}
+.intro .meta{
+  margin-top:22px;font-size:13.5px;color:rgba(247,243,255,.74);letter-spacing:.08em;
+  display:flex;align-items:center;gap:10px;
+}
+.intro .meta i{width:4px;height:4px;border-radius:50%;background:var(--ink-faint);display:inline-block}
+
+.btn-open{
+  margin-top:36px;position:relative;
+  padding:15px 42px;border-radius:999px;
+  font-size:15.5px;letter-spacing:.06em;color:#1a1024;font-weight:600;
+  background:linear-gradient(120deg,#FFE6F1,#FFD3E6 40%,#E7DAFF 72%,#CFEFE6);
+  box-shadow:0 12px 34px rgba(255,175,201,.3), 0 2px 0 rgba(255,255,255,.75) inset;
+  transition:transform .22s cubic-bezier(.34,1.56,.64,1), box-shadow .22s ease;
+}
+.btn-open:hover{transform:translateY(-3px) scale(1.035);box-shadow:0 18px 44px rgba(255,175,201,.42), 0 2px 0 rgba(255,255,255,.8) inset}
+.btn-open:active{transform:translateY(0) scale(.98)}
+.btn-open::after{
+  content:"";position:absolute;inset:-3px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.35);opacity:.7;
+  animation:ringPulse 2.6s ease-out infinite;pointer-events:none;
+}
+@keyframes ringPulse{0%{transform:scale(1);opacity:.6}70%{transform:scale(1.14);opacity:0}100%{opacity:0}}
+
+.intro .tip{margin-top:20px;font-size:12.5px;color:rgba(247,243,255,.46);letter-spacing:.1em}
+
+/* 开场光点爆发 */
+.burst{position:fixed;left:50%;top:50%;z-index:31;pointer-events:none;width:0;height:0}
+.burst span{
+  position:absolute;width:6px;height:6px;border-radius:50%;
+  background:radial-gradient(circle,#fff,rgba(255,220,240,0));
+  animation:burstOut 1.15s cubic-bezier(.16,1,.3,1) forwards;
+}
+@keyframes burstOut{
+  0%{transform:translate(0,0) scale(1);opacity:1}
+  100%{transform:translate(var(--bx),var(--by)) scale(.2);opacity:0}
+}
+
+/* ---------- 主游戏 ---------- */
+.game{position:fixed;inset:0;z-index:10;display:none;flex-direction:column;pointer-events:none}
+.game.on{display:flex;animation:gameIn .85s ease both}
+@keyframes gameIn{from{opacity:0}to{opacity:1}}
+.game.gone{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .55s ease, visibility 0s .55s}
+.game.on .hud,.game.on .track,.game.on .hint{pointer-events:auto}
+
+/* 不显眼的小惊喜 */
+.egg{
+  position:absolute;right:16px;
+  bottom:calc(env(safe-area-inset-bottom, 0px) + 152px);
+  width:40px;height:40px;border-radius:50%;z-index:9;
+  display:grid;place-items:center;
+  font-size:15px;line-height:1;color:#FFE9B8;
+  pointer-events:auto;
+  opacity:.28;
+  transition:opacity .35s ease, transform .35s ease, color .35s ease;
+  animation:eggBreath 7.2s ease-in-out infinite;
+}
+.egg:hover,.egg:focus-visible{opacity:.95;transform:scale(1.22);color:#FFE29A}
+.egg.done{opacity:.1;pointer-events:none}
+@keyframes eggBreath{
+  0%,100%{opacity:.2}
+  38%{opacity:.38}
+  56%{opacity:.26}
+  68%{opacity:.85}      /* 偶尔亮一下，好让人发现 */
+  76%{opacity:.3}
+}
+@media (max-height:640px){ .egg{bottom:calc(env(safe-area-inset-bottom, 0px) + 118px)} }
+
+/* 左下角另一个藏起来的小惊喜：一颗比背景星点大一圈、更亮的圆点 */
+.secret{
+  position:absolute;left:14px;
+  bottom:calc(env(safe-area-inset-bottom, 0px) + 152px);
+  width:32px;height:32px;border-radius:50%;z-index:9;
+  display:grid;place-items:center;padding:0;border:0;background:transparent;
+  pointer-events:auto;cursor:pointer;
+  opacity:.72;
+  transition:opacity .35s ease, transform .35s ease;
+  animation:secretBreath 9.5s ease-in-out infinite;
+}
+/* 圆的光点：天上飘的星点只有 1~2px，这颗 14px、更白更亮，还带一层柔光 */
+.secret::before{
+  content:"";display:block;
+  width:14px;height:14px;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%, #FFFFFF 0%, #FFF6DC 42%, rgba(255,228,178,.72) 68%, rgba(255,214,150,0) 100%);
+  box-shadow:0 0 10px rgba(255,240,205,.95), 0 0 24px rgba(255,214,150,.6);
+}
+.secret:hover,.secret:focus-visible{opacity:1;transform:scale(1.35)}
+.secret.done{opacity:.82}         /* 被发现过后留个痕，还能再点开回味 */
+/* 眨眼：亮的那一下连光晕一起放大，才像一颗"特别的"背景星 */
+@keyframes secretBreath{
+  0%,100%{opacity:.72;filter:drop-shadow(0 0 0 rgba(255,214,150,0))}
+  46%{opacity:.82;filter:drop-shadow(0 0 2px rgba(255,222,164,.5))}
+  62%{opacity:.9;filter:drop-shadow(0 0 4px rgba(255,226,170,.65))}
+  72%{opacity:1;filter:drop-shadow(0 0 8px rgba(255,240,200,.95))}
+  82%{opacity:.84;filter:drop-shadow(0 0 3px rgba(255,222,164,.55))}
+}
+@media (max-height:640px){ .secret{bottom:calc(env(safe-area-inset-bottom, 0px) + 118px)} }
+@media (max-width:560px){
+  .secret{left:10px;width:34px;height:34px}
+  .secret::before{width:12px;height:12px}
+}
+
+/* 那朵格外大的雪花 —— 示例的照片藏在里面
+   专门跟天上飘的小雪花区分开：更大、带彩色呼吸光晕、配一句提示 */
+.snowgift{
+  position:absolute;right:18px;top:46%;transform:translateY(-50%);
+  width:32px;height:32px;padding:0;border:0;background:transparent;
+  z-index:9;cursor:pointer;
+  display:grid;place-items:center;
+  /* 一开始藏着：解锁到示例之后才慢慢显形 */
+  opacity:0;pointer-events:none;
+  transition:opacity 1.1s ease, transform .3s ease;
+}
+.snowgift.show{opacity:1;pointer-events:auto}
+/* 毛茸茸大雪花：无彩色光晕，用噪声扰动边缘 + 柔光身体做出绒毛感
+   一直顺时针匀速转（22s 一圈），不因悬停变速 */
+.snowgift svg{position:relative;width:100%;height:100%;display:block;
+  animation:snowGiftSpin 22s linear infinite;
+  filter:drop-shadow(0 0 5px rgba(255,255,255,.7));}
+.snowgift.show svg{animation:snowGiftSpin 22s linear infinite, snowGiftBreath 5.8s ease-in-out infinite}
+.snowgift:active{transform:translateY(-50%) scale(.92)}
+@keyframes snowGiftSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes snowGiftBreath{
+  0%,100%{opacity:.72}
+  50%{opacity:1}
+}
+@media (max-width:560px){ .snowgift{width:28px;height:28px;right:12px;top:44%} }
+@media (max-height:660px){ .snowgift{width:26px;height:26px} }
+
+/* 点到隐藏款：立刻从指尖弹出三朵雪花 */
+.popflake{
+  position:fixed;z-index:9800;pointer-events:none;
+  font-size:30px;line-height:1;color:#F6FBFF;
+  text-shadow:0 0 10px rgba(220,240,255,1), 0 0 24px rgba(170,210,255,.8);
+  animation:popFlake 1.5s cubic-bezier(.2,.72,.3,1) forwards;
+}
+/* 前 70% 全程亮着往外飘，最后才淡出 —— 一眼就看见"三朵" */
+@keyframes popFlake{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(0deg)}
+  15%{opacity:1;transform:translate(-50%,-50%) scale(1.2) rotate(30deg)}
+  70%{opacity:1;transform:translate(calc(-50% + var(--dx) * .62), calc(-50% + var(--dy) * .62)) scale(1) rotate(160deg)}
+  100%{opacity:0;transform:translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(.9) rotate(240deg)}
+}
+
+/* 大雪花展开的那张照片 */
+.gift{
+  position:fixed;inset:0;z-index:9500;display:grid;place-items:center;padding:24px;
+  background:radial-gradient(760px 660px at 50% 44%, rgba(18,26,58,.88) 0%, rgba(4,5,12,.95) 72%);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  opacity:0;pointer-events:none;transition:opacity .42s ease;
+}
+.gift.on{opacity:1;pointer-events:auto}
+.gift-card{
+  position:relative;max-width:min(560px,92vw);text-align:center;
+  transform:scale(.66) rotate(-1.5deg);opacity:0;
+  transition:transform .58s cubic-bezier(.16,1,.3,1),opacity .42s ease;
+}
+.gift.on .gift-card{transform:none;opacity:1}
+.gift-card img{
+  display:block;max-width:100%;max-height:68vh;width:auto;height:auto;margin:0 auto;
+  border-radius:8px;
+  box-shadow:0 30px 76px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.1);
+}
+.gift-cap{
+  margin:18px 0 0;font-size:12.5px;line-height:2;letter-spacing:.12em;
+  color:rgba(247,243,255,.6);
+  font-family:"Kaiti SC","STKaiti","KaiTi",serif;
+}
+.gift-x{
+  position:absolute;top:-14px;right:-8px;width:36px;height:36px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.18);background:rgba(18,20,32,.76);color:#F6EEDF;
+  font:inherit;font-size:14px;line-height:1;cursor:pointer;
+  display:grid;place-items:center;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  transition:.22s ease;
+}
+.gift-x:hover{background:rgba(40,44,66,.9);border-color:rgba(255,255,255,.34)}
+
+/* 回城之后留在屏幕上的那个 🎆：点一下，烟花再来一遍 */
+.fw-btn{
+  position:absolute;right:16px;
+  bottom:calc(env(safe-area-inset-bottom, 0px) + 206px);
+  width:40px;height:40px;border-radius:50%;z-index:9;
+  display:grid;place-items:center;
+  font-size:17px;line-height:1;color:#FFE9B8;
+  background:rgba(12,14,32,.44);border:1px solid rgba(255,255,255,.18);
+  pointer-events:auto;
+  opacity:0;transform:scale(.66);
+  transition:opacity .45s ease, transform .45s cubic-bezier(.34,1.56,.64,1), background .25s ease;
+}
+.fw-btn.on{opacity:.9;transform:none}
+.fw-btn:hover{opacity:1;background:rgba(40,44,66,.82);transform:scale(1.12)}
+@media (max-height:640px){ .fw-btn{bottom:calc(env(safe-area-inset-bottom, 0px) + 168px)} }
+
+/* 看完之后常驻右上角的大地球 + 大烟花 */
+.endbar{
+  position:fixed;top:calc(env(safe-area-inset-top, 0px) + 14px);right:14px;z-index:82;
+  display:flex;gap:12px;align-items:center;
+  opacity:0;transform:translateY(-8px);
+  transition:opacity .5s ease, transform .5s ease;pointer-events:none;
+}
+.endbar.show{opacity:1;transform:none;pointer-events:auto}
+.endbtn{
+  width:58px;height:58px;border-radius:50%;font-size:26px;line-height:1;
+  display:grid;place-items:center;cursor:pointer;
+  background:rgba(14,16,36,.55);border:1px solid rgba(255,255,255,.22);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  box-shadow:0 8px 26px rgba(0,0,0,.42);
+  transition:transform .2s ease, box-shadow .25s ease;
+}
+.endbtn:hover{transform:scale(1.12)}
+.endbtn:active{transform:scale(.94)}
+.endbtn.globe{color:#A7DBFF;box-shadow:0 0 22px rgba(120,190,255,.5)}
+.endbtn.fw{color:#FFE9B8;box-shadow:0 0 22px rgba(255,200,120,.5)}
+@media (max-width:560px){ .endbtn{width:52px;height:52px;font-size:23px} }
+
+.fwshow{
+  position:fixed;inset:0;z-index:62;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+  background:radial-gradient(760px 620px at 50% 40%, rgba(20,26,60,.7) 0%, rgba(3,4,10,.9) 78%);
+  opacity:0;pointer-events:none;transition:opacity .42s ease;cursor:pointer;
+  padding-bottom:calc(env(safe-area-inset-bottom, 0px) + 30px);
+}
+.fwshow.on{opacity:1;pointer-events:auto}
+.fwshow canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.fwshow-close{position:absolute;top:calc(env(safe-area-inset-top,0px) + 16px);right:18px;
+  width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.28);
+  background:rgba(255,255,255,.08);color:rgba(255,255,255,.85);font-size:16px;
+  cursor:pointer;z-index:3}
+.fwshow-close:hover{background:rgba(255,255,255,.18)}
+.fwshow-hint{margin:0;font-size:11.5px;letter-spacing:.22em;
+  color:rgba(247,243,255,.42);position:relative}
+
+/* HUD */
+.hud{
+  padding:calc(env(safe-area-inset-top, 0px) + 18px) 22px 0;
+  display:flex;justify-content:center;
+}
+.hud-inner{
+  display:flex;align-items:center;gap:18px;
+  padding:10px 20px 10px 16px;border-radius:999px;
+  background:rgba(12,14,32,.5);
+  border:1px solid var(--glass-line);
+  backdrop-filter:blur(18px) saturate(150%);
+  -webkit-backdrop-filter:blur(18px) saturate(150%);
+  box-shadow:0 10px 34px rgba(0,0,0,.3);
+}
+.counter{display:flex;align-items:baseline;gap:6px;font-variant-numeric:tabular-nums}
+.counter .ico{font-size:16px;filter:drop-shadow(0 0 8px rgba(180,220,255,.85));transform:translateY(1px)}
+.counter .n{font-size:21px;font-weight:700;letter-spacing:.02em;min-width:26px;text-align:right;
+  transition:transform .18s cubic-bezier(.34,1.56,.64,1), color .2s}
+.counter .n.bump{transform:scale(1.42);color:var(--butter)}
+.counter .t{font-size:12.5px;color:var(--ink-faint)}
+
+.bar{width:min(38vw,220px);height:5px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,#9BE9D2,#A7DBFF 40%,#C9B8FF 70%,#FFAFC9);
+  box-shadow:0 0 14px rgba(167,219,255,.7);
+  transition:width .55s cubic-bezier(.16,1,.3,1)}
+
+.cities{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink-dim);white-space:nowrap}
+.cities b{color:var(--butter);font-size:14px;font-weight:700}
+.globe-btn{
+  margin-left:6px;width:30px;height:30px;border-radius:50%;font-size:14px;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);
+  transition:all .25s cubic-bezier(.34,1.56,.64,1);
+}
+.globe-btn:hover{background:rgba(255,255,255,.2);transform:scale(1.12) rotate(14deg)}
+.globe-btn[hidden]{display:none}
+
+/* 提示文字 */
+.hint{
+  position:absolute;left:50%;top:calc(50% - 6vh);transform:translate(-50%,-50%);
+  font-size:13.5px;letter-spacing:.14em;color:rgba(255,255,255,.62);
+  padding:9px 20px;border-radius:999px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  animation:hintFloat 2.8s ease-in-out infinite;pointer-events:none;
+  transition:opacity .6s ease;
+}
+@keyframes hintFloat{0%,100%{transform:translate(-50%,-50%) translateY(0);opacity:.72}50%{transform:translate(-50%,-50%) translateY(-7px);opacity:1}}
+.hint.gone{opacity:0;animation:none}
+
+/* 顶部飘条 */
+.toast{
+  position:fixed;left:50%;top:calc(env(safe-area-inset-top, 0px) + 92px);
+  transform:translateX(-50%);z-index:45;
+  padding:12px 26px;border-radius:999px;
+  font-size:14px;letter-spacing:.05em;white-space:nowrap;
+  background:linear-gradient(120deg, rgba(255,214,236,.96), rgba(226,213,255,.96));
+  color:#221528;font-weight:600;
+  box-shadow:0 14px 40px rgba(255,175,201,.38);
+  animation:toastIn 2.6s cubic-bezier(.16,1,.3,1) forwards;
+}
+@keyframes toastIn{
+  0%{opacity:0;transform:translateX(-50%) translateY(-14px) scale(.88)}
+  14%{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
+  78%{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
+  100%{opacity:0;transform:translateX(-50%) translateY(-10px) scale(.96)}
+}
+
+/* ---------- 城市卡片轨道 ---------- */
+.track{
+  margin-top:auto;
+  padding:0 0 calc(env(safe-area-inset-bottom, 0px) + 22px);
+  display:flex;justify-content:center;
+}
+.track-scroll{
+  max-width:100%;overflow-x:auto;overflow-y:visible;
+  padding:22px 22px 8px;
+  scrollbar-width:none;-ms-overflow-style:none;
+}
+.track-scroll::-webkit-scrollbar{display:none}
+.stops{display:flex;gap:12px;justify-content:center;min-width:max-content}
+
+.stop{position:relative;flex:0 0 auto;width:94px;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.stop:not(:last-child)::after{
+  content:"";position:absolute;right:-13px;top:44px;width:14px;height:1px;
+  background:linear-gradient(90deg,rgba(255,255,255,.28),rgba(255,255,255,.05));
+}
+.stop .card{
+  width:100%;padding:14px 6px 13px;border-radius:var(--r-md);height:100%;
+  display:flex;flex-direction:column;align-items:center;gap:7px;
+  background:var(--glass);border:1px solid var(--glass-line);
+  backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);
+  box-shadow:0 8px 24px rgba(0,0,0,.28);
+  transition:all .42s cubic-bezier(.16,1,.3,1);
+  position:relative;overflow:hidden;
+}
+.stop .e{font-size:25px;line-height:1;transition:all .45s ease;
+  filter:none;opacity:1}
+.stop.locked .e{filter:grayscale(.9) brightness(.55) blur(1.1px);opacity:.6}
+.stop .nm{font-size:13px;letter-spacing:.06em;color:rgba(247,243,255,.72);transition:color .4s}
+.stop.locked .nm{color:rgba(247,243,255,.26)}
+.stop .sb{font-size:9.5px;letter-spacing:.04em;color:rgba(247,243,255,.2);transition:color .4s;
+  min-height:12px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+
+.stop.locked{cursor:default}
+.stop.locked .card{background:rgba(255,255,255,.042);border-color:rgba(255,255,255,.11)}
+.stop.locked .card:hover{transform:none}
+
+.stop.open{cursor:pointer}
+.stop.open .card{
+  background:linear-gradient(158deg, rgba(255,255,255,.14), rgba(255,255,255,.05));
+  border-color:rgba(255,255,255,.28);
+  box-shadow:0 12px 34px rgba(0,0,0,.34), 0 1px 0 rgba(255,255,255,.22) inset;
+}
+.stop.open .e{filter:none;opacity:1}
+.stop.open .nm{color:var(--ink);font-weight:500}
+.stop.open .sb{color:rgba(247,243,255,.42)}
+.stop.open:hover{transform:translateY(-6px)}
+.stop.open:hover .card{box-shadow:0 20px 44px rgba(0,0,0,.4), 0 0 0 1px rgba(255,255,255,.24) inset}
+.stop.open:active{transform:translateY(-2px) scale(.97)}
+
+/* 刚解锁：呼吸光边 */
+.stop.fresh .card{animation:freshGlow 2.2s ease-in-out infinite}
+@keyframes freshGlow{
+  0%,100%{box-shadow:0 12px 34px rgba(0,0,0,.34), 0 0 0 0 rgba(255,226,154,.0)}
+  50%{box-shadow:0 12px 40px rgba(255,226,154,.28), 0 0 0 3px rgba(255,226,154,.14)}
+}
+.stop.fresh .nm{color:var(--butter)}
+/* 未查看的小红点 */
+.stop.fresh .card::after{
+  content:"";position:absolute;top:8px;right:9px;width:6px;height:6px;border-radius:50%;
+  background:var(--pink);box-shadow:0 0 10px var(--pink);animation:dotBlink 1.7s ease-in-out infinite;
+}
+@keyframes dotBlink{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+
+/* 解锁瞬间的弹跳 */
+.stop.pop .card{animation:cardPop .75s cubic-bezier(.34,1.56,.64,1)}
+@keyframes cardPop{
+  0%{transform:scale(.72) translateY(14px);opacity:.4}
+  55%{transform:scale(1.13) translateY(-8px);opacity:1}
+  100%{transform:scale(1) translateY(0)}
+}
+
+/* 锁住时的需要提示 */
+.stop .need{
+  position:absolute;bottom:6px;left:0;right:0;text-align:center;
+  font-size:9.5px;letter-spacing:.04em;color:rgba(255,215,240,.55);
+  font-variant-numeric:tabular-nums;
+}
+/* 点过「先不看」的城：先放着，不挡路 */
+.stop.held .card{border-style:dashed}
+.stop.held .need{color:rgba(247,243,255,.3);letter-spacing:.1em}
+
+/* ---------- 便签 ---------- */
+.note-layer{position:fixed;inset:0;z-index:40;pointer-events:none;
+  display:grid;place-items:center;padding:22px}
+.note{
+  pointer-events:auto;position:relative;
+  width:min(352px, calc(100vw - 56px));max-width:100%;
+  padding:30px 24px 22px;border-radius:3px;
+  background:linear-gradient(158deg,#FFFEF8 0%,#FFF8EA 52%,#FFF1DC 100%);
+  color:#584634;
+  box-shadow:0 26px 64px rgba(0,0,0,.52), 0 1px 0 rgba(255,255,255,.9) inset,
+             0 -1px 0 rgba(180,150,110,.18) inset;
+  transform-origin:50% 40%;
+  animation:noteIn .6s cubic-bezier(.34,1.5,.64,1) forwards;
+  cursor:pointer;
+}
+.note::before{
+  content:"";position:absolute;top:-13px;left:50%;
+  width:84px;height:27px;border-radius:2px;
+  transform:translateX(-50%) rotate(-2.4deg);
+  background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(240,238,255,.42));
+  border-left:1px dashed rgba(140,120,90,.22);
+  border-right:1px dashed rgba(140,120,90,.22);
+  box-shadow:0 3px 9px rgba(0,0,0,.2);
+  backdrop-filter:blur(2px);
+}
+/* 左下角小惊喜展开的那张：换一张更暖的纸，跟普通便签区分开 */
+.note.secret-note{
+  background:linear-gradient(158deg,#FFF6FB 0%,#FFEFE4 54%,#FFE4D4 100%);
+  color:#5A3B36;
+}
+.note.secret-note::before{
+  background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,222,236,.5));
+}
+.note::after{
+  content:"";position:absolute;inset:0;border-radius:3px;pointer-events:none;
+  background-image:repeating-linear-gradient(0deg, rgba(140,110,80,.045) 0 1px, transparent 1px 30px);
+  opacity:.7;
+}
+.note .txt{
+  position:relative;z-index:1;
+  font-size:15.5px;line-height:2.02;letter-spacing:.02em;
+  font-family:"Kaiti SC","STKaiti","KaiTi","Songti SC",serif;
+  word-break:break-word;
+}
+.note .sig{
+  position:relative;z-index:1;margin-top:14px;text-align:right;
+  font-size:12px;letter-spacing:.12em;color:rgba(120,95,70,.6);
+  font-family:"Kaiti SC","STKaiti","KaiTi",serif;
+}
+/* 字多的卡片：缩一号字，别顶出屏幕 */
+.note.long{width:min(384px, calc(100vw - 40px));padding:26px 22px 20px}
+.note.long .txt{font-size:14px;line-height:1.95}
+.note.out{animation:noteOut .34s ease forwards}
+@keyframes noteIn{
+  0%{opacity:.35;transform:scale(.9) rotate(-5deg) translateY(16px)}
+  58%{opacity:1;transform:scale(1.04) rotate(1.6deg) translateY(-3px)}
+  100%{opacity:1;transform:scale(1) rotate(-1.6deg) translateY(0)}
+}
+@keyframes noteOut{
+  to{opacity:0;transform:scale(.88) rotate(7deg) translateY(-22px)}
+}
+
+/* ---------- 照片墙 ---------- */
+.modal{
+  position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;
+  padding:max(20px, env(safe-area-inset-top, 0px)) 16px max(20px, env(safe-area-inset-bottom, 0px));
+  background:rgba(3,4,12,.78);backdrop-filter:blur(16px) saturate(130%);
+  -webkit-backdrop-filter:blur(16px) saturate(130%);
+}
+.modal.show{display:flex;animation:modalFade .38s ease both}
+@keyframes modalFade{from{opacity:0}to{opacity:1}}
+.modal-card{
+  width:min(760px, 100%);max-height:100%;overflow-y:auto;position:relative;
+  border-radius:var(--r-lg);padding:26px 26px 30px;
+  background:linear-gradient(168deg, rgba(26,29,58,.96), rgba(15,17,36,.98));
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 40px 100px rgba(0,0,0,.62), 0 1px 0 rgba(255,255,255,.14) inset;
+  scrollbar-width:thin;
+}
+.modal.show .modal-card{animation:cardIn .5s cubic-bezier(.16,1,.3,1) both}
+@keyframes cardIn{
+  from{transform:translateY(26px) scale(.97);opacity:.5}
+  to{transform:translateY(0) scale(1);opacity:1}
+}
+.modal-card::-webkit-scrollbar{width:6px}
+.modal-card::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:99px}
+
+.modal-close{
+  position:absolute;top:16px;right:16px;z-index:3;
+  width:34px;height:34px;border-radius:50%;font-size:15px;color:var(--ink-dim);
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);
+  transition:all .2s ease;
+}
+.modal-close:hover{background:rgba(255,255,255,.16);color:#fff;transform:rotate(90deg)}
+
+.city-head{display:flex;align-items:center;gap:16px;margin-bottom:6px}
+.city-head .e{font-size:38px;line-height:1;filter:drop-shadow(0 6px 18px rgba(255,220,240,.3))}
+.city-head h2{font-size:25px;font-weight:700;letter-spacing:.05em}
+.city-head .dt{font-size:11.5px;letter-spacing:.16em;color:var(--ink-faint);margin-top:5px}
+.city-sub{font-size:13.5px;color:var(--ink-dim);margin:12px 0 0;letter-spacing:.04em;line-height:1.8}
+
+.wall{column-count:2;column-gap:14px;margin-top:22px}
+.wall.one{column-count:1;max-width:430px;margin-left:auto;margin-right:auto}
+
+/* 相纸 */
+.pol{
+  break-inside:avoid;display:block;width:100%;margin:0 0 14px;
+  background:linear-gradient(180deg,#FFFDF8 0%,#F6F0E4 100%);
+  padding:9px 9px 0;border-radius:3px;
+  box-shadow:0 12px 28px rgba(0,0,0,.36), 0 1px 0 rgba(255,255,255,.7) inset;
+  transform:rotate(var(--rot,0deg));
+  transition:transform .36s cubic-bezier(.34,1.4,.64,1), box-shadow .36s;
+  cursor:zoom-in;position:relative;
+}
+.pol:hover{transform:rotate(0deg) translateY(-3px) scale(1.012);
+  box-shadow:0 20px 44px rgba(0,0,0,.5)}
+.pol img{display:block;width:100%;height:auto;border-radius:1px;background:#E7E1D5}
+.pol .cap{padding:9px 4px 12px}
+.pol .cap .d{display:block;font-size:10px;letter-spacing:.16em;color:#A2947B;margin-bottom:4px}
+.pol .cap .t{font-size:12.5px;line-height:1.66;color:#3D3529;
+  font-family:"Kaiti SC","STKaiti","KaiTi",serif;letter-spacing:.02em}
+/* 照片待补充的占位卡 */
+.pol.pending{cursor:default}
+.pol.pending:hover{transform:rotate(var(--rot,0deg));box-shadow:0 12px 28px rgba(0,0,0,.36),0 1px 0 rgba(255,255,255,.7) inset}
+.ph-pending{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
+  aspect-ratio:3/4;min-height:150px;padding:14px;text-align:center;
+  background:repeating-linear-gradient(45deg,#F3ECDD,#F3ECDD 9px,#EEE6D3 9px,#EEE6D3 18px);
+  border:1px dashed #D8CBB2;border-radius:1px;color:#B6A987;font-size:12px;letter-spacing:.1em}
+.ph-pending .ph-ico{font-size:26px;line-height:1}
+.ph-pending .ph-name{font-size:9px;color:#C3B594;letter-spacing:.02em;word-break:break-all}
+
+/* ============================================================
+   Q版贴纸系统：呼吸装饰 / 飘落 / 鼠标跟随 / 蛋糕礼花
+   ============================================================ */
+.deco-stk{position:absolute;width:var(--w,54px);pointer-events:none;user-select:none;
+  filter:drop-shadow(0 8px 18px rgba(0,0,0,.4));
+  transform:rotate(var(--r,0deg));z-index:2;
+  animation:breathe var(--bt,3.8s) ease-in-out infinite alternate}
+@keyframes breathe{
+  from{transform:rotate(var(--r,0deg)) scale(1)}
+  to{transform:rotate(calc(var(--r,0deg) + 3.5deg)) scale(1.07)}
+}
+.dk-city{right:60px;top:12px}
+.dk-fin-1{left:-80px;top:-16px}
+.dk-fin-2{right:-66px;bottom:70px}
+.finale-text{position:relative}
+
+/* 终章：两张合照的大屏展示 */
+.fin-hero{display:flex;justify-content:center;align-items:flex-end;gap:16px;margin:0 0 4px}
+.fin-hero img{width:var(--hw,172px);height:auto;max-width:38vw;
+  filter:drop-shadow(0 20px 34px rgba(0,0,0,.5));
+  animation:heroBreath 6.4s ease-in-out infinite}
+.fin-hero img:nth-child(2){--hw:154px;animation-delay:-3.2s}
+@keyframes heroBreath{
+  0%,100%{transform:translateY(0) rotate(-2deg) scale(1)}
+  50%{transform:translateY(-10px) rotate(1.2deg) scale(1.02)}
+}
+@media(max-width:640px){
+  .fin-hero{gap:10px}
+  .fin-hero img{--hw:112px}
+  .fin-hero img:nth-child(2){--hw:100px}
+}
+.sign-stk{width:26px;vertical-align:-7px;margin-right:7px;
+  animation:breathe 3.6s ease-in-out infinite alternate}
+@media(max-width:640px){
+  .dk-fin-1{left:2px;top:-44px;--w:42px}
+  .dk-fin-2{right:2px;bottom:auto;top:-44px;--w:38px}
+}
+
+/* 飘落的小礼花 */
+body.reel-on #fallLayer,body.reel-on .mstk{display:none !important}
+#fallLayer{position:fixed;inset:0;z-index:34;pointer-events:none;overflow:hidden;
+  opacity:0;transition:opacity 1.8s ease}
+#fallLayer.on{opacity:1}
+.fall-stk{position:absolute;top:-110px;width:var(--sz,52px);pointer-events:auto;cursor:pointer;
+  animation:fallDown var(--fd,12s) linear forwards}
+@keyframes fallDown{to{transform:translateY(120vh)}}
+.fs-mid{animation:sway var(--sw,3s) ease-in-out infinite alternate}
+@keyframes sway{
+  from{transform:translateX(calc(-1 * var(--sa,14px)))}
+  to{transform:translateX(var(--sa,14px))}
+}
+.fs-mid img{width:100%;display:block;transform:rotate(var(--r,0deg));
+  filter:drop-shadow(0 10px 20px rgba(0,0,0,.42));
+  animation:breathe var(--bt,4.4s) ease-in-out infinite alternate}
+.fall-stk.wob .fs-mid img{animation:wobble .68s ease}
+@keyframes wobble{
+  0%{transform:rotate(var(--r,0deg)) scale(1)}
+  30%{transform:rotate(calc(var(--r,0deg) - 15deg)) scale(1.16)}
+  60%{transform:rotate(calc(var(--r,0deg) + 13deg)) scale(1.12)}
+  100%{transform:rotate(var(--r,0deg)) scale(1)}
+}
+
+/* 鼠标跟随的小尾巴 */
+.mstk{position:fixed;left:0;top:0;z-index:44;pointer-events:none;
+  width:var(--mw,30px);margin:-20px 0 0 -8px;
+  opacity:.95;transition:opacity .7s;will-change:transform}
+.mstk img{width:100%;display:block;filter:drop-shadow(0 6px 12px rgba(0,0,0,.35))}
+body.mstk-idle .mstk{opacity:0}
+
+/* 点蛋糕 → 贴纸礼花 */
+.burst-stk{position:fixed;z-index:55;pointer-events:none;width:var(--bs,44px);
+  margin:calc(var(--bs,44px) / -2) 0 0 calc(var(--bs,44px) / -2);
+  animation:stkPop 1.35s cubic-bezier(.2,.7,.3,1) forwards}
+.burst-stk img{width:100%;display:block;filter:drop-shadow(0 8px 16px rgba(0,0,0,.42))}
+@keyframes stkPop{
+  0%{transform:translate(0,0) rotate(0deg) scale(.25);opacity:0}
+  14%{opacity:1}
+  70%{opacity:1}
+  100%{transform:translate(var(--bx,0),var(--by,-90px)) rotate(var(--br,20deg)) scale(.92);opacity:0}
+}
+.cakeable{cursor:pointer}
+
+/* 城市里的轮播小相册 */
+.wall:empty{display:none}
+.album{margin:16px 0 4px}
+.al-frame{position:relative;background:linear-gradient(180deg,#FFFDF8 0%,#F6F0E4 100%);
+  padding:10px 10px 0;border-radius:3px;transform:rotate(-.5deg);
+  box-shadow:0 14px 32px rgba(0,0,0,.42),0 1px 0 rgba(255,255,255,.7) inset}
+.al-frame img{display:block;width:100%;max-height:44vh;object-fit:contain;border-radius:1px;
+  background:#E7E1D5;cursor:zoom-in;animation:alFade .45s ease}
+@keyframes alFade{from{opacity:.25}to{opacity:1}}
+.al-cap{padding:9px 6px 12px;text-align:center;min-height:30px}
+.al-cap .d{display:block;font-size:10px;letter-spacing:.16em;color:#A2947B;margin-bottom:3px}
+.al-cap .t{display:block;font-size:12.5px;line-height:1.62;color:#3D3529;
+  font-family:"Kaiti SC","STKaiti","KaiTi",serif;
+  word-break:break-word}
+.al-nav{display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 0 2px}
+.al-btn{width:30px;height:30px;border-radius:50%;font-size:17px;line-height:1;
+  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);color:var(--ink-dim);
+  display:flex;align-items:center;justify-content:center;
+  transition:background .25s,transform .25s,color .25s}
+.al-btn:hover{background:rgba(255,255,255,.2);color:var(--ink);transform:scale(1.1)}
+.al-cnt{font-size:11px;letter-spacing:.16em;color:var(--ink-dim);font-variant-numeric:tabular-nums}
+
+/* Q版贴纸条 · 点贴纸看对应照片 */
+.stkr-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
+  max-width:404px;margin:14px auto 6px}
+.stk-chip{width:54px;height:54px;padding:0;border:0;border-radius:16px;
+  background:linear-gradient(180deg,#FFFDF8,#F3ECDD);
+  box-shadow:0 6px 14px rgba(0,0,0,.22);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  transform:rotate(var(--r,0deg));
+  transition:transform .3s cubic-bezier(.34,1.4,.64,1),box-shadow .3s}
+.stk-chip img{width:84%;height:84%;object-fit:contain;pointer-events:none}
+.stk-chip.no{background:linear-gradient(180deg,#FBF7EE,#EDE6D6);box-shadow:0 4px 10px rgba(0,0,0,.16)}
+.stk-chip.no img{width:100%;height:100%;object-fit:cover;border-radius:15px;opacity:.66;
+  filter:saturate(.8)}
+.stk-chip:hover{transform:rotate(0deg) translateY(-3px) scale(1.12);box-shadow:0 14px 24px rgba(0,0,0,.3)}
+.stkr-hint{text-align:center;font-size:11px;letter-spacing:.14em;color:var(--ink-dim);margin:0 0 12px}
+
+/* 没有照片的城市，用一张手写卡片补上 */
+.pcard{
+  break-inside:avoid;margin:0 0 14px;padding:24px 18px 22px;border-radius:3px;
+  background:linear-gradient(168deg, rgba(255,242,220,.96) 0%, rgba(247,225,199,.94) 100%);
+  box-shadow:0 12px 30px rgba(0,0,0,.38), 0 1px 0 rgba(255,255,255,.6) inset;
+  transform:rotate(var(--rot,0deg));
+  color:#4C3D2A;
+}
+.pcard .d{font-size:10px;letter-spacing:.18em;color:#A28C6A;margin-bottom:9px}
+.pcard .t{font-size:13.5px;line-height:2;letter-spacing:.02em;
+  font-family:"Kaiti SC","STKaiti","KaiTi",serif}
+
+/* 大图查看 */
+.lb{
+  position:fixed;inset:0;z-index:95;display:none;
+  align-items:center;justify-content:center;flex-direction:column;
+  padding:24px;background:rgba(3,4,10,.93);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+}
+.lb.on{display:flex}
+.lb img{max-width:min(92vw,880px);max-height:78vh;border-radius:3px;
+  box-shadow:0 30px 80px rgba(0,0,0,.72);object-fit:contain}
+.lb .cap{margin-top:16px;max-width:600px;text-align:center;
+  font-size:13px;line-height:1.9;letter-spacing:.06em;color:rgba(247,243,255,.8);
+  font-family:"Kaiti SC","STKaiti","KaiTi",serif}
+.lb .cap b{display:block;font-weight:400;font-size:10.5px;letter-spacing:.18em;
+  color:rgba(247,243,255,.45);margin-bottom:6px}
+.lb .cap .tt{display:block;font-size:13.5px;line-height:1.8;word-break:break-word}
+.lb .cap .tt.sub{margin-top:3px;font-size:12px;color:rgba(247,243,255,.6)}
+.lb .x{position:absolute;top:18px;right:18px;width:38px;height:38px;border-radius:50%;
+  font-size:16px;color:rgba(247,243,255,.8);background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.18)}
+.lb .x:hover{background:rgba(255,255,255,.2)}
+
+/* 声音开关 */
+.sound-btn{
+  margin-left:2px;width:30px;height:30px;border-radius:50%;font-size:13px;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);
+  transition:all .25s cubic-bezier(.34,1.56,.64,1);
+}
+.sound-btn:hover{background:rgba(255,255,255,.2);transform:scale(1.12)}
+.sound-btn.off{opacity:.5}
+
+.city-memory{
+  margin-top:22px;padding-top:20px;border-top:1px dashed rgba(255,255,255,.13);
+  font-size:14.5px;line-height:2.1;color:rgba(247,243,255,.82);
+  font-family:"Kaiti SC","STKaiti","KaiTi",serif;letter-spacing:.03em;
+}
+.city-memory em{font-style:normal;color:var(--butter);opacity:.9}
+
+/* ---------- 终章 · 星球 ---------- */
+.finale{
+  position:fixed;inset:0;z-index:50;
+  display:none;flex-direction:column;align-items:center;justify-content:center;
+  /* 从上往下量好位置：让球心落在屏幕中间（球宽 = min(660px,88vw,56vh)，高 ≈ 宽的 0.788，一半 ≈ 0.394） */
+  padding:5vh 24px calc(env(safe-area-inset-bottom, 0px) + 18px);
+  overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:radial-gradient(820px 660px at 50% 34%, rgba(24,31,70,.62) 0%, rgba(4,6,16,.9) 68%, rgba(3,4,10,.96) 100%);
+}
+.finale.show{display:flex}
+
+.globe-box{width:min(660px, 88vw, 56vh);position:relative;flex:0 0 auto}
+.globe-box svg{width:100%;height:auto;display:block;overflow:visible}
+#globeGroup{transform-origin:340px 268px}
+.finale.show #globeGroup{animation:globeIn 1.15s cubic-bezier(.16,1,.3,1)}
+@keyframes globeIn{from{transform:scale(.9)}to{transform:scale(1)}}
+
+.finale-text{text-align:center;max-width:600px;
+  /* 星球那圈 SVG 底下有一截空白（星球本体只到 draw 的 89%），文字往上收一点，别吊在半空 */
+  margin-top:calc(min(660px, 88vw, 56vh) * -0.06)}
+.finale-text .q{
+  font-size:clamp(15px,2.6vw,19px);line-height:1.9;letter-spacing:.04em;
+  color:rgba(247,243,255,.88);
+  font-family:"Kaiti SC","STKaiti","KaiTi",serif;
+}
+.finale-text .src{font-size:11.5px;letter-spacing:.08em;color:rgba(247,243,255,.34);margin-top:10px}
+.finale-text .after{
+  margin-top:12px;font-size:clamp(13.5px,2.2vw,15px);line-height:1.9;color:var(--ink-dim);
+  letter-spacing:.05em;
+}
+.finale-text .bless{
+  margin-top:14px;font-size:clamp(17px,3.4vw,23px);font-weight:700;letter-spacing:.08em;
+  background:linear-gradient(96deg,#FFE6F1,#FFD3E6 30%,#E7DAFF 62%,#CFEFE6 96%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 20px rgba(255,190,220,.28));
+}
+.finale-text .next{margin-top:8px;font-size:13px;color:rgba(247,243,255,.44);letter-spacing:.14em}
+.finale-text .sign{
+  margin-top:10px;font-size:10.5px;letter-spacing:.22em;
+  color:rgba(247,243,255,.3);
+}
+
+.finale .stage-fade{opacity:0;transform:translateY(14px)}
+.finale .stage-fade.in{opacity:1;transform:translateY(0);animation:sfIn .85s cubic-bezier(.16,1,.3,1) both}
+@keyframes sfIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+/* 星球 */
+.city-node{cursor:default}
+.city-label{
+  font-size:12px;letter-spacing:.08em;fill:rgba(247,243,255,.0);font-weight:600;
+  transition:fill .6s ease;
+  font-family:"PingFang SC",system-ui,sans-serif;
+  pointer-events:none;
+}
+.city-label.lit{fill:rgba(255,249,235,.92)}
+
+.route{
+  fill:none;stroke:url(#routeGrad);stroke-width:2.3;stroke-linecap:round;
+  filter:url(#glowSoft);
+}
+.route-glow{fill:none;stroke:url(#routeGrad);stroke-width:9;stroke-linecap:round;
+  opacity:.34;filter:url(#glowStrong)}
+
+/* ---------- 结尾 A · 照片走马灯 ---------- */
+.reel{
+  position:fixed;inset:0;z-index:66;display:none;flex-direction:column;
+  align-items:center;justify-content:center;gap:0;
+  background:radial-gradient(760px 620px at 50% 42%, rgba(20,26,60,.86) 0%, rgba(3,4,10,.97) 72%);
+  padding:5vh 6vw;
+}
+.reel.show{display:flex;animation:reelIn .55s ease both}
+@keyframes reelIn{from{opacity:0}to{opacity:1}}
+
+.reel-frames{position:relative;width:100%;flex:1;min-height:0}
+.reel-frame{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:none;
+}
+.reel-frame.on{opacity:1}
+.reel-frame img{
+  max-width:100%;max-height:100%;width:auto;height:auto;
+  object-fit:contain;border-radius:6px;
+  box-shadow:0 26px 60px rgba(0,0,0,.62), 0 0 0 1px rgba(255,255,255,.07);
+}
+/* Q 版那几张是抠图透明底：不套方框阴影，改成跟着轮廓走的柔光 */
+.reel-frame.q img{
+  max-height:min(46vh,380px);
+  border-radius:0;box-shadow:none;
+  filter:drop-shadow(0 22px 44px rgba(0,0,0,.66)) drop-shadow(0 0 30px rgba(178,208,255,.22));
+}
+
+.reel-meta{
+  margin-top:22px;display:flex;align-items:baseline;gap:16px;
+  font-size:12px;letter-spacing:.16em;color:rgba(247,243,255,.5);
+  max-width:78vw;text-align:center;
+}
+.reel-city{color:rgba(255,238,206,.82)}
+.reel-city em{font-style:normal;color:rgba(247,243,255,.38);margin-left:10px;letter-spacing:.1em}
+.reel-count b{color:rgba(247,243,255,.86);font-weight:600}
+.reel-count{font-variant-numeric:tabular-nums}
+
+.reel-bar{
+  margin-top:14px;width:min(320px,62vw);height:2px;border-radius:2px;
+  background:rgba(255,255,255,.1);overflow:hidden;
+}
+.reel-bar i{display:block;height:100%;width:0;border-radius:2px;
+  background:linear-gradient(90deg,#FFE3C0,#FFC9DD 50%,#C9B8FF);}
+
+.reel-skip{
+  margin-top:22px;font-size:11.5px;letter-spacing:.16em;
+  color:rgba(247,243,255,.36);padding:9px 18px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.12);transition:all .25s ease;
+}
+.reel-skip:hover{color:rgba(247,243,255,.72);border-color:rgba(255,255,255,.3)}
+
+/* ---------- 结尾 B · 三十岁 ---------- */
+.fin30{
+  position:fixed;inset:0;z-index:64;display:none;
+  align-items:center;justify-content:center;padding:6vh 6vw;
+  background:
+    radial-gradient(700px 560px at 50% 26%, rgba(96,66,40,.34) 0%, rgba(96,66,40,0) 66%),
+    radial-gradient(900px 700px at 50% 108%, rgba(30,40,96,.5) 0%, rgba(30,40,96,0) 70%),
+    linear-gradient(#05060f, #080a1b 52%, #04050d);
+}
+.fin30.show{display:flex}
+
+.f30-inner{position:relative;text-align:center;max-width:560px;z-index:1}
+
+/* 三十岁的烟花 */
+.f30-fw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+
+.f30-stk{position:absolute;pointer-events:none;opacity:0;
+  filter:drop-shadow(0 16px 30px rgba(0,0,0,.55))}
+.f30-stk.a{left:7vw;top:14%;width:clamp(64px,9vw,112px)}
+.f30-stk.b{right:6vw;top:23%;width:clamp(56px,7.6vw,92px)}
+.fin30.show .f30-stk.a{animation:f30StkA 1.3s cubic-bezier(.16,1,.3,1) .75s both}
+.fin30.show .f30-stk.b{animation:f30StkB 1.3s cubic-bezier(.16,1,.3,1) 1.05s both}
+@keyframes f30StkA{from{opacity:0;transform:translateY(22px) rotate(-16deg) scale(.88)}
+  to{opacity:1;transform:translateY(0) rotate(-8deg) scale(1)}}
+@keyframes f30StkB{from{opacity:0;transform:translateY(22px) rotate(14deg) scale(.88)}
+  to{opacity:1;transform:translateY(0) rotate(7deg) scale(1)}}
+
+.f30-date{
+  font-size:11px;letter-spacing:.42em;color:rgba(255,224,180,.5);
+  opacity:0;
+}
+.f30-num{
+  margin:6px 0 0;line-height:.8;opacity:0;
+  filter:drop-shadow(0 14px 44px rgba(240,180,110,.26));
+}
+.f30-num span{
+  display:inline-block;
+  font-family:"Didot","Bodoni 72","Georgia","Times New Roman",serif;
+  font-size:clamp(112px,25vw,208px);letter-spacing:-.03em;font-weight:400;
+  background:linear-gradient(168deg,#FFF3D8 0%,#F7D19A 38%,#E9AE63 72%,#C98A46 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  line-height:.82;
+}
+.f30-title{
+  margin-top:14px;font-size:clamp(19px,3.2vw,25px);letter-spacing:.24em;
+  color:#FFF7EA;font-weight:600;
+  font-family:"Yuanti SC","STYuanti","PingFang SC",system-ui,sans-serif;
+  opacity:0;
+}
+.f30-rule{
+  width:88px;height:1px;margin:26px auto 0;
+  background:linear-gradient(90deg,rgba(255,222,170,0),rgba(255,222,170,.65),rgba(255,222,170,0));
+  opacity:0;
+}
+.f30-lines{list-style:none;margin:24px 0 0;padding:0}
+.f30-lines li{
+  font-size:clamp(13.5px,2.1vw,15.5px);line-height:2.35;
+  letter-spacing:.1em;color:rgba(247,243,255,.68);opacity:0;
+  font-family:"Kaiti SC","STKaiti","KaiTi",serif;
+}
+.f30-lines li:last-child{color:rgba(255,231,198,.9)}
+
+/* 语音区（放入音频文件后自动显示） */
+.f30-voice{
+  margin:28px auto 0;display:flex;align-items:center;gap:13px;
+  width:min(330px,86vw);padding:11px 15px 11px 11px;border-radius:999px;
+  background:rgba(255,236,206,.07);
+  border:1px solid rgba(255,224,180,.22);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  text-align:left;opacity:0;
+}
+.f30-voice.empty{opacity:0;cursor:default}
+.v-play{
+  flex:0 0 auto;width:40px;height:40px;border-radius:50%;border:0;padding:0;
+  background:linear-gradient(150deg,#FFE8C4,#F3C88A 58%,#DCA65E);
+  color:#5A3A17;display:grid;place-items:center;cursor:pointer;
+  box-shadow:0 6px 18px rgba(226,170,104,.32);
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.v-play:hover{transform:scale(1.06);box-shadow:0 8px 24px rgba(226,170,104,.46)}
+.v-play svg{width:19px;height:19px;fill:currentColor}
+.v-play .v-ic-play{display:block}
+.v-play .v-ic-pause{display:none}
+.f30-voice.playing .v-play .v-ic-play{display:none}
+.f30-voice.playing .v-play .v-ic-pause{display:block}
+.v-body{flex:1;min-width:0}
+.v-lab{margin:0 0 7px;font-size:11.5px;letter-spacing:.16em;color:rgba(255,238,214,.82)}
+.v-track{height:3px;border-radius:3px;background:rgba(255,255,255,.13);overflow:hidden;cursor:pointer}
+.v-track i{display:block;height:100%;width:0;border-radius:3px;
+  background:linear-gradient(90deg,#FFE3C0,#FFC9DD 55%,#C9B8FF)}
+.v-time{margin:6px 0 0;font-size:10px;letter-spacing:.12em;color:rgba(247,243,255,.4);
+  font-variant-numeric:tabular-nums}
+.f30-sign{
+  margin-top:34px;font-size:10.5px;letter-spacing:.26em;
+  color:rgba(247,243,255,.46);opacity:0;
+}
+.f30-actions{margin-top:26px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;opacity:0}
+.f30-btn{
+  padding:11px 24px;border-radius:999px;font-size:12.5px;letter-spacing:.1em;
+  background:rgba(255,236,206,.12);border:1px solid rgba(255,224,180,.3);
+  color:rgba(255,246,232,.88);transition:all .25s ease;
+}
+.f30-btn:hover{background:rgba(255,236,206,.22);transform:translateY(-2px)}
+.f30-btn.ghost{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);
+  color:rgba(247,243,255,.6)}
+.f30-btn.ghost:hover{background:rgba(255,255,255,.1);color:rgba(247,243,255,.85)}
+
+.fin30.show .f30-date{animation:f30Up .9s cubic-bezier(.16,1,.3,1) .1s both}
+.fin30.show .f30-num{animation:f30Num 1.35s cubic-bezier(.16,1,.3,1) .22s both}
+.fin30.show .f30-title{animation:f30Up .9s cubic-bezier(.16,1,.3,1) .58s both}
+.fin30.show .f30-rule{animation:f30Rule .9s ease .8s both}
+.fin30.show .f30-lines li:nth-child(1){animation:f30Up .85s cubic-bezier(.16,1,.3,1) .95s both}
+.fin30.show .f30-lines li:nth-child(2){animation:f30Up .85s cubic-bezier(.16,1,.3,1) 1.12s both}
+.fin30.show .f30-lines li:nth-child(3){animation:f30Up .85s cubic-bezier(.16,1,.3,1) 1.29s both}
+.fin30.show .f30-lines li:nth-child(4){animation:f30Up .85s cubic-bezier(.16,1,.3,1) 1.46s both}
+.fin30.show .f30-voice{animation:f30Up .9s cubic-bezier(.16,1,.3,1) 1.62s both}
+.fin30.show .f30-sign{animation:f30Up .9s ease 1.72s both}
+.fin30.show .f30-actions{animation:f30Up .9s ease 1.9s both}
+@keyframes f30Up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes f30Num{from{opacity:0;transform:translateY(24px) scale(.95)}
+  to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes f30Rule{from{opacity:0;width:0}to{opacity:1;width:88px}}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:560px){
+  .shell{font-size:74px}
+  .intro h1{font-size:27px}
+
+  .hud{padding-left:14px;padding-right:14px}
+  .hud-inner{gap:9px;padding:8px 13px 8px 11px}
+  .bar{width:17vw;min-width:46px}
+  .counter .ico{font-size:14px}
+  .counter .n{font-size:18px;min-width:22px}
+  .counter .t{font-size:11px}
+  .cities{font-size:11px;gap:3px}
+  .cities b{font-size:12.5px}
+  .globe-btn{width:26px;height:26px;font-size:12px;margin-left:1px}
+
+  .stop{width:82px}
+  .stop .e{font-size:22px}
+  .stop .nm{font-size:12px}
+  .stop .sb{font-size:9px;white-space:nowrap}
+  .track-scroll{padding:18px 16px 6px}
+  .stops{justify-content:flex-start}
+  .wall{column-count:1}
+  .sound-btn{width:26px;height:26px;font-size:11px}
+  .modal-card{padding:20px 16px 24px}
+  .city-head h2{font-size:21px}
+  .note{padding:27px 20px 18px}
+  .note .txt{font-size:15px;line-height:1.95}
+
+  .reel{padding:4vh 4vw}
+  .reel-meta{font-size:11px;gap:10px;letter-spacing:.1em;margin-top:16px}
+  .reel-city em{display:block;margin:4px 0 0;font-size:10px}
+  .reel-bar{margin-top:10px}
+
+  .f30-stk.a{left:3vw;top:9%;width:56px}
+  .f30-stk.b{right:2vw;bottom:8%;width:48px}
+  .f30-lines li{line-height:2.15}
+  .f30-actions{gap:9px}
+  .f30-btn{padding:10px 18px;font-size:12px}
+}
+
+@media (max-height:640px){
+  .shell{font-size:52px}
+  .intro h1{font-size:23px}
+  .intro .meta{margin-top:14px}
+  .btn-open{margin-top:24px;padding:12px 34px}
+  .globe-box{width:min(460px,86vw)}
+  .finale{padding-top:5vh}
+  .finale-text{margin-top:calc(min(460px, 86vw) * -0.06)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+
+<div id="bg">
+  <div class="aurora a1"></div>
+  <div class="aurora a2"></div>
+  <div class="aurora a3"></div>
+  <div class="stars" id="stars"></div>
+  <div class="vignette"></div>
+</div>
+
+<canvas id="snow"></canvas>
+
+<!-- 看完之后常驻右上角：大地球（再看星球旅程）+ 大烟花（再放一遍） -->
+<div class="endbar" id="endbar" hidden>
+  <button class="endbtn globe" id="endGlobe" type="button" title="再看一遍星球旅程">🌍</button>
+  <button class="endbtn fw" id="endFw" type="button" title="再放一遍烟花">🎆</button>
+</div>
+
+<!-- ============ 开场 ============ -->
+<section class="intro" id="intro">
+  <div class="shell-wrap">
+    <div class="shell-halo"></div>
+    <span class="shell">🦪</span>
+  </div>
+  <h1 class="round" data-tk="intro.title">世界是一个值得探索的牡蛎</h1>
+  <p class="en" data-tk="intro.en">The world's mine oyster</p>
+  <div class="meta">
+    <span data-tk="intro.year">20XX</span>
+    <i></i>
+    <span data-tk="intro.now">至今</span>
+    <i></i>
+    <span data-tk="intro.years">第 N 年</span>
+  </div>
+  <button class="btn-open round" id="btnOpen" data-tk="intro.btn">撬开它</button>
+  <p class="tip cakeable" id="introCake" title="点蛋糕 🎂" data-tk="intro.tip">生日礼物 🎂 · 10 座城，30 朵雪花❄️</p>
+</section>
+
+<!-- ============ 主游戏 ============ -->
+<div class="game" id="game">
+
+  <header class="hud" data-ui>
+    <div class="hud-inner">
+      <div class="counter">
+        <span class="ico">❄️</span>
+        <span class="n" id="count">0</span>
+        <span class="t" id="total">/ 30</span>
+      </div>
+      <div class="bar"><i id="barFill"></i></div>
+      <div class="cities"><b id="cityNum">0</b><span>/ 10 座城</span></div>
+      <button class="sound-btn" id="soundBtn" title="开/关声音（M）">🔊</button>
+      <button class="globe-btn" id="globeBtn" hidden title="再看一次星球">🌍</button>
+    </div>
+  </header>
+
+  <div class="hint" id="hint" data-tk="game.hint">点雪花收集 ✨ 点亮城市后，点卡片看照片</div>
+
+  <!-- 藏起来的小惊喜 -->
+  <button class="egg" id="egg" aria-label="✦">✦</button>
+
+  <!-- 左下角另一个藏起来的小惊喜：比那颗星星更暗，得自己摸到 -->
+  <button class="secret" id="secretStar" aria-label="一颗特别的星"></button>
+
+  <!-- 看完烟花回来之后才出现：再放一遍 -->
+  <button class="fw-btn" id="fwBtn" aria-label="再放一遍烟花" hidden>🎆</button>
+
+  <!-- 那朵格外大的雪花：示例那张照片藏在这里 -->
+  <button class="snowgift" id="snowGift" aria-label="❄">
+    <svg viewBox="-50 -50 100 100" aria-hidden="true">
+      <defs>
+        <filter id="furSoft" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="2.4"/>
+        </filter>
+        <filter id="fur" x="-60%" y="-60%" width="220%" height="220%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="9" result="n"/>
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="5.5" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+        <g id="arm">
+          <line x1="0" y1="0" x2="0" y2="-42"/>
+          <line x1="0" y1="-25" x2="-9" y2="-33"/>
+          <line x1="0" y1="-25" x2="9" y2="-33"/>
+          <line x1="0" y1="-33" x2="-7" y2="-40"/>
+          <line x1="0" y1="-33" x2="7" y2="-40"/>
+        </g>
+      </defs>
+      <!-- 毛茸茸的柔光身体 -->
+      <circle r="40" fill="#DFF1FF" opacity=".16" filter="url(#furSoft)"/>
+      <g filter="url(#furSoft)" stroke="#EAF7FF" stroke-width="5" stroke-linecap="round" fill="none" opacity=".55">
+        <use href="#arm"/>
+        <use href="#arm" transform="rotate(60)"/>
+        <use href="#arm" transform="rotate(120)"/>
+        <use href="#arm" transform="rotate(180)"/>
+        <use href="#arm" transform="rotate(240)"/>
+        <use href="#arm" transform="rotate(300)"/>
+      </g>
+      <!-- 毛茸茸的雪瓣：用噪声扰动边缘，看起来毛绒绒 -->
+      <g filter="url(#fur)" stroke="#F6FCFF" stroke-width="3.2" stroke-linecap="round" fill="none" opacity=".97">
+        <use href="#arm"/>
+        <use href="#arm" transform="rotate(60)"/>
+        <use href="#arm" transform="rotate(120)"/>
+        <use href="#arm" transform="rotate(180)"/>
+        <use href="#arm" transform="rotate(240)"/>
+        <use href="#arm" transform="rotate(300)"/>
+      </g>
+      <circle r="3.4" fill="#FFFFFF" opacity=".92"/>
+    </svg>
+  </button>
+
+  <footer class="track" data-ui>
+    <div class="track-scroll">
+      <div class="stops" id="stops"></div>
+    </div>
+  </footer>
+</div>
+
+<!-- ============ 大雪花里那张照片 ============ -->
+<div class="gift" id="gift">
+  <div class="gift-card">
+    <button class="gift-x" id="giftX" aria-label="关闭">✕</button>
+    <img id="giftImg" alt="" draggable="false">
+    <p class="gift-cap" id="giftCap" data-tk="gift.cap">这朵雪花里，藏着一张照片和一段话。</p>
+  </div>
+</div>
+
+<!-- ============ 回城之后：烟花再来一遍 ============ -->
+<div class="fwshow" id="fwshow" aria-label="烟花">
+  <canvas id="fw2" aria-hidden="true"></canvas>
+  <button class="fwshow-close" id="fwClose" type="button" aria-label="收起烟花">✕</button>
+  <p class="fwshow-hint">点一下，炸一朵特别大的 🎆 · 点 ✕ 收起</p>
+</div>
+
+<!-- ============ 便签层 ============ -->
+<div class="note-layer" id="noteLayer"></div>
+
+<!-- ============ 照片墙 ============ -->
+<div class="modal" id="modal">
+  <div class="modal-card" id="modalCard">
+    <button class="modal-close" id="modalClose" aria-label="关闭">✕</button>
+    <div class="city-head">
+      <div class="e" id="mEmoji">🌊</div>
+      <div>
+        <h2 class="round" id="mName">城市</h2>
+        <div class="dt" id="mDate">—</div>
+      </div>
+    </div>
+    <p class="city-sub" id="mSub"></p>
+    <div class="album" id="mAlbum" hidden>
+      <div class="al-frame">
+        <img id="alImg" alt="" draggable="false">
+        <div class="al-cap"><span class="d" id="alD"></span><span class="t" id="alT"></span></div>
+      </div>
+      <div class="al-nav">
+        <button class="al-btn" id="alPrev" aria-label="上一张">‹</button>
+        <span class="al-cnt" id="alCnt"></span>
+        <button class="al-btn" id="alNext" aria-label="下一张">›</button>
+      </div>
+    </div>
+    <div class="stkr-row" id="mStk" hidden></div>
+    <p class="stkr-hint" id="mStkHint" hidden>点一张，看这张照片 ✨</p>
+    <div class="wall" id="mWall"></div>
+    <p class="city-memory" id="mMemory"></p>
+  </div>
+</div>
+
+<!-- ============ 看大图 ============ -->
+<div class="lb" id="lb">
+  <button class="x" id="lbClose" aria-label="关闭">✕</button>
+  <img id="lbImg" alt="">
+  <div class="cap" id="lbCap"></div>
+</div>
+
+<!-- ============ 终章 · 星球 ============ -->
+<section class="finale" id="finale">
+  <div class="globe-box">
+    <svg id="globe" viewBox="0 0 680 536" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="planetGrad" cx="36%" cy="28%" r="82%">
+          <stop offset="0%" stop-color="#354a92"/>
+          <stop offset="42%" stop-color="#1c2a5e"/>
+          <stop offset="78%" stop-color="#0d1330"/>
+          <stop offset="100%" stop-color="#070a1c"/>
+        </radialGradient>
+        <radialGradient id="atmoGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="72%" stop-color="rgba(120,180,255,0)"/>
+          <stop offset="88%" stop-color="rgba(140,190,255,.28)"/>
+          <stop offset="100%" stop-color="rgba(180,140,255,0)"/>
+        </radialGradient>
+        <radialGradient id="shineGrad" cx="34%" cy="24%" r="58%">
+          <stop offset="0%" stop-color="rgba(255,255,255,.3)"/>
+          <stop offset="55%" stop-color="rgba(255,255,255,.05)"/>
+          <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+        </radialGradient>
+        <linearGradient id="routeGrad" gradientUnits="userSpaceOnUse" x1="180" y1="200" x2="500" y2="330">
+          <stop offset="0%" stop-color="#9BE9D2"/>
+          <stop offset="38%" stop-color="#A7DBFF"/>
+          <stop offset="68%" stop-color="#C9B8FF"/>
+          <stop offset="100%" stop-color="#FFAFC9"/>
+        </linearGradient>
+        <filter id="glowSoft" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="2.2" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <filter id="glowStrong" x="-70%" y="-70%" width="240%" height="240%">
+          <feGaussianBlur stdDeviation="7" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <filter id="nodeGlow" x="-200%" y="-200%" width="500%" height="500%">
+          <feGaussianBlur stdDeviation="3.6" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <clipPath id="planetClip">
+          <circle cx="340" cy="268" r="188"/>
+        </clipPath>
+      </defs>
+
+      <g id="globeGroup">
+        <!-- 大气光晕 -->
+        <circle cx="340" cy="268" r="212" fill="url(#atmoGrad)"/>
+        <!-- 星球本体 -->
+        <circle cx="340" cy="268" r="188" fill="url(#planetGrad)"/>
+        <!-- 经纬网 -->
+        <g clip-path="url(#planetClip)" id="graticule" opacity=".55"></g>
+        <!-- 高光 -->
+        <circle cx="340" cy="268" r="188" fill="url(#shineGrad)"/>
+        <!-- 边缘光 -->
+        <circle cx="340" cy="268" r="187.5" fill="none" stroke="rgba(150,190,255,.34)" stroke-width="1"/>
+        <!-- 轨迹 -->
+        <g id="routes"></g>
+        <!-- 飞行的光点 -->
+        <circle id="traveler" r="3.4" fill="#FFFFFF" filter="url(#nodeGlow)" opacity="0"/>
+        <!-- 城市节点 -->
+        <g id="nodes"></g>
+      </g>
+    </svg>
+  </div>
+
+  <div class="finale-text">
+    <p class="q stage-fade" id="fq" data-tk="fin.q">「世界是我的牡蛎，我要用利剑把它撬开。」</p>
+    <p class="src stage-fade" id="fs" data-tk="fin.src">—— 莎士比亚</p>
+    <p class="after stage-fade" id="fa" data-tk="fin.after">后来我发现，牡蛎其实不用撬。<br>和你在一起的时候，它自己就开了。</p>
+    <p class="bless stage-fade cakeable" id="fb" title="点蛋糕 🎂" data-tk="fin.bless">生日快乐 🎂</p>
+    <p class="next stage-fade" id="fn" data-tk="fin.next">下一座城，还等你一起</p>
+    <p class="sign stage-fade" id="fsign"><span data-tk="fin.sign">示例署名 · 20XX.XX.XX</span></p>
+  </div>
+</section>
+
+<!-- ============ 结尾 A · 全部照片走一遍 ============ -->
+<div class="reel" id="reel" aria-label="我们的照片">
+  <div class="reel-frames">
+    <div class="reel-frame" id="reelA"><img alt=""></div>
+    <div class="reel-frame" id="reelB"><img alt=""></div>
+  </div>
+  <div class="reel-meta">
+    <span class="reel-city" id="reelCity"></span>
+    <span class="reel-count"><b id="reelNum">1</b><span id="reelAll">/ 35</span></span>
+  </div>
+  <div class="reel-bar"><i id="reelBar"></i></div>
+  <button class="reel-skip" id="reelSkip" data-tk="reel.skip">跳过 · 直接看结尾</button>
+</div>
+
+<!-- ============ 结尾 B · 三十岁 ============ -->
+<section class="fin30" id="fin30">
+  <canvas class="f30-fw" id="fw" aria-hidden="true"></canvas>
+  <div class="f30-inner">
+    <p class="f30-date" data-tk="f30.date">20XX · XX · XX</p>
+    <div class="f30-num" aria-label="三十岁"><span>30</span></div>
+    <p class="f30-title" data-tk="f30.title">生日快乐</p>
+    <div class="f30-rule"></div>
+    <ul class="f30-lines">
+      <li data-tk="f30.l1">希望你今后依然漂亮生动</li>
+      <li data-tk="f30.l2">依然能做自己喜欢的事情，去自己想去的地方</li>
+      <li data-tk="f30.l3">希望我们能一起去更多的地方，探索更大的世界</li>
+      <li data-tk="f30.l4">我会一直陪着你</li>
+    </ul>
+    <!-- 背景音乐：示例《示例》，audio/ 里有音频文件就自动接上 -->
+    <div class="f30-voice" id="f30Voice">
+      <button class="v-play" id="vPlay" type="button" aria-label="播放或暂停音乐">
+        <svg class="v-ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.3 18.2 12 9 17.7z"/></svg>
+        <svg class="v-ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 6.2h2.7v11.6H8.6zM12.7 6.2h2.7v11.6h-2.7z"/></svg>
+      </button>
+      <div class="v-body">
+        <p class="v-lab" id="vLab" data-tk="f30.voiceLab">🎵 点我播放音乐</p>
+        <div class="v-track" id="vTrack"><i id="vBar"></i></div>
+        <p class="v-time"><span id="vNow">0:00</span> / <span id="vAll">--:--</span></p>
+      </div>
+    </div>
+    <audio id="vAudio" preload="auto" loop></audio>
+    <p class="f30-sign" data-tk="f30.sign">示例署名</p>
+    <div class="f30-actions">
+      <button class="f30-btn" id="f30Replay" data-tk="f30.replay">再看一遍照片</button>
+      <button class="f30-btn ghost" id="f30Back" data-tk="f30.back">回到我们的城市</button>
+    </div>
+  </div>
+</section>
+
+<script>
+"use strict";
+/* ==============================================================
+   0. 工具
+   ============================================================== */
+const $  = (s) => document.querySelector(s);
+const pSrc = (f) => "photos/" + f;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const rand  = (a, b) => a + Math.random() * (b - a);
+const pick  = (arr) => arr[(Math.random() * arr.length) | 0];
+const shuffled = (arr) => {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = (Math.random() * (i + 1)) | 0;
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+};
+
+/* ==============================================================
+   0.5 声音
+   --------------------------------------------------------------
+   背景音乐只有一首：示例《示例》（audio/ 里的音频内联进来）。
+   这里只保留点击 / 收雪花 / 亮城 / 便签这些短音效，不再合成 BGM。
+   ============================================================== */
+const SFX = (() => {
+  let ctx = null, master = null, bedBus = null, sfxBus = null, conv = null;
+  let started = false, bedRunning = false, bedTimer = null;
+  let chordIdx = 0, collectIdx = 0, lastBoom = 0;
+  let muted = false;
+  try { muted = localStorage.getItem("yy_mute") === "1"; } catch (e) {}
+
+  const PENTA = [0, 2, 4, 7, 9];              // 五声音阶
+  const HZ = (semi) => 261.63 * Math.pow(2, semi / 12);
+
+  // Cmaj9 → Am9 → Fmaj7 → G6，慢慢循环
+  const CHORDS = [
+    [0, 7, 12, 14, 16],
+    [-3, 4, 9, 11, 14],
+    [-7, 0, 5, 9, 12],
+    [-5, 2, 7, 11, 14]
+  ];
+
+  function noiseBuf(dur) {
+    const len = Math.floor(ctx.sampleRate * dur);
+    const b = ctx.createBuffer(1, len, ctx.sampleRate);
+    const d = b.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    return b;
+  }
+
+  function irBuf(dur, decay) {
+    const len = Math.floor(ctx.sampleRate * dur);
+    const b = ctx.createBuffer(2, len, ctx.sampleRate);
+    for (let c = 0; c < 2; c++) {
+      const d = b.getChannelData(c);
+      for (let i = 0; i < len; i++) {
+        d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay);
+      }
+    }
+    return b;
+  }
+
+  function ensure() {
+    if (ctx) return ctx;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    ctx = new AC();
+
+    master = ctx.createGain();
+    master.gain.value = 0;
+    master.connect(ctx.destination);
+
+    conv = ctx.createConvolver();
+    conv.buffer = irBuf(3.1, 2.6);
+    const wet = ctx.createGain();
+    wet.gain.value = 0.5;
+    conv.connect(wet);
+    wet.connect(master);
+
+    bedBus = ctx.createGain(); bedBus.gain.value = 0.85;
+    bedBus.connect(master); bedBus.connect(conv);
+
+    sfxBus = ctx.createGain(); sfxBus.gain.value = 0.9;
+    sfxBus.connect(master); sfxBus.connect(conv);
+
+    return ctx;
+  }
+
+  function bell(f, vol, dur, when, bus) {
+    const t = (when || ctx.currentTime);
+    const host = bus || sfxBus;
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "sine";
+    o.frequency.setValueAtTime(f, t);
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(vol, t + 0.014);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(host);
+    o.start(t); o.stop(t + dur + 0.06);
+
+    const o2 = ctx.createOscillator(), g2 = ctx.createGain();
+    o2.type = "sine";
+    o2.frequency.setValueAtTime(f * 2.005, t);
+    g2.gain.setValueAtTime(0, t);
+    g2.gain.linearRampToValueAtTime(vol * 0.3, t + 0.01);
+    g2.gain.exponentialRampToValueAtTime(0.0001, t + dur * 0.55);
+    o2.connect(g2); g2.connect(host);
+    o2.start(t); o2.stop(t + dur);
+  }
+
+  function pad(f, vol, dur, t) {
+    const lp = ctx.createBiquadFilter();
+    lp.type = "lowpass"; lp.frequency.value = 720; lp.Q.value = 0.5;
+
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(vol, t + 2.8);
+    g.gain.linearRampToValueAtTime(vol * 0.82, t + dur - 2.6);
+    g.gain.linearRampToValueAtTime(0.0001, t + dur);
+
+    lp.connect(g); g.connect(bedBus);
+
+    [-6, 6].forEach((det) => {
+      const o = ctx.createOscillator();
+      o.type = "triangle";
+      o.frequency.value = f;
+      o.detune.value = det;
+      o.connect(lp);
+      o.start(t); o.stop(t + dur + 0.1);
+    });
+  }
+
+  /* 原来这里会一直铺一层合成的和弦垫底（旧 BGM）。
+     现在整站的音乐只用示例《示例》，所以彻底停掉这一层，只留操作音效。 */
+  function bedStep() { /* 已停用 */ }
+
+  return {
+    get muted() { return muted; },
+
+    start() {
+      try {
+        if (!ensure()) return;
+        if (ctx.state === "suspended") ctx.resume();
+        if (!started) {
+          started = true;
+          master.gain.setValueAtTime(0, ctx.currentTime);
+          master.gain.linearRampToValueAtTime(muted ? 0 : 0.85, ctx.currentTime + 2.2);
+          /* 不再启动合成 BGM（bedStep 已停用），音乐交给《示例》 */
+        } else if (!muted) {
+          master.gain.linearRampToValueAtTime(0.85, ctx.currentTime + 0.8);
+        }
+      } catch (e) {}
+    },
+
+    toggle() {
+      muted = !muted;
+      try { localStorage.setItem("yy_mute", muted ? "1" : "0"); } catch (e) {}
+      try {
+        if (ctx) master.gain.linearRampToValueAtTime(muted ? 0 : 0.85, ctx.currentTime + 0.5);
+      } catch (e) {}
+      return muted;
+    },
+
+    /* 收雪花：音高一级一级往上爬，边玩边凑出一段旋律 */
+    collect(n) {
+      if (!ctx || muted) return;
+      try {
+        const t = ctx.currentTime;
+        const times = Math.min(n || 1, 3);
+        for (let k = 0; k < times; k++) {
+          const i = collectIdx++ % 20;
+          const semi = PENTA[i % 5] + 12 * Math.floor(i / 5) + 12;
+          bell(HZ(semi), 0.13, 1.5, t + k * 0.075);
+        }
+      } catch (e) {}
+    },
+
+    /* 点亮一座城 */
+    unlock() {
+      if (!ctx || muted) return;
+      try {
+        const t = ctx.currentTime + 0.02;
+        [0, 7, 12, 19].forEach((semi, i) => {
+          bell(HZ(semi + 12), 0.11, 1.7, t + i * 0.085);
+        });
+        const g = ctx.createGain();
+        const n = ctx.createBufferSource();
+        n.buffer = noiseBuf(0.5);
+        const bp = ctx.createBiquadFilter();
+        bp.type = "bandpass"; bp.frequency.value = 2600; bp.Q.value = 0.8;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.linearRampToValueAtTime(0.05, t + 0.06);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.5);
+        n.connect(bp); bp.connect(g); g.connect(sfxBus);
+        n.start(t); n.stop(t + 0.55);
+      } catch (e) {}
+    },
+
+    /* 便签落下来：纸张的沙沙声 */
+    note() {
+      if (!ctx || muted) return;
+      try {
+        const t = ctx.currentTime;
+        const n = ctx.createBufferSource();
+        n.buffer = noiseBuf(0.42);
+        const bp = ctx.createBiquadFilter();
+        bp.type = "bandpass";
+        bp.frequency.setValueAtTime(1500, t);
+        bp.frequency.linearRampToValueAtTime(3400, t + 0.35);
+        bp.Q.value = 1.1;
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.linearRampToValueAtTime(0.075, t + 0.05);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.4);
+        n.connect(bp); bp.connect(g); g.connect(sfxBus);
+        n.start(t); n.stop(t + 0.45);
+
+        const o = ctx.createOscillator(), og = ctx.createGain();
+        o.type = "sine";
+        o.frequency.setValueAtTime(210, t);
+        o.frequency.exponentialRampToValueAtTime(140, t + 0.18);
+        og.gain.setValueAtTime(0.0001, t);
+        og.gain.linearRampToValueAtTime(0.06, t + 0.02);
+        og.gain.exponentialRampToValueAtTime(0.0001, t + 0.28);
+        o.connect(og); og.connect(sfxBus);
+        o.start(t); o.stop(t + 0.32);
+      } catch (e) {}
+    },
+
+    /* 打开一座城的照片 */
+    open() {
+      if (!ctx || muted) return;
+      try {
+        const t = ctx.currentTime;
+        bell(HZ(12), 0.08, 1.9, t);
+        bell(HZ(19), 0.055, 2.1, t + 0.05);
+      } catch (e) {}
+    },
+
+    /* 烟花炸开的声音：噪声下扫 + 低频"咚" + 特别版的高频噼啪 */
+    boom(vol, big) {
+      if (!ctx || muted) return;
+      try {
+        const t = ctx.currentTime;
+        if (t - lastBoom < 0.1) return;          // 节流，避免一堆烟花同时炸时糊成一团
+        lastBoom = t;
+        const v = (vol == null ? 1 : vol) * 0.6;
+        // 爆炸主体：柔和的低通噪声"呼——"，不再是刺耳的带通下扫
+        const n = ctx.createBufferSource();
+        n.buffer = noiseBuf(0.6);
+        const lp = ctx.createBiquadFilter();
+        lp.type = "lowpass"; lp.Q.value = 0.4;
+        lp.frequency.setValueAtTime(big ? 2200 : 1700, t);
+        lp.frequency.exponentialRampToValueAtTime(320, t + 0.4);
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.linearRampToValueAtTime(v * 0.42, t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + (big ? 0.52 : 0.4));
+        n.connect(lp); lp.connect(g); g.connect(sfxBus);
+        n.start(t); n.stop(t + 0.6);
+        // 低频托底：轻轻"噗"一下就够，别闷
+        const o = ctx.createOscillator(), og = ctx.createGain();
+        o.type = "sine";
+        o.frequency.setValueAtTime(big ? 96 : 82, t);
+        o.frequency.exponentialRampToValueAtTime(big ? 52 : 58, t + 0.26);
+        og.gain.setValueAtTime(0.0001, t);
+        og.gain.linearRampToValueAtTime(v * 0.3, t + 0.018);
+        og.gain.exponentialRampToValueAtTime(0.0001, t + (big ? 0.4 : 0.3));
+        o.connect(og); og.connect(sfxBus);
+        o.start(t); o.stop(t + 0.45);
+        // 细碎火星的沙沙声（很轻，只做点缀）
+        if (big) {
+          const n2 = ctx.createBufferSource();
+          n2.buffer = noiseBuf(0.34);
+          const hp = ctx.createBiquadFilter();
+          hp.type = "highpass"; hp.frequency.value = 4200;
+          const g2 = ctx.createGain();
+          g2.gain.setValueAtTime(0.0001, t);
+          g2.gain.linearRampToValueAtTime(v * 0.1, t + 0.06);
+          g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.32);
+          n2.connect(hp); hp.connect(g2); g2.connect(sfxBus);
+          n2.start(t + 0.03); n2.stop(t + 0.36);
+        }
+      } catch (e) {}
+    },
+
+    /* 终章：只留一点空灵的点缀音，不再铺和弦垫底（音乐让《示例》来） */
+    finale() {
+      if (!ctx || muted) return;
+      try {
+        const t = ctx.currentTime + 0.1;
+        [0, 7, 12, 16, 19, 24].forEach((semi, i) => {
+          bell(HZ(semi), 0.055, 3.4, t + 0.5 + i * 0.42);
+        });
+      } catch (e) {}
+    }
+  };
+})();
+
+/* ==============================================================
+   1. 数据
+   --------------------------------------------------------------
+   ★ 想改文案 / 改城市 / 改顺序，改这里就行
+   ============================================================== */
+const CITIES = [
+  {
+    slug: "c01", name: "第一站", emoji: "🌱", date: "",
+    sub: "在这里写下你们故事开始的地方。", need: 3,
+    note: "在这里写下你们故事开始的地方。",
+    photos: [
+      { f: "s01-1.jpg" },
+      { f: "s01-2.jpg" },
+      { f: "s01-3.jpg" }
+    ],
+    cards: []
+  },
+  {
+    slug: "c02", name: "第二站", emoji: "🐚", date: "",
+    sub: "这一站，放一段只有你们懂的回忆。", need: 6,
+    note: "这一站，放一段只有你们懂的回忆。",
+    photos: [
+      { f: "s02-1.jpg" },
+      { f: "s02-2.jpg" },
+      { f: "s02-3.jpg" }
+    ],
+    cards: []
+  },
+  {
+    slug: "c03", name: "第三站", emoji: "⛲", date: "",
+    sub: "路途中偶然停下的一站，也值得记下来。", need: 9,
+    note: "路途中偶然停下的一站，也值得记下来。",
+    photos: [
+      { f: "s03-1.jpg" },
+      { f: "s03-2.jpg" },
+      { f: "s03-3.jpg" }
+    ],
+    cards: []
+  },
+  {
+    slug: "c04", name: "第四站", emoji: "🐼", date: "",
+    sub: "把当时最想说的话，留在这里。", need: 12,
+    note: "把当时最想说的话，留在这里。",
+    photos: [
+      { f: "s04-1.jpg" },
+      { f: "s04-2.jpg" },
+      { f: "s04-3.jpg" }
+    ],
+    cards: []
+  },
+  {
+    slug: "c05", name: "第五站", emoji: "🌶️", date: "",
+    sub: "一起走过的日子，拼成了这张地图。", need: 15,
+    note: "一起走过的日子，拼成了这张地图。",
+    photos: [
+      { f: "s05-1.jpg" },
+      { f: "s05-2.jpg" },
+      { f: "s05-3.jpg" }
+    ],
+    cards: []
+  },
+  {
+    slug: "c06", name: "第六站", emoji: "🌊", date: "",
+    sub: "有些瞬间，按下快门就成了永远。", need: 18,
+    note: "有些瞬间，按下快门就成了永远。",
+    photos: [
+      { f: "s06-1.jpg" },
+      { f: "s06-2.jpg" },
+      { f: "s06-3.jpg" }
+    ],
+    cards: []
+  },
+  {
+    slug: "c07", name: "第七站", emoji: "🍜", date: "",
+    sub: "旅行的意义，是身边的人。", need: 21,
+    note: "旅行的意义，是身边的人。",
+    photos: [
+      { f: "s07-1.jpg" },
+      { f: "s07-2.jpg" },
+      { f: "s07-3.jpg" }
+    ],
+    cards: []
+  },
+  {
+    slug: "c08", name: "第八站", emoji: "🐫", date: "",
+    sub: "写一句给未来的话吧。", need: 24,
+    note: "写一句给未来的话吧。",
+    photos: [
+      { f: "s08-1.jpg" },
+      { f: "s08-2.jpg" },
+      { f: "s08-3.jpg" }
+    ],
+    cards: []
+  },
+  {
+    slug: "c09", name: "第九站", emoji: "💐", date: "",
+    sub: "这一页，留给最重要的你。", need: 27,
+    note: "这一页，留给最重要的你。",
+    photos: [
+      { f: "s09-1.jpg" },
+      { f: "s09-2.jpg" },
+      { f: "s09-3.jpg" }
+    ],
+    cards: []
+  },
+  {
+    slug: "c10", name: "第十站", emoji: "🍒", date: "",
+    sub: "故事还在继续，下一站见。", need: 30,
+    note: "故事还在继续，下一站见。",
+    photos: [
+      { f: "s10-1.jpg" },
+      { f: "s10-2.jpg" },
+      { f: "s10-3.jpg" }
+    ],
+    cards: []
+  }
+];
+
+const TOTAL_FLAKES = CITIES.reduce((m, c) => Math.max(m, c.need), 0);
+
+/* 便签文案 —— 收集雪花时随机飘出来的话 */
+/* 额外便签：一句一张，夹在城市与城市之间 */
+const EXTRA_NOTES = [
+  { at: 2,  t: "故事从这里开始" },
+  { at: 5,  t: "把想说的话，写进这片星空" },
+  { at: 8,  t: "每一朵雪花，都是一段回忆" },
+  { at: 13, t: "谢谢你陪我走过这些路" },
+  { at: 19, t: "下一站，去更远的地方" },
+  { at: 25, t: "期待下次和你见面！" }
+];
+
+/* ==============================================================
+   2. 星星背景
+   ============================================================== */
+(function buildStars() {
+  const box = $("#stars");
+  const n = window.innerWidth < 640 ? 90 : 150;
+  let html = "";
+  for (let i = 0; i < n; i++) {
+    const s = rand(0.7, 2.4);
+    html += `<span class="star" style="
+      left:${rand(0, 100).toFixed(2)}%;
+      top:${rand(0, 100).toFixed(2)}%;
+      width:${s.toFixed(2)}px;height:${s.toFixed(2)}px;
+      animation-delay:${rand(0, 5).toFixed(2)}s;
+      animation-duration:${rand(2.8, 6.5).toFixed(2)}s;
+      opacity:${rand(0.15, 0.8).toFixed(2)}"></span>`;
+  }
+  box.innerHTML = html;
+})();
+
+/* ==============================================================
+   3. 雪花粒子系统
+   ============================================================== */
+const cvs = $("#snow");
+const ctx = cvs.getContext("2d");
+let W = 0, H = 0, DPR = 1;
+
+function resize() {
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = window.innerWidth;
+  H = window.innerHeight;
+  cvs.width = Math.round(W * DPR);
+  cvs.height = Math.round(H * DPR);
+  cvs.style.width = W + "px";
+  cvs.style.height = H + "px";
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+}
+resize();
+window.addEventListener("resize", resize);
+
+const TYPES = ["star6", "dot", "spark", "hex", "star6"];
+const HUES = ["#FFFFFF", "#FFFFFF", "#D9ECFF", "#FFE4F1", "#FFF4CE", "#DCFFF4"];
+
+let flakes = [];
+let ripples = [];
+let sparks = [];
+let pointer = { x: -999, y: -999, active: false };
+let maxFlakes = 44;
+
+class Flake {
+  constructor(first) { this.reset(first); }
+  reset(first) {
+    this.x = rand(0, W);
+    this.y = first ? rand(-H * 0.1, H) : rand(-60, -10);
+    this.r = rand(2.1, 6.8);
+    this.vy = rand(0.18, 0.72);
+    this.vx = rand(-0.22, 0.22);
+    this.ph = rand(0, Math.PI * 2);
+    this.sw = rand(0.25, 0.95);
+    this.rot = rand(0, Math.PI * 2);
+    this.vr = rand(-0.012, 0.012);
+    this.type = pick(TYPES);
+    this.hue = pick(HUES);
+    this.a = rand(0.4, 0.95);
+    this.scale = rand(0.85, 1.15);
+    this.pull = 0;
+    this.dead = false;
+  }
+  update(dt) {
+    this.ph += 0.012 * dt;
+    // 磁吸
+    let ax = 0, ay = 0;
+    if (pointer.active) {
+      const dx = pointer.x - this.x, dy = pointer.y - this.y;
+      const d = Math.hypot(dx, dy) || 1;
+      if (d < 170) {
+        const f = (1 - d / 170) ** 2 * 2.4;
+        ax = (dx / d) * f;
+        ay = (dy / d) * f;
+        this.pull = Math.min(1, this.pull + 0.06 * dt);
+      } else {
+        this.pull *= 0.92;
+      }
+    } else {
+      this.pull *= 0.92;
+    }
+    this.x += (this.vx + Math.sin(this.ph) * this.sw * 0.42) * dt + ax * dt;
+    this.y += this.vy * dt + ay * dt;
+    this.rot += this.vr * dt;
+
+    if (this.y > H + 40) this.reset(false);
+    if (this.x < -50) this.x = W + 40;
+    if (this.x > W + 50) this.x = -40;
+  }
+  draw() {
+    const r = this.r * this.scale * (1 + this.pull * 0.35);
+    ctx.save();
+    ctx.translate(this.x, this.y);
+    ctx.rotate(this.rot);
+    ctx.globalAlpha = this.a * (0.75 + this.pull * 0.25);
+    ctx.strokeStyle = this.hue;
+    ctx.fillStyle = this.hue;
+    ctx.shadowColor = this.hue;
+    ctx.shadowBlur = 9 + this.pull * 8;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+
+    if (this.type === "dot") {
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.62, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (this.type === "hex") {
+      ctx.beginPath();
+      for (let i = 0; i < 6; i++) {
+        const a = (i * Math.PI) / 3;
+        const px = Math.cos(a) * r * 0.95;
+        const py = Math.sin(a) * r * 0.95;
+        i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+      }
+      ctx.closePath();
+      ctx.globalAlpha *= 0.55;
+      ctx.fill();
+    } else if (this.type === "spark") {
+      const L = r * 2.1;
+      ctx.lineWidth = Math.max(0.9, r * 0.3);
+      ctx.beginPath();
+      ctx.moveTo(-L, 0); ctx.lineTo(L, 0);
+      ctx.moveTo(0, -L); ctx.lineTo(0, L);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.45, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      // star6
+      ctx.lineWidth = Math.max(0.9, r * 0.26);
+      for (let i = 0; i < 6; i++) {
+        const a = (i * Math.PI) / 3;
+        const ex = Math.cos(a) * r * 1.75;
+        const ey = Math.sin(a) * r * 1.75;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(ex, ey);
+        ctx.stroke();
+        // 小枝
+        const bx = Math.cos(a) * r * 1.0;
+        const by = Math.sin(a) * r * 1.0;
+        ctx.beginPath();
+        ctx.moveTo(bx, by);
+        ctx.lineTo(bx + Math.cos(a + 0.95) * r * 0.62, by + Math.sin(a + 0.95) * r * 0.62);
+        ctx.moveTo(bx, by);
+        ctx.lineTo(bx + Math.cos(a - 0.95) * r * 0.62, by + Math.sin(a - 0.95) * r * 0.62);
+        ctx.stroke();
+      }
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+}
+
+function buildFlakes() {
+  flakes = [];
+  const n = Math.min(maxFlakes, Math.round((W * H) / 9000));
+  for (let i = 0; i < n; i++) flakes.push(new Flake(true));
+}
+
+function spawnFlakeIfNeeded() {
+  const target = Math.min(maxFlakes, Math.round((W * H) / 9000));
+  if (flakes.length < target) flakes.push(new Flake(false));
+}
+
+/* 收集时的小爆点 */
+function addSparks(x, y, n, hue) {
+  for (let i = 0; i < n; i++) {
+    const a = rand(0, Math.PI * 2);
+    const sp = rand(0.6, 3.4);
+    sparks.push({
+      x, y,
+      vx: Math.cos(a) * sp,
+      vy: Math.sin(a) * sp - 0.6,
+      r: rand(1, 2.8),
+      life: 1,
+      decay: rand(0.018, 0.038),
+      hue: hue || pick(HUES)
+    });
+  }
+}
+
+/* 收集时的涟漪 */
+function addRipple(x, y) {
+  ripples.push({ x, y, r: 6, life: 1 });
+}
+
+/* 主循环 */
+let lastT = performance.now();
+let running = false;
+let snowStopped = false;
+
+function loop(now) {
+  if (!running) return;
+  const dt = clamp((now - lastT) / 16.667, 0.5, 2.2);
+  lastT = now;
+
+  ctx.clearRect(0, 0, W, H);
+
+  if (!snowStopped) spawnFlakeIfNeeded();
+
+  for (const f of flakes) f.update(dt);
+  for (const f of flakes) f.draw();
+
+  // 涟漪
+  for (let i = ripples.length - 1; i >= 0; i--) {
+    const rp = ripples[i];
+    rp.r += 3.2 * dt;
+    rp.life -= 0.045 * dt;
+    if (rp.life <= 0) { ripples.splice(i, 1); continue; }
+    ctx.save();
+    ctx.globalAlpha = rp.life * 0.55;
+    ctx.strokeStyle = "#EAF6FF";
+    ctx.lineWidth = 1.6 * rp.life;
+    ctx.beginPath();
+    ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // 火花
+  for (let i = sparks.length - 1; i >= 0; i--) {
+    const s = sparks[i];
+    s.x += s.vx * dt;
+    s.y += s.vy * dt;
+    s.vy += 0.035 * dt;
+    s.vx *= 0.985;
+    s.life -= s.decay * dt;
+    if (s.life <= 0) { sparks.splice(i, 1); continue; }
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, s.life);
+    ctx.fillStyle = s.hue;
+    ctx.shadowColor = s.hue;
+    ctx.shadowBlur = 10;
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r * s.life, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  requestAnimationFrame(loop);
+}
+
+/* ---- 指针 ---- */
+function localPoint(e) {
+  return { x: e.clientX, y: e.clientY };
+}
+
+cvs.addEventListener("pointermove", (e) => {
+  const p = localPoint(e);
+  pointer.x = p.x; pointer.y = p.y; pointer.active = true;
+});
+cvs.addEventListener("pointerleave", () => { pointer.active = false; });
+
+cvs.addEventListener("pointerdown", (e) => {
+  if (!running) return;
+  const p = localPoint(e);
+  pointer.x = p.x; pointer.y = p.y; pointer.active = true;
+  collectAt(p.x, p.y);
+});
+
+/* 手指抬起后松开磁吸，否则雪花会一直聚在最后点击的位置 */
+cvs.addEventListener("pointerup", (e) => {
+  if (e.pointerType && e.pointerType !== "mouse") pointer.active = false;
+});
+cvs.addEventListener("pointercancel", () => { pointer.active = false; });
+
+function collectAt(x, y) {
+  if (snowStopped) return;
+  const R = window.innerWidth < 640 ? 96 : 82;
+  let got = 0;
+  for (let i = flakes.length - 1; i >= 0; i--) {
+    const f = flakes[i];
+    const dx = f.x - x, dy = f.y - y;
+    if (dx * dx + dy * dy < R * R) {
+      addSparks(f.x, f.y, 5 + ((Math.random() * 4) | 0), f.hue);
+      flakes.splice(i, 1);
+      got++;
+    }
+  }
+  if (got === 0) {
+    // 点空了也给一点回应
+    addSparks(x, y, 3, "#D9ECFF");
+    ripples.push({ x, y, r: 2, life: 0.5 });
+    return;
+  }
+  addRipple(x, y);
+  SFX.collect(got);
+  gainFlakes(got);
+}
+
+/* ==============================================================
+   4. 游戏状态
+   ============================================================== */
+const state = {
+  count: 0,
+  unlocked: new Set(),
+  fresh: new Set(),   // 新解锁未查看
+  lastNoteAt: -99,
+  noteIdx: 0,
+  finished: false,
+  hintGone: false,
+  gateOK: new Set(),   // 已确认「不在公司」的城
+  skipped: new Set()   // 点了「先不看」的城：先锁着，但不挡后面的城
+};
+
+/* 有一座城，点开前先确认一下 */
+const CITY_GATE = {
+  8: {
+    tag: "解 锁 之 前",
+    title: "这一页，建议一个人看",
+    body: "这里放一段你写给对方的话。\n\n准备好了，就点下面。",
+    ok: "好，打开它",
+    cancel: "等一下，先不看"
+  }
+};
+const gateDismissed = new Set();
+
+const countEl = $("#count");
+const totalEl = $("#total");
+const barFill = $("#barFill");
+const cityNum = $("#cityNum");
+const stopsEl = $("#stops");
+const hintEl = $("#hint");
+
+totalEl.textContent = "/ " + TOTAL_FLAKES;
+
+function buildStops() {
+  stopsEl.innerHTML = CITIES.map((c, i) => {
+    const locked = !state.unlocked.has(i);
+    return `<button class="stop ${locked ? "locked" : "open"}" data-i="${i}" aria-label="${c.name}">
+      <div class="card">
+        <div class="e">${c.emoji}</div>
+        <div class="nm round">${locked ? "？？？" : c.name}</div>
+        <div class="sb">${locked ? "&nbsp;" : c.sub}</div>
+        ${locked ? `<div class="need">${c.need} ❄️</div>` : ""}
+      </div>
+    </button>`;
+  }).join("");
+
+  stopsEl.querySelectorAll(".stop").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const i = +btn.dataset.i;
+      if (!state.unlocked.has(i)) {
+        // 锁着但已经够朵数的「确认城」：点它可以再弹一次
+        if (CITY_GATE[i] && !state.gateOK.has(i) && state.count >= CITIES[i].need) openGate(i);
+        return;
+      }
+      openCity(i);
+    });
+  });
+}
+
+function refreshStop(i) {
+  const c = CITIES[i];
+  const btn = stopsEl.querySelector(`.stop[data-i="${i}"]`);
+  if (!btn) return;
+  btn.classList.remove("locked", "pop", "fresh");
+  btn.classList.add("open");
+  btn.querySelector(".nm").textContent = c.name;
+  btn.querySelector(".sb").innerHTML = c.sub;
+  const need = btn.querySelector(".need");
+  if (need) need.remove();
+  // 触发弹跳
+  void btn.offsetWidth;
+  btn.classList.add("pop");
+  setTimeout(() => btn.classList.remove("pop"), 800);
+}
+
+function gainFlakes(n) {
+  if (state.finished) return;
+  state.count += n;
+
+  countEl.textContent = state.count;
+  countEl.classList.add("bump");
+  setTimeout(() => countEl.classList.remove("bump"), 190);
+
+  const p = clamp(state.count / TOTAL_FLAKES, 0, 1);
+  barFill.style.width = (p * 100).toFixed(2) + "%";
+
+  // 后期雪花更密一点，别让人点到烦
+  maxFlakes = 44 + Math.round(p * 22);
+
+  if (!state.hintGone && state.count >= 3) {
+    state.hintGone = true;
+    hintEl.classList.add("gone");
+  }
+
+  checkUnlock();
+  maybeExtraNote();
+}
+
+function checkUnlock() {
+  for (let i = 0; i < CITIES.length; i++) {
+    const c = CITIES[i];
+    if (state.unlocked.has(i) || state.skipped.has(i)) continue;
+    if (state.count < c.need) continue;
+    // 需要确认场合的城：先弹确认，不确认就不解锁
+    if (CITY_GATE[i] && !state.gateOK.has(i)) {
+      if (!gateDismissed.has(i)) openGate(i);
+      return;
+    }
+    unlockCity(i);
+  }
+}
+
+/* 该亮的都亮了（点过「先不看」的城不算） */
+function allLit() {
+  for (let i = 0; i < CITIES.length; i++) {
+    if (!state.unlocked.has(i) && !state.skipped.has(i)) return false;
+  }
+  return true;
+}
+
+/* 点了「先不看」的城：卡片先挂个「先放着」，不挡路 */
+function markHeld(i) {
+  const btn = stopsEl.querySelector(`.stop[data-i="${i}"]`);
+  if (!btn) return;
+  btn.classList.add("held");
+  const need = btn.querySelector(".need");
+  if (need) need.textContent = "先放着";
+}
+
+/* ---------- 解锁前的确认闸门 ---------- */
+let gateEl = null;
+function openGate(i) {
+  const g = CITY_GATE[i];
+  if (!g || gateEl) return;
+  gateDismissed.delete(i);
+  const d = document.createElement("div");
+  d.className = "gate";
+  d.innerHTML = '<div class="gate-card">' +
+      '<p class="gate-tag">' + g.tag + '</p>' +
+      '<h3 class="gate-t">' + g.title + '</h3>' +
+      '<p class="gate-b">' + g.body.replace(/\n/g, "<br>") + '</p>' +
+      '<div class="gate-btns">' +
+        '<button class="gate-btn ok" type="button">' + g.ok + '</button>' +
+        '<button class="gate-btn no" type="button">' + g.cancel + '</button>' +
+      '</div>' +
+    '</div>';
+  document.body.appendChild(d);
+  gateEl = d;
+  requestAnimationFrame(() => d.classList.add("on"));
+
+  d.querySelector(".gate-btn.ok").addEventListener("click", () => {
+    closeGate();
+    state.gateOK.add(i);
+    state.skipped.delete(i);
+    unlockCity(i);
+    setTimeout(checkUnlock, 900);
+  });
+  d.querySelector(".gate-btn.no").addEventListener("click", () => {
+    closeGate();
+    gateDismissed.add(i);
+    state.skipped.add(i);        // 这一站先锁着，别卡住后面的城
+    markHeld(i);
+    // 直接放行下一座城，其他照常往下走
+    const next = i + 1;
+    if (next < CITIES.length && !state.unlocked.has(next)) {
+      setTimeout(() => unlockCity(next), 520);
+    } else {
+      checkUnlock();
+    }
+  });
+}
+
+function closeGate() {
+  if (!gateEl) return;
+  const d = gateEl;
+  gateEl = null;
+  d.classList.remove("on");
+  setTimeout(() => d.remove(), 340);
+}
+
+let toastTimer = null;
+
+/* 全解锁后：等最后一座城的照片看完、面板关掉，才进终章 */
+let pendingFinale = false;
+let cityOpenIdx = -1;
+let cityOpenAt = 0;
+
+/* 那朵格外大的雪花：等解锁到示例（示例前一座）之后才慢慢显形 */
+let snowGiftShown = false;
+function revealSnowGift() {
+  if (snowGiftShown) return;
+  const el = document.getElementById("snowGift");
+  if (!el) return;
+  snowGiftShown = true;
+  el.classList.add("show");
+}
+
+function unlockCity(i) {
+  state.unlocked.add(i);
+  state.fresh.add(i);
+  refreshStop(i);
+  const btn = stopsEl.querySelector(`.stop[data-i="${i}"]`);
+  if (btn) btn.classList.add("fresh");
+  cityNum.textContent = state.unlocked.size;
+  SFX.unlock();
+
+  // 第一次解锁时顺手教一下怎么点开照片
+  if (state.unlocked.size === 1) {
+    toast(`${CITIES[i].emoji} ${CITIES[i].name}亮了 · 点卡片看照片`);
+  } else {
+    toast(`${CITIES[i].emoji} 解锁了一座城 · ${CITIES[i].name}`);
+  }
+
+  // 卡片跟着城市走：先让城市亮起来，再弹这座城的卡片
+  setTimeout(() => noteForCity(i), 520);
+
+  // 示例（index 7）是示例前一座：到这儿那朵大雪花才出现
+  if (i >= 7) setTimeout(revealSnowGift, 900);
+
+  if (allLit()) {
+    /* 该亮的都亮了（点过「先不看」的城不算），但先别进最后那页：
+       等她把最后这座城（示例）的照片看完、把面板关掉，再放星球。 */
+    pendingFinale = true;
+    const waitNotes = () => {
+      if (noteBusy || noteQueue.length) { setTimeout(waitNotes, 600); return; }
+      const lit = state.unlocked.size;
+      setTimeout(() => toast(`${lit === CITIES.length ? "十座城都亮了" : lit + " 座城都亮了"} 🐚 点开最后一座城，把照片看完再关掉`), 400);
+      setTimeout(() => {
+        if (pendingFinale) toast("照片看完，点右上角 ✕ 关上，最后一页在等你");
+      }, 26000);
+    };
+    setTimeout(waitNotes, 900);
+  }
+}
+
+function toast(msg) {
+  document.querySelectorAll(".toast").forEach((t) => t.remove());
+  const el = document.createElement("div");
+  el.className = "toast round";
+  el.textContent = msg;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 2700);
+}
+
+/* ==============================================================
+   5. 便签
+   ============================================================== */
+/* 极简 tkGet 兜底：之前移除「改字模块(TK)」时把 tkGet 一起删了，
+   而便签签名/彩蛋便签都靠它取值，缺失会让 pumpNotes 在创建便签时抛 ReferenceError，
+   导致所有小便签都不显示。这里只返回默认文案，不接任何在线文案表。 */
+function tkGet(k, d) { return d; }
+
+const noteLayer = $("#noteLayer");
+let noteBusy = false;
+let noteQueue = [];
+
+/* 卡片只跟城市走：解锁哪座城，就弹哪座城的卡片。
+   内容写在 CITIES[i].note 里，一城一张，不会串。 */
+function noteForCity(i) {
+  const t = CITIES[i] && CITIES[i].note;
+  if (!t) return;
+  if (state.finished) return;
+  noteQueue.push(t);
+  pumpNotes();
+}
+
+function clearNotes() {
+  noteQueue.length = 0;
+  noteLayer.innerHTML = "";
+  noteBusy = false;
+}
+
+/* 收集途中穿插的便签：一句一张，不影响城市卡片 */
+let extraIdx = 0;
+function maybeExtraNote() {
+  if (state.finished) return;
+  let added = false;
+  while (extraIdx < EXTRA_NOTES.length && state.count >= EXTRA_NOTES[extraIdx].at) {
+    noteQueue.push(EXTRA_NOTES[extraIdx].t);
+    extraIdx++;
+    added = true;
+  }
+  if (added) pumpNotes();
+}
+
+function pumpNotes() {
+  if (noteBusy || !noteQueue.length) return;
+  noteBusy = true;
+  const text = noteQueue.shift();
+
+  const el = document.createElement("div");
+  el.className = "note" + (text.length > 56 ? " long" : "");
+  el.innerHTML = `<p class="txt">${text.replace(/\n/g, "<br>")}</p>
+                  <div class="sig">${tkGet("note.sig", "—— 你的朋友")}</div>`;
+  noteLayer.appendChild(el);
+  SFX.note();
+
+  let closed = false;
+  const close = () => {
+    if (closed) return;
+    closed = true;
+    el.classList.add("out");
+    setTimeout(() => {
+      el.remove();
+      noteBusy = false;
+      pumpNotes();
+    }, 340);
+  };
+  el.addEventListener("click", close);
+  // 字多的卡片多留一会儿，别没读完就飞走；但后面还堆着好几张就收紧一点
+  const extra = Math.min(2600, Math.max(0, text.length - 26) * 80);
+  const crowded = noteQueue.length > 2;
+  const hold = crowded ? 3000 + Math.min(900, extra) : 5200 + extra;
+  setTimeout(close, hold);
+
+  // 兜底：动画万一没跑完，1 秒后直接摆正
+  setTimeout(() => {
+    if (parseFloat(getComputedStyle(el).opacity) < 0.98) {
+      el.style.animation = "none";
+      el.style.opacity = "1";
+      el.style.transform = "rotate(-1.6deg)";
+    }
+  }, 1000);
+}
+
+/* 角落里的小惊喜：点那颗星星才会看到 */
+function showEggNote() {
+  const old = document.querySelector(".note.egg-note");
+  if (old) old.remove();
+  const el = document.createElement("div");
+  el.className = "note egg-note";
+  el.innerHTML = `<p class="txt">${tkGet("egg.note", "被你找到了 🐚\n这些城市和雪花，都留在这里。\n还有一句话，想当面告诉你。").replace(/\n/g, "<br>")}</p>
+                  <div class="sig">${tkGet("note.sig", "—— 你的朋友")}</div>`;
+  noteLayer.appendChild(el);
+  try { SFX.note(); } catch (e) {}
+  const close = () => el.remove();
+  el.addEventListener("click", close);
+  setTimeout(close, 12000);
+  const b = $("#egg");
+  if (b) b.classList.add("done");
+}
+
+/* 左下角那个更暗的小心心：自己摸到才看得到 */
+function showSecretNote() {
+  const old = document.querySelector(".note.secret-note");
+  if (old) old.remove();
+  const el = document.createElement("div");
+  el.className = "note secret-note";
+  el.innerHTML = `<p class="txt">${tkGet("secret.note", "🤫 你居然摸到了这个角落。<br>我偷偷藏在这里的话是——<br>往后的每个生日，都想陪你过。<br>故事还很长，我们一起慢慢写。<br>生日快乐 💛")}</p>
+                  <div class="sig">${tkGet("note.sig", "—— 你的朋友")}</div>`;
+  noteLayer.appendChild(el);
+  try { SFX.note(); SFX.collect(3); } catch (e) {}
+  const close = () => el.remove();
+  el.addEventListener("click", close);
+  setTimeout(close, 14000);
+  const b = $("#secretStar");
+  if (b) b.classList.add("done");
+}
+
+/* ==============================================================
+   6. 照片墙
+   ============================================================== */
+const modal = $("#modal");
+const modalCard = $("#modalCard");
+const mWall = $("#mWall");
+
+const lb = $("#lb");
+const lbImg = $("#lbImg");
+const lbCap = $("#lbCap");
+
+function openLightbox(ph, cityName) {
+  lbImg.src = "photos/" + ph.f;
+  lbImg.alt = cityName;
+  const ofName = ph.of || "";
+  const onName = ph.on && !ofName.includes(ph.on) ? ph.on : "";
+  const head = [ph.d, cityName].filter(Boolean).join(" · ");
+  lbCap.innerHTML = `<b>${head}</b>`
+    + (ofName ? `<span class="tt">${ofName}</span>` : "")
+    + (onName ? `<span class="tt sub">${onName}</span>` : "");
+  lb.classList.add("on");
+  SFX.open();
+}
+function closeLightbox() { lb.classList.remove("on"); }
+$("#lbClose").addEventListener("click", closeLightbox);
+lb.addEventListener("click", (e) => { if (e.target === lb) closeLightbox(); });
+
+/* ==============================================================
+   6b. Q版贴纸 × 轮播小相册
+   ============================================================== */
+/* 开源示例版：不加载任何卡通贴纸，整站只保留雪花 */
+const STK = [];   /* 开源示例版：不加载任何卡通贴纸 */
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const mAlbum = $("#mAlbum"), alImg = $("#alImg"), alD = $("#alD"), alT = $("#alT"), alCnt = $("#alCnt");
+const mStk = $("#mStk"), mStkHint = $("#mStkHint");
+let albumList = [], albumIdx = 0, albumTimer = null, albumName = "";
+
+function albumShow(i, user) {
+  if (!albumList.length) return;
+  albumIdx = ((i % albumList.length) + albumList.length) % albumList.length;
+  const ph = albumList[albumIdx];
+  alImg.src = "photos/" + ph.f;
+  alD.textContent = ph.d || "";
+  const ofName = ph.of || "";
+  const onName = ph.on && !ofName.includes(ph.on) ? (" · " + ph.on) : "";
+  alT.textContent = ofName + onName;
+  alT.hidden = !(ofName || onName);
+  alCnt.textContent = `${albumIdx + 1} / ${albumList.length}`;
+  alImg.style.animation = "none"; void alImg.offsetWidth; alImg.style.animation = "";
+  if (user) albumStop();
+}
+function albumStart() { albumStop(); if (!REDUCED) albumTimer = setInterval(() => albumShow(albumIdx + 1), 3800); }
+function albumStop() { if (albumTimer) { clearInterval(albumTimer); albumTimer = null; } }
+function albumSet(list, name) { albumList = list; albumName = name; albumIdx = 0; albumShow(0); albumStart(); }
+
+alImg.addEventListener("click", () => { const ph = albumList[albumIdx]; if (ph) openLightbox(ph, albumName); });
+$("#alPrev").addEventListener("click", () => albumShow(albumIdx - 1, true));
+$("#alNext").addEventListener("click", () => albumShow(albumIdx + 1, true));
+alImg.addEventListener("error", () => { alImg.style.visibility = "hidden"; });
+alImg.addEventListener("load", () => { alImg.style.visibility = "visible"; });
+
+function openCity(i) {
+  // 打开城市时先把还挂着的卡片收掉，别透过弹窗看字
+  clearNotes();
+  cityOpenIdx = i;
+  cityOpenAt = Date.now();
+  const c = CITIES[i];
+  $("#mEmoji").textContent = c.emoji;
+  $("#mName").textContent = c.name;
+  $("#mDate").textContent = c.date;
+  $("#mSub").textContent = c.sub;
+  $("#mName").dataset.tk = "city." + i + ".name";
+  $("#mDate").dataset.tk = "city." + i + ".date";
+  $("#mSub").dataset.tk = "city." + i + ".sub";
+  const mem = c.memory || "";
+  $("#mMemory").innerHTML = mem;
+  $("#mMemory").hidden = !mem;
+
+  const realPhotos = (c.photos || []).filter((p) => !p.pending);
+
+  /* 轮播小相册 */
+  if (realPhotos.length) {
+    mAlbum.hidden = false;
+    albumSet(realPhotos, c.name);
+  } else {
+    mAlbum.hidden = true;
+    albumStop();
+  }
+
+  /* 缩略纸条：一张照片一格。
+     有同名 Q 版就放 Q 版，没有就放这张照片自己的缩略图（绝不挪用别城的贴纸）。 */
+  mStk.innerHTML = "";
+  if (realPhotos.length) {
+    mStk.hidden = false;
+    mStkHint.hidden = false;
+    realPhotos.forEach((ph, pi) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "stk-chip" + (ph.stk ? "" : " no");
+      b.title = (ph.of || ph.d || "") + (ph.on && !(ph.of || "").includes(ph.on) ? " · " + ph.on : "");
+      b.style.setProperty("--r", ((pi % 2 ? 1 : -1) * (2 + (pi % 6) * 1.4)).toFixed(1) + "deg");
+      const img = new Image();
+      img.src = ph.stk ? ("stickers/" + ph.stk) : ("photos/" + ph.f);
+      img.alt = "";
+      img.draggable = false;
+      b.appendChild(img);
+      b.addEventListener("click", () => {
+        albumShow(pi, true);
+        openLightbox(ph, c.name);
+      });
+      mStk.appendChild(b);
+    });
+  } else {
+    mStk.hidden = true;
+    mStkHint.hidden = true;
+  }
+
+  /* 手写卡片：没有照片的城，就把这座城的卡片放进墙里，别留一块空白 */
+  const rots = [-1.4, 0.9, -0.7, 1.3, -1.0, 0.6];
+  let html = "";
+  let k = 0;
+
+  const cardList = (c.cards || []).slice();
+  if (!realPhotos.length && c.note) {
+    cardList.push({ d: c.date, t: c.note.replace(/\n/g, "<br>") });
+  }
+
+  cardList.forEach((cd) => {
+    const rot = rots[k++ % rots.length];
+    html += `<div class="pcard" style="--rot:${rot}deg">
+      <div class="d">${cd.d || ""}</div>
+      <div class="t">${cd.t || ""}</div>
+    </div>`;
+  });
+
+  mWall.innerHTML = html;
+  mWall.hidden = !html;
+  mWall.classList.toggle("one", cardList.length === 1);
+
+  state.fresh.delete(i);
+  const btn = stopsEl.querySelector(`.stop[data-i="${i}"]`);
+  if (btn) btn.classList.remove("fresh");
+
+  modal.classList.add("show");
+  modalCard.scrollTop = 0;
+  SFX.open();
+  try { tkInline(modalCard); } catch (e) {}
+}
+
+/* 关掉城市面板：如果全解锁了、而且刚才看的正是最后一座城，这里就接上终章 */
+function closeCity() {
+  if (!modal.classList.contains("show")) return;
+  modal.classList.remove("show");
+  albumStop();
+  if (pendingFinale && cityOpenIdx === CITIES.length - 1 && Date.now() - cityOpenAt > 900) {
+    pendingFinale = false;
+    setTimeout(enterFinale, 640);
+  }
+}
+
+$("#modalClose").addEventListener("click", closeCity);
+modal.addEventListener("click", (e) => { if (e.target === modal) closeCity(); });
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    if (lb.classList.contains("on")) closeLightbox();
+    else closeCity();
+  }
+  if (e.key === "m" || e.key === "M") toggleSound();
+});
+
+/* ==============================================================
+   6c. Q版贴纸 · 飘落 / 鼠标跟随 / 蛋糕礼花
+   ============================================================== */
+(function stickerLife() {
+  const fall = document.createElement("div");
+  fall.id = "fallLayer";
+  document.body.appendChild(fall);
+  const pick = () => STK[Math.floor(Math.random() * STK.length)];
+
+  /* 从顶部慢慢飘下来的 Q 版小礼花 */
+  function spawnFall() {
+    return;   /* 开源示例版：不飘卡通贴纸，只保留雪花 */
+    if (document.hidden || REDUCED) return;
+    const small = innerWidth < 640;
+    if (fall.children.length >= 2) return;
+    const d = document.createElement("div");
+    d.className = "fall-stk";
+    const sz = (small ? 30 : 36) + Math.random() * (small ? 24 : 36);
+    const fd = 20 + Math.random() * 16;
+    d.style.left = (3 + Math.random() * 92) + "vw";
+    d.style.setProperty("--sz", sz.toFixed(0) + "px");
+    d.style.setProperty("--fd", fd.toFixed(1) + "s");
+    const mid = document.createElement("div");
+    mid.className = "fs-mid";
+    mid.style.setProperty("--sw", (2.4 + Math.random() * 2.4).toFixed(1) + "s");
+    mid.style.setProperty("--sa", (9 + Math.random() * 15).toFixed(0) + "px");
+    const img = new Image();
+    img.alt = ""; img.draggable = false;
+    /* 兜底：万一哪张没打包进来，换成一定存在的那张，绝不留空白方块 */
+    img.src = pick();
+    img.style.setProperty("--r", Math.round(Math.random() * 44 - 22) + "deg");
+    mid.appendChild(img);
+    d.appendChild(mid);
+    fall.appendChild(d);
+    const wob = () => { d.classList.add("wob"); setTimeout(() => d.classList.remove("wob"), 680); };
+    d.addEventListener("pointerenter", wob);
+    d.addEventListener("click", wob);
+    setTimeout(() => d.remove(), fd * 1000 + 800);
+  }
+  /* 点「撬开它」之后，贴纸才开始慢慢飘下来、鼠标尾巴才出现 */
+  let lifeOn = false;
+  function beginLife() {
+    if (lifeOn) return;
+    lifeOn = true;
+    fall.classList.add("on");
+    /* 开源示例版：飘落贴纸已关闭 */
+
+    /* 鼠标后面跟着的小贴纸尾巴 */
+    if (false) {   /* 开源示例版：鼠标跟随贴纸已移除 */
+    const tr = [];
+    let mx = innerWidth / 2, my = innerHeight / 2, last = 0;
+    /* 光标只拖一张占位贴纸 */
+    (function () {
+      const el = document.createElement("div");
+      el.className = "mstk";
+      el.style.setProperty("--mw", "42px");
+      const img = new Image();
+      img.src = stkSrc("stk12"); img.alt = ""; img.draggable = false;
+      el.appendChild(img);
+      document.body.appendChild(el);
+      tr.push({ el, x: mx, y: my, px: mx, k: 0.2, ox: 18, oy: 14, r: 0 });
+    })();
+    document.body.classList.add("mstk-idle");
+    addEventListener("pointermove", (e) => {
+      mx = e.clientX; my = e.clientY; last = performance.now();
+      document.body.classList.remove("mstk-idle");
+    });
+    (function tick() {
+      const now = performance.now();
+      if (now - last > 2400) document.body.classList.add("mstk-idle");
+      let px = mx, py = my;
+      for (const t of tr) {
+        const tx = px + t.ox, ty = py + t.oy;
+        t.x += (tx - t.x) * t.k;
+        t.y += (ty - t.y) * t.k;
+        const vx = t.x - t.px; t.px = t.x;
+        t.r += (Math.max(-16, Math.min(16, vx * 1.5)) - t.r) * 0.12;
+        t.el.style.transform = `translate(${t.x.toFixed(1)}px,${t.y.toFixed(1)}px) rotate(${t.r.toFixed(1)}deg)`;
+        px = t.x; py = t.y;
+      }
+      requestAnimationFrame(tick);
+    })();
+  }
+  }
+  window.__yyBeginStickers = beginLife;
+
+  /* 点蛋糕 → Q版贴纸礼花（进入游戏后才生效） */
+  function stickerBurst(x, y) {
+    return;   /* 开源示例版：不弹卡通贴纸 */
+    if (REDUCED || !started) return;
+    for (let i = 0; i < 10; i++) {
+      const el = document.createElement("div");
+      el.className = "burst-stk";
+      const img = new Image();
+      img.src = pick(); img.alt = ""; img.draggable = false;
+      el.appendChild(img);
+      const ang = Math.random() * Math.PI * 2, dist = 80 + Math.random() * 140;
+      el.style.left = x + "px";
+      el.style.top = y + "px";
+      el.style.setProperty("--bx", Math.round(Math.cos(ang) * dist) + "px");
+      el.style.setProperty("--by", Math.round(Math.sin(ang) * dist - 50) + "px");
+      el.style.setProperty("--br", Math.round(Math.random() * 70 - 35) + "deg");
+      el.style.setProperty("--bs", Math.round(30 + Math.random() * 30) + "px");
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1500);
+    }
+    try { SFX.note(); } catch (e) {}
+  }
+  [$("#introCake"), $("#fb")].forEach((el) => {
+    if (el) el.addEventListener("click", (e) => stickerBurst(e.clientX, e.clientY));
+  });
+
+  /* 点到隐藏款：立刻从指尖弹出三朵雪花，告诉他"你点到了" */
+  function popHiddenFlakes(x, y) {
+    const dirs = [[-76, -96], [2, -122], [78, -94]];
+    dirs.forEach(([dx, dy], i) => {
+      const el = document.createElement("span");
+      el.className = "popflake";
+      el.textContent = "❄";
+      el.style.left = x + "px";
+      el.style.top = y + "px";
+      el.style.setProperty("--dx", dx + "px");
+      el.style.setProperty("--dy", dy + "px");
+      el.style.animationDelay = i * 90 + "ms";
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1750 + i * 90);
+    });
+  }
+
+  /* 隐藏款统一处理：飘三朵雪花 + 记三朵分（只记一次，防止反复点刷分） */
+  function hiddenHit(btn, x, y) {
+    popHiddenFlakes(x, y);
+    if (!btn.classList.contains("done")) {
+      btn.classList.add("done");
+      try { gainFlakes(3); SFX.collect(3); } catch (err) {}
+    }
+  }
+
+  /* 角落里那颗不起眼的小星星 */
+  const eggBtn = $("#egg");
+  if (eggBtn) {
+    eggBtn.addEventListener("click", (e) => {
+      stickerBurst(e.clientX, e.clientY);
+      /* 找到这颗星 = 直接算三朵雪花 */
+      hiddenHit(eggBtn, e.clientX, e.clientY);
+      showEggNote();
+    });
+  }
+
+  /* 左下角那颗几乎看不见的小心心 */
+  const secretBtn = $("#secretStar");
+  if (secretBtn) {
+    secretBtn.addEventListener("click", (e) => {
+      stickerBurst(e.clientX, e.clientY);
+      /* 找到这颗星 = 直接算三朵雪花（只算一次，之后再看不重复加分） */
+      hiddenHit(secretBtn, e.clientX, e.clientY);
+      showSecretNote();
+    });
+  }
+
+  /* 那朵格外大的雪花：点开是示例那张，也算隐藏款 */
+  const sgBtn = $("#snowGift");
+  const giftBox = $("#gift");
+  if (sgBtn && giftBox) {
+    const gImg = $("#giftImg");
+    const gOpen = (e) => {
+      /* 点到这朵大雪花 = 隐藏款，先弹出三朵雪花再开照片 */
+      hiddenHit(sgBtn, e.clientX, e.clientY);
+      if (!gImg.getAttribute("src")) gImg.src = pSrc("surprise.jpg");
+      giftBox.classList.add("on");
+      try { stickerBurst(e.clientX, e.clientY); } catch (err) {}
+      try { if (typeof tkInline === "function") tkInline(giftBox); } catch (err) {}
+    };
+    const gClose = () => giftBox.classList.remove("on");
+    sgBtn.addEventListener("click", gOpen);
+    $("#giftX").addEventListener("click", gClose);
+    giftBox.addEventListener("click", (e) => { if (e.target === giftBox) gClose(); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && giftBox.classList.contains("on")) gClose();
+    });
+    gImg.addEventListener("error", () => { gImg.style.visibility = "hidden"; });
+    gImg.addEventListener("load", () => { gImg.style.visibility = "visible"; });
+  }
+})();
+
+/* ==============================================================
+   7. 终章 · 星球与轨迹
+   ============================================================== */
+const GLOBE = {
+  cx: 340, cy: 250,        // 投影中心（点群的中心）
+  ballY: 268, R: 188,      // 球心与半径
+  lonMin: 84, lonMax: 126,
+  latMin: 21, latMax: 47,
+  spanX: 296, spanY: 186,  // 点群铺开的范围
+  sag: 20                  // 球面弧度：越靠边越下沉
+};
+
+/* 城市经纬度 */
+const MAP = {
+  c01: { lon: 112.30, lat: 34.10 },
+  c02: { lon: 118.70, lat: 37.20 },
+  c03: { lon: 108.90, lat: 30.40 },
+  c04: { lon: 103.50, lat: 26.80 },
+  c05: { lon: 106.20, lat: 29.10 },
+  c06: { lon: 120.10, lat: 25.30 },
+  c07: { lon: 104.60, lat: 36.20 },
+  c08: { lon: 86.40, lat: 42.70 },
+  c09: { lon: 116.00, lat: 35.40 },
+  c10: { lon: 121.40, lat: 36.10 },
+};
+
+/* 星球上的连线顺序：自东向西一条线，视觉上不打架 */
+const ROUTE = ["c01", "c02", "c03", "c04", "c05", "c06", "c07", "c08", "c09", "c10"];
+
+/* 城市名在星球上的摆放（避免山东三城、成渝挤在一起） */
+const LABELS = {
+  c01: { dx: 6, dy: -16, anchor: "middle" },
+  c02: { dx: -14, dy: -12, anchor: "end" },
+  c03: { dx: 8, dy: -10, anchor: "middle" },
+  c04: { dx: -10, dy: 12, anchor: "end" },
+  c05: { dx: 6, dy: 14, anchor: "middle" },
+  c06: { dx: -8, dy: -14, anchor: "end" },
+  c07: { dx: 10, dy: 8, anchor: "middle" },
+  c08: { dx: -12, dy: 10, anchor: "end" },
+  c09: { dx: 14, dy: 12, anchor: "middle" },
+  c10: { dx: -6, dy: -12, anchor: "end" },
+};
+
+function geoToXY(slug) {
+  const g = MAP[slug];
+  const gx = (g.lon - GLOBE.lonMin) / (GLOBE.lonMax - GLOBE.lonMin);
+  const gy = (g.lat - GLOBE.latMin) / (GLOBE.latMax - GLOBE.latMin);
+  const x = GLOBE.cx + (gx - 0.5) * GLOBE.spanX;
+  let y = GLOBE.cy - (gy - 0.5) * GLOBE.spanY;
+  // 球面弧度：越靠边越往下沉，看起来像贴在一个球上
+  const t = (x - GLOBE.cx) / (GLOBE.spanX / 2);
+  y += Math.pow(Math.abs(t), 2.5) * GLOBE.sag;
+  return { x, y };
+}
+
+/* 经纬网 */
+function buildGraticule() {
+  const g = $("#graticule");
+  const cx = GLOBE.cx, cy = GLOBE.ballY, R = GLOBE.R;
+  let html = "";
+  // 经线
+  for (let k = 1; k <= 7; k++) {
+    const ang = (k * 22.5 * Math.PI) / 180;
+    const rx = Math.abs(R * Math.sin(ang));
+    html += `<ellipse cx="${cx}" cy="${cy}" rx="${rx.toFixed(2)}" ry="${R}"
+      fill="none" stroke="rgba(150,190,255,.2)" stroke-width="0.9"/>`;
+  }
+  html += `<line x1="${cx}" y1="${cy - R}" x2="${cx}" y2="${cy + R}"
+    stroke="rgba(150,190,255,.24)" stroke-width="0.9"/>`;
+  // 纬线
+  for (let k = -3; k <= 3; k++) {
+    const phi = (k * 21 * Math.PI) / 180;
+    const ny = cy - R * Math.sin(phi);
+    const rx = R * Math.cos(phi);
+    const ry = Math.max(6, rx * 0.3);
+    html += `<ellipse cx="${cx}" cy="${ny.toFixed(2)}" rx="${rx.toFixed(2)}" ry="${ry.toFixed(2)}"
+      fill="none" stroke="rgba(150,190,255,.17)" stroke-width="0.9"/>`;
+  }
+  g.innerHTML = html;
+}
+
+let routeSegs = [];
+let nodeEls = [];
+let labelEls = [];
+
+function buildGlobe() {
+  buildGraticule();
+  const routesG = $("#routes");
+  const nodesG = $("#nodes");
+  routesG.innerHTML = "";
+  nodesG.innerHTML = "";
+  routeSegs = [];
+  nodeEls = [];
+  labelEls = [];
+
+  const routeCities = ROUTE.map((slug) => CITIES.find((c) => c.slug === slug));
+  const pts = ROUTE.map((slug) => geoToXY(slug));
+
+  const SVGNS = "http://www.w3.org/2000/svg";
+
+  // 轨迹
+  for (let i = 0; i < pts.length - 1; i++) {
+    const a = pts[i], b = pts[i + 1];
+    const mx = (a.x + b.x) / 2;
+    const my = (a.y + b.y) / 2;
+    const dx = b.x - a.x, dy = b.y - a.y;
+    const len = Math.hypot(dx, dy) || 1;
+    let nx = -dy / len, ny = dx / len;
+    // 让弧线朝球外（上方）拱
+    if (ny > 0) { nx = -nx; ny = -ny; }
+    const bend = Math.min(len * 0.16, 22);
+    const cxp = mx + nx * bend;
+    const cyp = my + ny * bend;
+
+    const d = `M ${a.x.toFixed(2)} ${a.y.toFixed(2)} Q ${cxp.toFixed(2)} ${cyp.toFixed(2)} ${b.x.toFixed(2)} ${b.y.toFixed(2)}`;
+
+    const glow = document.createElementNS(SVGNS, "path");
+    glow.setAttribute("d", d);
+    glow.setAttribute("class", "route-glow");
+    glow.style.opacity = "0";
+    routesG.appendChild(glow);
+
+    const p = document.createElementNS(SVGNS, "path");
+    p.setAttribute("d", d);
+    p.setAttribute("class", "route");
+    p.style.opacity = "0";
+    routesG.appendChild(p);
+
+    const L = p.getTotalLength ? p.getTotalLength() : 100;
+    p.style.strokeDasharray = L;
+    p.style.strokeDashoffset = L;
+
+    routeSegs.push({ el: p, glow, len: L });
+  }
+
+  // 节点（三层圆，不依赖 SVG 滤镜，任何浏览器都稳）
+  pts.forEach((pt, i) => {
+    const city = routeCities[i];
+    const g = document.createElementNS(SVGNS, "g");
+    g.setAttribute("class", "city-node");
+
+    const mk = (fill, r0) => {
+      const c = document.createElementNS(SVGNS, "circle");
+      c.setAttribute("cx", pt.x);
+      c.setAttribute("cy", pt.y);
+      c.setAttribute("r", r0);
+      c.setAttribute("fill", fill);
+      g.appendChild(c);
+      return c;
+    };
+    const halo = mk("rgba(255,214,140,.20)", 0);
+    const core = mk("rgba(255,240,205,.62)", 0);
+    const dot  = mk("#FFFFFF", 0);
+
+    const lb = document.createElementNS(SVGNS, "text");
+    const cfg = LABELS[city.slug] || { dx: 0, dy: -11, anchor: "middle" };
+    lb.setAttribute("x", (pt.x + cfg.dx).toFixed(2));
+    lb.setAttribute("y", (pt.y + cfg.dy).toFixed(2));
+    lb.setAttribute("text-anchor", cfg.anchor);
+    lb.setAttribute("class", "city-label");
+    lb.textContent = city.name;
+    g.appendChild(lb);
+
+    nodesG.appendChild(g);
+    nodeEls.push({ g, halo, core, dot });
+    labelEls.push(lb);
+  });
+}
+
+function lightNode(i) {
+  const n = nodeEls[i];
+  if (!n) return;
+  const ease = "cubic-bezier(.34,1.56,.64,1)";
+  n.halo.style.transition = "r .9s ease";
+  n.halo.setAttribute("r", "11");
+  n.core.style.transition = "r .55s " + ease;
+  n.core.setAttribute("r", "7");
+  n.dot.style.transition = "r .5s " + ease;
+  n.dot.setAttribute("r", "3.2");
+  labelEls[i].classList.add("lit");
+}
+
+/* 时间轴播放 */
+let routeToken = 0;
+
+function resetNodes() {
+  nodeEls.forEach((n, i) => {
+    n.dot.setAttribute("r", "0");
+    n.core.setAttribute("r", "0");
+    n.halo.setAttribute("r", "0");
+    labelEls[i].classList.remove("lit");
+  });
+  routeSegs.forEach((s) => {
+    s.done = false;
+    s.el.style.opacity = "0";
+    s.el.style.strokeDashoffset = s.len;
+    s.glow.style.opacity = "0";
+  });
+  const tr = $("#traveler");
+  if (tr) tr.setAttribute("opacity", "0");
+}
+
+function playRoute(onDone) {
+  const my = ++routeToken;
+  resetNodes();
+
+  const traveler = $("#traveler");
+  const startDelay = 380;
+  const t0 = performance.now() + startDelay;
+  const segCount = routeSegs.length;
+  let finished = false;
+
+  // 短的一段走得快，长的一段走得慢，节奏更像真的在赶路
+  const durs = routeSegs.map((s) => clamp(s.len * 8, 340, 880));
+  const starts = [];
+  let acc = 0;
+  durs.forEach((d) => { starts.push(acc); acc += d; });
+  const totalMs = acc;
+
+  function finish() {
+    if (finished || my !== routeToken) return;
+    finished = true;
+    for (let i = 0; i < segCount; i++) {
+      routeSegs[i].el.style.opacity = "1";
+      routeSegs[i].el.style.strokeDashoffset = 0;
+      routeSegs[i].glow.style.opacity = "0.3";
+      lightNode(i + 1);
+    }
+    traveler.setAttribute("opacity", "0");
+    onDone && onDone();
+  }
+
+  lightNode(0);
+
+  /* 兜底：不管动画帧因为什么原因被挂起，到点一定把整条路补完 */
+  setTimeout(finish, startDelay + totalMs + 1600);
+
+  function frame(now) {
+    if (my !== routeToken) return;
+
+    const el = now - t0;
+    if (el < 0) { requestAnimationFrame(frame); return; }
+
+    for (let i = 0; i < segCount; i++) {
+      const p = clamp((el - starts[i]) / durs[i], 0, 1);
+      const s = routeSegs[i];
+      if (p <= 0) continue;
+      s.el.style.opacity = "1";
+      s.el.style.strokeDashoffset = s.len * (1 - p);
+      s.glow.style.opacity = "0.3";
+
+      // 飞点
+      if (p > 0 && p < 1) {
+        const pt = s.el.getPointAtLength(s.len * p);
+        traveler.setAttribute("cx", pt.x);
+        traveler.setAttribute("cy", pt.y);
+        traveler.setAttribute("opacity", "1");
+      }
+      // 到达终点
+      if (p >= 1 && !s.done) {
+        s.done = true;
+        lightNode(i + 1);
+      }
+    }
+
+    if (el >= totalMs) {
+      finish();
+      return;
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+function showFinaleTexts() {
+  const ids = ["#fq", "#fs", "#fa", "#fb", "#fn", "#fsign"];
+  ids.forEach((sel, i) => {
+    setTimeout(() => $(sel).classList.add("in"), 180 + i * 260);
+  });
+  // 兜底：不管动画跑没跑，到点让每一行都出现
+  setTimeout(() => {
+    ids.forEach((sel) => {
+      const el = $(sel);
+      el.style.animation = "none";
+      el.style.opacity = "1";
+      el.style.transform = "none";
+    });
+  }, 180 + ids.length * 260 + 1200);
+
+  // 留够读字的时间，然后直接进照片（终章上不再挂「回到我们的城市」）
+  setTimeout(() => {
+    if (!finale.classList.contains("show")) return;
+    if (fin30El.classList.contains("show")) return;
+    if (reelEl.classList.contains("show")) return;
+    startReel();
+  }, 4800);
+}
+
+const finale = $("#finale");
+
+/* 每次「看到地球」都把歌拉回 1:45，不管之前放到哪儿 */
+function bgmToEarth() {
+  if (window.__yyBgm && window.__yyBgm.toFinale) {
+    try { window.__yyBgm.toFinale(); } catch (e) {}
+  }
+}
+
+function enterFinale() {
+  if (state.finished) return;
+  state.finished = true;
+  snowStopped = true;
+
+  // 收掉还挂着的便签，别让它盖在星球上
+  noteQueue.length = 0;
+  noteLayer.innerHTML = "";
+  noteBusy = false;
+
+  // 雪花淡出
+  let fade = 1;
+  const fadeOut = () => {
+    fade -= 0.06;
+    for (const f of flakes) f.a *= 0.94;
+    if (fade > 0) requestAnimationFrame(fadeOut);
+    else { flakes = []; }
+  };
+  fadeOut();
+
+  const gb = $("#globeBtn");
+  hideEndbar();
+
+  SFX.finale();
+  game.classList.add("gone");
+  finale.classList.add("show");
+  bgmToEarth();          // 音乐跳到 1:45
+  setTimeout(() => {
+    try { buildGlobe(); } catch (e) { console.warn("globe:", e); }
+    // 让星球先亮一会儿，再开始连线
+    setTimeout(() => playRoute(showFinaleTexts), 950);
+  }, 700);
+}
+
+function replayFinale() {
+  if (!finale.classList.contains("show")) return;
+  document.querySelectorAll(".stage-fade").forEach((e) => {
+    e.classList.remove("in");
+    e.style.animation = "";
+    e.style.opacity = "";
+    e.style.transform = "";
+  });
+  playRoute(showFinaleTexts);
+}
+
+/* 点星球 = 再放一次轨迹 */
+$("#globe").addEventListener("click", replayFinale);
+
+/* HUD 里的地球入口 */
+$("#globeBtn").addEventListener("click", () => {
+  hideEndbar();
+  game.classList.add("gone");
+  finale.classList.add("show");
+  bgmToEarth();
+  replayFinale();
+  // 星球旅程看完后（还没进照片/生日页）把按钮放回来，别把人困在星球上
+  setTimeout(() => {
+    if (finale.classList.contains("show") && !fin30El.classList.contains("show")
+        && !reelEl.classList.contains("show") && !fwShowEl.classList.contains("on")) showEndbar();
+  }, 9000);
+});
+
+/* ==============================================================
+   7.5 结尾：所有照片走一遍 → 三十岁
+   ============================================================== */
+const reelEl   = $("#reel");
+const fin30El  = $("#fin30");
+const reelA    = $("#reelA");
+const reelB    = $("#reelB");
+const reelCity = $("#reelCity");
+const reelNum  = $("#reelNum");
+const reelBar  = $("#reelBar");
+
+/* 按城市顺序，把所有照片拉成一条线（跟足迹图的顺序一致） */
+const REAL_SHOTS = CITIES.reduce((acc, c) => {
+  (c.photos || []).forEach((p) => {
+    if (p.pending) return;
+    acc.push({ city: c.name, f: p.f, d: p.d || "" });
+  });
+  return acc;
+}, []);
+
+/* 走马灯开头：示例 Q 版占位图
+   示例13 + 合照2 + 示例1 + 示例1 = 17 张，按文件夹顺序放在最前面 */
+const Q_PHOTOS = [];
+/* Q 版在前，真实照片在后 */
+const ALL_SHOTS = Q_PHOTOS
+  .map(([f, c]) => ({ city: "Q 版 · " + c, f, d: "", q: false }))
+  .concat(REAL_SHOTS);
+const stkSrc = (f) => "stickers/" + f + ".png";
+
+const SHOT_MS = 250;   /* 一张 0.25 秒，快速过一遍 */
+let reelTimer = null;
+let reelIdx = 0;
+let reelFront = reelA;
+
+function reelStop() {
+  if (reelTimer) { clearTimeout(reelTimer); reelTimer = null; }
+}
+
+function reelStep() {
+  if (reelIdx >= ALL_SHOTS.length) { reelDone(); return; }
+  const shot = ALL_SHOTS[reelIdx];
+  const incoming = reelFront === reelA ? reelB : reelA;
+  const outgoing = reelFront;
+
+  /* 上一张立刻消失，不叠加、不留残影 */
+  if (outgoing !== incoming) outgoing.classList.remove("on");
+
+  incoming.classList.toggle("q", !!shot.q);
+  incoming.querySelector("img").src = pSrc(shot.f);
+  incoming.classList.add("on");
+  reelFront = incoming;
+
+  reelCity.innerHTML = shot.city + (shot.d ? `<em>${shot.d}</em>` : "");
+  reelNum.textContent = reelIdx + 1;
+  reelBar.style.width = (((reelIdx + 1) / ALL_SHOTS.length) * 100).toFixed(1) + "%";
+
+  reelIdx++;
+  reelTimer = setTimeout(reelStep, SHOT_MS);
+}
+
+function startReel() {
+  if (!ALL_SHOTS.length) { showFin30(); return; }
+  hideEndbar();
+  reelStop();
+  fwStop();
+  fin30El.classList.remove("show");
+  $("#reelAll").textContent = "/ " + ALL_SHOTS.length;
+  /* 先把所有照片解码一遍，0.25秒一张时不会出现空白帧 */
+  ALL_SHOTS.forEach((s) => { const im = new Image(); im.src = pSrc(s.f); });
+  reelA.classList.remove("on");
+  reelB.classList.remove("on");
+  reelFront = reelA;
+  reelIdx = 0;
+  reelBar.style.width = "0%";
+  reelNum.textContent = "1";
+  reelEl.classList.add("show");
+  document.body.classList.add("reel-on");
+  setTimeout(reelStep, 220);
+}
+
+function reelDone() {
+  reelStop();
+  showFin30();
+}
+
+/* ==============================================================
+   7.6 烟花 —— 生日页天上要热闹；回城之后点 🎆 还能再来一遍
+   ============================================================== */
+const FW_COLORS = ["#FFAFC9", "#FFE29A", "#9BE9D2", "#C9B8FF", "#A7DBFF", "#FFFFFF"];
+
+/* 一块画布一套烟花：生日页一块，回城重放一块，互不干扰 */
+function makeFW(cv) {
+  const ctx = cv ? cv.getContext("2d") : null;
+  let parts = [], raf = 0, nextT = 0, running = false;
+
+  function size() {
+    if (!cv || !ctx) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width  = Math.round(window.innerWidth * dpr);
+    cv.height = Math.round(window.innerHeight * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function burst(x, y, color) {
+    if (!ctx) return;
+    const n = 96 + ((Math.random() * 56) | 0);
+    const spread = rand(4.6, 8.6);
+    const alt = pick(FW_COLORS);
+    for (let i = 0; i < n; i++) {
+      const a = (Math.PI * 2 * i) / n + rand(-0.07, 0.07);
+      const sp = spread * rand(0.4, 1.2);
+      const r0 = rand(0, 28);           // 一开始就有一点体积，不是从一个点挤出来
+      const sx = x + Math.cos(a) * r0;
+      const sy = y + Math.sin(a) * r0;
+      parts.push({
+        x: sx, y: sy, px: sx, py: sy,
+        vx: Math.cos(a) * sp,
+        vy: Math.sin(a) * sp,
+        life: 1,
+        decay: rand(0.0034, 0.008),
+        c: Math.random() < 0.7 ? color : alt,
+        w: rand(1.5, 3.2)
+      });
+    }
+    // 中心一闪
+    parts.push({ x, y, px: x, py: y, vx: 0, vy: 0, life: 1, decay: 0.05, c: "#FFFFFF", w: 8 });
+    // 别让粒子堆太多，手机扛不住
+    if (parts.length > 1500) parts.splice(0, parts.length - 1500);
+    try { SFX.boom(0.4); } catch (e) {}
+  }
+
+  /* 点击时炸的「特别版」：放射状往外喷，速度有梯度，比普通的大一圈、更绚烂 */
+  function grand(x, y, color) {
+    if (!ctx) return;
+    const base = color || pick(FW_COLORS);
+    const c2 = pick(FW_COLORS), c3 = pick(FW_COLORS);
+    const cols = [base, c2, c3];
+    // 主体：全方向放射，速度有快有慢 → 由内向外炸成一片喷雾
+    for (let i = 0; i < 260; i++) {
+      const a = rand(0, Math.PI * 2);
+      const sp = rand(3, 13) * (0.62 + Math.random() * 0.72);
+      const c = cols[(Math.random() * 3) | 0];
+      parts.push({
+        x, y, px: x, py: y,
+        vx: Math.cos(a) * sp,
+        vy: Math.sin(a) * sp,
+        life: 1,
+        decay: rand(0.0032, 0.0072),
+        c: Math.random() < 0.16 ? "#FFE9A8" : c,
+        w: rand(1.3, 2.9)
+      });
+    }
+    // 金色碎星，一闪一闪
+    for (let i = 0; i < 60; i++) {
+      const a = rand(0, Math.PI * 2);
+      const sp = rand(2, 9);
+      parts.push({
+        x, y, px: x, py: y,
+        vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 0.6,
+        life: 1, decay: rand(0.0036, 0.008), c: "#FFE7A0", w: rand(1, 1.8),
+        tw: true, ph: rand(0, 6.28)
+      });
+    }
+    // 中心大闪光
+    parts.push({ x, y, px: x, py: y, vx: 0, vy: 0, life: 1, decay: 0.034, c: "#FFFFFF", w: 17 });
+    if (parts.length > 2900) parts.splice(0, parts.length - 2900);
+    try { SFX.boom(0.6, true); } catch (e) {}
+  }
+
+  function tick(t) {
+    if (!running) return;
+    raf = requestAnimationFrame(tick);
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    ctx.globalCompositeOperation = "lighter";
+    ctx.lineCap = "round";
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const p = parts[i];
+      p.px = p.x; p.py = p.y;
+      p.vy += 0.032;
+      p.vx *= 0.986; p.vy *= 0.986;
+      p.x += p.vx; p.y += p.vy;
+      p.life -= p.decay;
+      if (p.life <= 0) { parts.splice(i, 1); continue; }
+      ctx.strokeStyle = p.c;
+      // 闪烁粒子（超大烟花里的金星）忽明忽暗
+      const flick = p.tw ? (0.45 + 0.55 * Math.abs(Math.sin(t / 47 + p.ph))) : 1;
+      // 先画一圈虚化的外光，再画芯
+      ctx.globalAlpha = p.life * p.life * 0.22 * flick;
+      ctx.lineWidth = p.w * p.life * 3.4;
+      ctx.beginPath();
+      ctx.moveTo(p.px, p.py);
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+
+      ctx.globalAlpha = Math.min(1, p.life * 1.15) * flick;
+      ctx.lineWidth = p.w * p.life;
+      ctx.beginPath();
+      ctx.moveTo(p.px, p.py);
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = "source-over";
+
+    if (t > nextT) {
+      nextT = t + rand(170, 440);
+      const times = Math.random() < 0.5 ? (Math.random() < 0.5 ? 3 : 2) : 1;
+      for (let k = 0; k < times; k++) {
+        /* 烟花只在左右两侧炸，中间留给生日祝福的字，别挡住 */
+        const side = Math.random() < 0.5;
+        const bx = side
+          ? rand(window.innerWidth * 0.04, window.innerWidth * 0.30)
+          : rand(window.innerWidth * 0.70, window.innerWidth * 0.96);
+        burst(bx, rand(window.innerHeight * 0.06, window.innerHeight * 0.82), pick(FW_COLORS));
+      }
+    }
+  }
+
+  function start() {
+    if (!cv || !ctx || running) return;
+    if (REDUCED) return;                 // 关掉动效的机器就别炸了
+    size();
+    parts = [];
+    running = true;
+    nextT = 0;
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(tick);
+    // 一上来就铺满整屏：十多发在不同位置同时炸开
+    const spots = [
+      [0.16,0.30],[0.84,0.24],[0.10,0.55],[0.90,0.58],
+      [0.24,0.66],[0.76,0.36],[0.12,0.80],[0.88,0.78],
+      [0.30,0.18],[0.70,0.62]
+    ];
+    spots.forEach((s, i) => setTimeout(() =>
+      burst(window.innerWidth * s[0], window.innerHeight * s[1], FW_COLORS[i % FW_COLORS.length]),
+      200 + i * 150));
+  }
+
+  function stop() {
+    running = false;
+    cancelAnimationFrame(raf);
+    parts = [];
+    if (ctx) ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+  }
+
+  return { size, burst, grand, start, stop, get running() { return running; } };
+}
+
+const FW_MAIN = makeFW($("#fw"));
+const fwStart = () => FW_MAIN.start();
+const fwStop  = () => FW_MAIN.stop();
+const fwBurst = (x, y, c) => FW_MAIN.burst(x, y, c);
+
+window.addEventListener("resize", () => {
+  FW_MAIN.size();
+  if (FW_PLAY) FW_PLAY.size();
+});
+
+/* 在生日页上点一下，炸一朵特别大的 */
+fin30El.addEventListener("click", (e) => {
+  if (!fin30El.classList.contains("show")) return;
+  if (e.target.closest("button")) return;
+  FW_MAIN.grand(e.clientX, e.clientY);
+});
+
+/* ---------- 回城之后：屏幕上留一个 🎆，点一下再放一遍 ---------- */
+const fwBtn = $("#fwBtn");
+
+/* 看完之后常驻右上角的大地球 + 大烟花 */
+const endbar = $("#endbar");
+const endGlobe = $("#endGlobe");
+const endFw = $("#endFw");
+function showEndbar() {
+  if (!endbar) return;
+  endbar.hidden = false;
+  requestAnimationFrame(() => endbar.classList.add("show"));
+}
+function hideEndbar() {
+  const eb = document.getElementById("endbar");
+  if (!eb) return;
+  eb.hidden = true;
+  eb.classList.remove("show");
+}
+if (endGlobe) endGlobe.addEventListener("click", () => {
+  hideEndbar();
+  game.classList.add("gone");
+  finale.classList.add("show");
+  bgmToEarth();
+  replayFinale();
+  setTimeout(() => {
+    if (finale.classList.contains("show") && !fin30El.classList.contains("show")
+        && !reelEl.classList.contains("show") && !fwShowEl.classList.contains("on")) showEndbar();
+  }, 9000);
+});
+if (endFw) endFw.addEventListener("click", openFwShow);
+const fwShowEl = $("#fwshow");
+const FW_PLAY = makeFW($("#fw2"));
+let fwShowTimer = null;
+
+function openFwShow() {
+  if (!fwShowEl) return;
+  hideEndbar();
+  fwShowEl.classList.add("on");
+  document.body.classList.add("fw-on");
+  FW_PLAY.start();
+  clearTimeout(fwShowTimer);
+  fwShowTimer = setTimeout(closeFwShow, 18000);   // 放着不管也会自己收
+}
+
+function closeFwShow() {
+  clearTimeout(fwShowTimer);
+  FW_PLAY.stop();
+  if (fwShowEl) fwShowEl.classList.remove("on");
+  document.body.classList.remove("fw-on");
+  // 烟花放完、回到主页了，再把按钮放出来
+  if (!game.classList.contains("gone")) showEndbar();
+}
+
+/* 只有看完生日页、点了「回到我们的城市」之后才把这个按钮放出来 */
+function revealFwBtn() {
+  showEndbar();
+}
+
+if (fwBtn) fwBtn.addEventListener("click", openFwShow);
+/* 烟花专场里点一下 = 炸一朵特别大的；收起走右上角 ✕ */
+fwShowEl.addEventListener("click", (e) => {
+  if (!fwShowEl.classList.contains("on")) return;
+  if (e.target.closest("#fwClose")) return;
+  FW_PLAY.grand(e.clientX, e.clientY);
+});
+$("#fwClose").addEventListener("click", (e) => {
+  e.stopPropagation();
+  closeFwShow();
+});
+
+function showFin30() {
+  reelEl.classList.remove("show");
+  fin30El.classList.add("show");
+  hideEndbar();
+  fwStart();
+  // 兜底：万一某个浏览器没把入场动画跑完，到点强制全部显形
+  setTimeout(() => {
+    if (!fin30El.classList.contains("show")) return;
+    fin30El
+      .querySelectorAll(".f30-date,.f30-num,.f30-title,.f30-rule,.f30-lines li,.f30-voice,.f30-sign,.f30-actions")
+      .forEach((el) => {
+        el.style.animation = "none";
+        el.style.opacity = "1";
+        el.style.transform = "none";
+      });
+    const a = fin30El.querySelector(".f30-stk.a");
+    const b = fin30El.querySelector(".f30-stk.b");
+    if (a) { a.style.animation = "none"; a.style.opacity = "1"; a.style.transform = "rotate(-8deg)"; }
+    if (b) { b.style.animation = "none"; b.style.opacity = "1"; b.style.transform = "rotate(7deg)"; }
+  }, 3200);
+}
+
+/* 背景音乐：示例《示例》
+   audio/ 目录里放了音频文件就会自动内联进来，点开封面即开始循环播放；
+   右上角 🔊 开关同时管背景音乐和音效；终章那张卡可以暂停 / 拖进度。 */
+let bgmMuted = false;
+(function initBgm() {
+  const box = $("#f30Voice");
+  const au = $("#vAudio");
+  if (!box || !au) return;
+  const src = (window.ASSETS && window.ASSETS["audio/voice"]) || "";
+  if (!src) { box.style.display = "none"; return; }
+  au.src = src;
+  au.loop = true;
+  au.preload = "auto";
+  au.volume = 0.42;
+  bgmMuted = SFX.muted;
+  if (bgmMuted) au.volume = 0;
+
+  const btn = $("#vPlay"), bar = $("#vBar"), track = $("#vTrack");
+  const nowEl = $("#vNow"), allEl = $("#vAll");
+  const pad = (n) => (n < 10 ? "0" + n : "" + n);
+  const fmt = (t) => (isFinite(t) && t >= 0)
+    ? Math.floor(t / 60) + ":" + pad(Math.floor(t % 60)) : "--:--";
+
+  au.addEventListener("loadedmetadata", () => { allEl.textContent = fmt(au.duration); });
+  au.addEventListener("timeupdate", () => {
+    const d = au.duration || 0;
+    bar.style.width = d ? ((au.currentTime / d) * 100).toFixed(2) + "%" : "0%";
+    nowEl.textContent = fmt(au.currentTime);
+  });
+  au.addEventListener("play", () => box.classList.add("playing"));
+  au.addEventListener("pause", () => box.classList.remove("playing"));
+
+  btn.addEventListener("click", () => {
+    if (au.paused) { const p = au.play(); if (p && p.catch) p.catch(() => {}); }
+    else { au.pause(); }
+  });
+  track.addEventListener("click", (e) => {
+    const r = track.getBoundingClientRect();
+    const p = clamp((e.clientX - r.left) / r.width, 0, 1);
+    if (isFinite(au.duration) && au.duration > 0) au.currentTime = p * au.duration;
+  });
+
+  window.__yyBgm = {
+    au: au,
+    play() {
+      if (bgmMuted) return;
+      const p = au.play();
+      if (p && p.catch) p.catch(() => {});   // 浏览器可能拦截，忽略即可
+    },
+    /* 到了地球终章：不管放到哪儿，一律从 1 分 45 秒开始 */
+    toFinale() {
+      const mark = 105;                      /* 1:45 */
+      const go = () => {
+        try { au.currentTime = mark; } catch (e) {}
+        if (bgmMuted) return;
+        const p = au.play();
+        if (p && p.catch) p.catch(() => {});
+      };
+      if (au.readyState >= 1) go();
+      else {
+        const once = () => { au.removeEventListener("loadedmetadata", once); go(); };
+        au.addEventListener("loadedmetadata", once);
+        try { au.load(); } catch (e) {}
+      }
+    },
+    pause() { try { au.pause(); } catch (e) {} },
+    setMuted(m) {
+      bgmMuted = !!m;
+      au.volume = bgmMuted ? 0 : 0.42;
+      if (bgmMuted) { try { au.pause(); } catch (e) {} }
+    },
+    get muted() { return bgmMuted; }
+  };
+
+  /* 切到后台就暂停，回来接着放 */
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) { try { au.pause(); } catch (e) {} }
+    else if (!bgmMuted && started) { const p = au.play(); if (p && p.catch) p.catch(() => {}); }
+  });
+})();
+
+$("#reelSkip").addEventListener("click", reelDone);
+$("#f30Replay").addEventListener("click", startReel);
+
+function backToCities() {
+  reelStop();
+  fwStop();
+  document.body.classList.remove("reel-on");
+  reelEl.classList.remove("show");
+  fin30El.classList.remove("show");
+  finale.classList.remove("show");
+  game.classList.remove("gone");
+  revealFwBtn();      // 回到城市里，右边留一个 🎆，想再看就再放一遍
+  setTimeout(() => {
+    const again = document.createElement("div");
+    again.className = "toast round";
+    again.textContent = "点底部任意一座城，回去看看照片 🖼️";
+    document.body.appendChild(again);
+    setTimeout(() => again.remove(), 2700);
+  }, 500);
+}
+$("#f30Back").addEventListener("click", backToCities);
+
+/* ==============================================================
+   8. 启动
+   ============================================================== */
+const intro = $("#intro");
+const game = $("#game");
+let started = false;
+
+function burst() {
+  const box = document.createElement("div");
+  box.className = "burst";
+  let html = "";
+  for (let i = 0; i < 36; i++) {
+    const a = (i / 36) * Math.PI * 2 + rand(-0.1, 0.1);
+    const dist = rand(90, 320);
+    const bx = Math.cos(a) * dist;
+    const by = Math.sin(a) * dist;
+    html += `<span style="--bx:${bx.toFixed(0)}px;--by:${by.toFixed(0)}px;animation-delay:${rand(0, 0.12).toFixed(2)}s"></span>`;
+  }
+  box.innerHTML = html;
+  document.body.appendChild(box);
+  setTimeout(() => box.remove(), 1600);
+}
+
+function startGame() {
+  if (started) return;
+  started = true;
+  SFX.start();
+  /* 背景音乐跟着封面被点开一起响起（必须在用户手势里调 play） */
+  if (window.__yyBgm) window.__yyBgm.play();
+  burst();
+  if (window.__yyBeginStickers) window.__yyBeginStickers();
+  intro.classList.add("hide");
+  setTimeout(() => {
+    intro.style.display = "none";
+    game.classList.add("on");
+    buildFlakes();
+    running = true;
+    lastT = performance.now();
+    requestAnimationFrame(loop);
+    // 兜底：入场动画万一没跑起来，也保证界面是亮的
+    setTimeout(() => {
+      if (parseFloat(getComputedStyle(game).opacity) < 0.9) {
+        game.style.animation = "none";
+        game.style.opacity = "1";
+      }
+    }, 1300);
+  }, 760);
+}
+
+$("#btnOpen").addEventListener("click", startGame);
+
+/* 声音开关 */
+const soundBtn = $("#soundBtn");
+function toggleSound() {
+  const off = SFX.toggle();
+  soundBtn.textContent = off ? "🔇" : "🔊";
+  soundBtn.classList.toggle("off", off);
+  if (!off) SFX.start();
+  /* 同一个开关也管背景音乐 */
+  if (window.__yyBgm) {
+    if (off) window.__yyBgm.setMuted(true);
+    else { window.__yyBgm.setMuted(false); window.__yyBgm.play(); }
+  }
+}
+soundBtn.textContent = SFX.muted ? "🔇" : "🔊";
+soundBtn.classList.toggle("off", SFX.muted);
+soundBtn.addEventListener("click", (e) => { e.stopPropagation(); toggleSound(); });
+
+/* ==============================================================
+   9. 初始化
+   ============================================================== */
+
+/* ---------- 闸门样式 ---------- */
+(function gateStyle() {
+  const css = `
+.gate{position:fixed;inset:0;z-index:9400;display:flex;align-items:center;justify-content:center;
+  padding:24px;background:rgba(10,10,16,.55);backdrop-filter:blur(5px);
+  opacity:0;transition:opacity .32s ease}
+.gate.on{opacity:1}
+.gate-card{width:min(392px,100%);background:#FCF7EC;color:#3D3529;border-radius:20px;
+  padding:26px 22px 18px;text-align:center;box-shadow:0 18px 60px rgba(0,0,0,.42);
+  transform:translateY(16px) scale(.97);transition:transform .38s cubic-bezier(.2,.9,.3,1)}
+.gate.on .gate-card{transform:none}
+.gate-tag{margin:0 0 12px;font-size:10px;letter-spacing:.3em;color:#B08050;
+  font-family:ui-monospace,Menlo,monospace}
+.gate-t{margin:0 0 14px;font-size:17.5px;font-weight:600;letter-spacing:.05em;color:#453A2C;
+  font-family:"Kaiti SC","STKaiti","KaiTi",serif}
+.gate-b{margin:0 0 20px;font-size:12.8px;line-height:2.05;color:#5E5344;
+  font-family:"Kaiti SC","STKaiti","KaiTi",serif}
+.gate-btns{display:flex;flex-direction:column;gap:9px}
+.gate-btn{border:1px solid transparent;font:inherit;font-size:13px;letter-spacing:.06em;
+  padding:11px 10px;border-radius:11px;cursor:pointer;transition:.2s}
+.gate-btn.ok{background:#B9855B;color:#FFF9EF}
+.gate-btn.ok:hover{background:#A9774F}
+.gate-btn.no{background:transparent;color:#9A8A72;border-color:#E2D6C0}
+.gate-btn.no:hover{border-color:#C9B394;color:#7C6A52}
+`;
+  const st = document.createElement("style");
+  st.textContent = css;
+  document.head.appendChild(st);
+})();
+
+// 开局一座城都没有：点满 3 朵雪，示例才亮
+buildStops();
+cityNum.textContent = state.unlocked.size;
+
+// 预构建一次星球（避免首次打开时闪）
+window.addEventListener("load", () => {
+  try { buildGlobe(); } catch (e) { console.warn(e); }
+});
+</script>
+</body>
+</html>

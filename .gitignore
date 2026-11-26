@@ -1,0 +1,7 @@
+﻿# 原始照片（含 EXIF / 定位），不进版本库
+照片原图/
+__pycache__/
+*.pyc
+.edgeprofile/
+Thumbs.db
+.DS_Store
