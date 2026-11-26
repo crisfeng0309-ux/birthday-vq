@@ -1,10 +1,9 @@
-"""从两张卡通狗图里抠出三只，做成透明贴纸。
+"""把卡通狗抠成透明贴纸（v2：按色相判背景，不再用泛洪）。
 
-背景是蜜桃色 + 铜钱/小花底纹，所以不用「颜色等于背景」判据，
-而是判「离背景色够远」→ 只保留最大连通块（狗本体），
-底纹那些小图形自然被丢掉。
-
-裁剪框是照着原图目测给的，改版式时改这里。
+踩过的坑：这些狗的嘴/脸颊是**米色阴影**（r-b≈39~46），和蜜桃背景（r-b=60）
+在「离背景色多远」这个判据上挨得太近，用距离阈值会把嘴啃掉（看起来像穿了模）。
+改用色相 + 亮度：背景是「很亮的暖蜜桃」，r-b>45 且 r>238；
+白色毛发 r-b≈10~20、米色阴影 r<238，都不会被误判。
 """
 import os
 from collections import deque
@@ -23,14 +22,14 @@ CROPS = [
     ("01-西高地.jpg", (470, 30, 810, 360), "dog-1.png"),
     ("02-狗子九宫格.jpg", (130, 40, 440, 370), "dog-2.png"),
     ("02-狗子九宫格.jpg", (140, 930, 470, 1270), "dog-3.png"),
-    # 第一排另外两只白色毛球，当萨摩耶用
     ("02-狗子九宫格.jpg", (470, 40, 800, 370), "dog-4.png"),
     ("02-狗子九宫格.jpg", (800, 40, 1130, 370), "dog-5.png"),
 ]
 
-BG_TOL = 34      # 离背景色多远算前景
+HUE_DIFF = 45     # r-b 超过它、且足够亮，就是蜜桃底
+BRIGHT = 238
 MAX_W = 300
-MIN_AREA = 3000  # 小于它算底纹碎块
+MIN_AREA = 3000
 
 
 def cut(path, box):
@@ -38,13 +37,10 @@ def cut(path, box):
     a = np.asarray(im).astype(np.int16)
     h, w, _ = a.shape
 
-    # 用四边一圈的中位数当背景色
-    edges = np.concatenate([a[0, :, :], a[-1, :, :], a[:, 0, :], a[:, -1, :]], axis=0)
-    bg = np.median(edges, axis=0)
-    dist = np.abs(a - bg[None, None, :]).max(axis=2)
-    fg = dist > BG_TOL
+    is_bg = ((a[:, :, 0] - a[:, :, 2]) > HUE_DIFF) & (a[:, :, 0] > BRIGHT)
+    fg = ~is_bg
 
-    # 只留最大连通块
+    # 只留最大连通块，底纹碎块自然丢掉
     seen = np.zeros((h, w), dtype=bool)
     best, best_n = [], 0
     for y0 in range(0, h, 2):
@@ -66,7 +62,7 @@ def cut(path, box):
                 best, best_n = comp, len(comp)
 
     if best_n < MIN_AREA:
-        raise SystemExit(f"连通块太小（{best_n}），可能裁剪框没框到狗")
+        raise SystemExit(f"连通块太小（{best_n}），裁剪框可能没框到狗")
 
     alpha = np.zeros((h, w), dtype=np.uint8)
     for y, x in best:
