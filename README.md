@@ -69,3 +69,20 @@ $py = "C:\Users\ni\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\pyt
 MIT。`The world's mine oyster` 出自莎士比亚《温莎的风流娘儿们》。
 
 玉桂狗（Cinnamoroll）是 Sanrio 的角色，这里只作为私人礼物的装饰素材，未用于任何分发或商业用途。**这个仓库如果公开，照片和角色素材都会跟着公开**——建议保持 private。
+
+## 隐私
+
+这个仓库是**公开**的（GitHub Pages 免费版只支持公开仓库），所以页面里内联的照片任何人都能通过链接访问。已经做了这些防护：
+
+- 页面 `<head>` 带 `noindex, nofollow, noarchive, nosnippet` —— 搜索引擎不收录
+- 根目录 `robots.txt` 对所有爬虫 `Disallow: /`
+- 照片在构建时重新编码，**EXIF（含拍摄地点）已丢弃**；`照片原图/` 从未提交（在 `.gitignore` 里）
+- 仓库简介里没有写名字
+
+但这些**挡不住知道链接的人**：GitHub Pages 没有密码保护，公开仓库也没有访问控制。
+
+### 想更稳妥
+
+1. **生日过完就下架**：仓库 Settings → Pages → 关掉（或删仓库），链接立刻 404
+2. 需要长期保留：仓库转 private（Pages 会跟着失效），本地文件照常可用
+3. 想要「有密码的链接」：得换 Vercel / Cloudflare Pages 这类支持访问控制的托管
