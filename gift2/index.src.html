@@ -27,6 +27,9 @@
   --cute-2:url("__CUTE_2__");
   --cute-3:url("__CUTE_3__");
   --cute-4:url("__CUTE_4__");
+  --cute-5:url("__CUTE_5__");
+  --cute-6:url("__CUTE_6__");
+  --cute-7:url("__CUTE_7__");
 }
 
 *,*::before,*::after{box-sizing:border-box}
@@ -181,6 +184,9 @@ main{position:relative;z-index:5;height:100%}
 .art-2{background-image:var(--cute-2);aspect-ratio:360/210}
 .art-3{background-image:var(--cute-3);aspect-ratio:360/220}
 .art-4{background-image:var(--cute-4);aspect-ratio:420/597}
+.art-5{background-image:var(--cute-5);aspect-ratio:271/264}
+.art-6{background-image:var(--cute-6);aspect-ratio:292/275}
+.art-7{background-image:var(--cute-7);aspect-ratio:284/302}
 .cute .art{
   filter:drop-shadow(0 10px 26px rgba(110,160,215,.30)) drop-shadow(0 2px 6px rgba(0,0,0,.42));
 }
@@ -239,6 +245,20 @@ body.on20 .cute.s2{opacity:1;transform:rotate(8deg) scale(1)}
   0%,100%{transform:rotate(0deg)}
   50%{transform:rotate(-5deg)}
 }
+/* 拍立得角上的卡通小狗 */
+.dgo{
+  position:absolute;width:38%;pointer-events:none;
+  filter:drop-shadow(0 8px 16px rgba(0,0,0,.45));
+  transform-origin:50% 92%;
+}
+.dgo.d1{right:-7%;bottom:2%;animation:hopLoop 3.5s ease-in-out .9s infinite}
+.dgo.d2{left:-8%;bottom:1%;animation:hopLoop 3.9s ease-in-out 1.7s infinite}
+.dgo.d3{right:-7%;bottom:4%;animation:hopLoop 3.2s ease-in-out 2.3s infinite}
+@media (max-width:819px){
+  .dgo{width:36%}
+  .dgo.d1{right:-16%;bottom:-4%}
+  .dgo.d2{left:-17%;bottom:-3%}
+}
 /* 拍立得角上那张小贴纸（贴在横的那张左下角，别挡住人） */
 .shot .sticker{
   position:absolute;left:-7%;bottom:2%;
@@ -257,7 +277,7 @@ body.on20 .cute.s2{opacity:1;transform:rotate(8deg) scale(1)}
 /* 开场再补两只，屏幕别太空 */
 .cute.p1{right:7%;top:12%;width:clamp(54px,6vw,84px);opacity:.9;transform:scaleX(-1)}
 .cute.p1 .art{animation-duration:3.1s;animation-delay:.9s}
-.cute.p2{left:6%;top:46%;width:clamp(44px,5vw,68px);opacity:.72}
+.cute.p2{left:26%;top:15%;width:clamp(44px,5vw,68px);opacity:.72}
 .cute.p2 .art{animation-duration:3.6s;animation-delay:1.6s}
 @media (max-width:819px){
   .cute.p1{right:5%;top:30%;bottom:auto;width:52px}
@@ -583,7 +603,7 @@ body.on20 #s2 .stage{transform:none}
   .fi,.words li,.sign,.acts{opacity:1!important;transform:none!important;filter:none!important}
   .enter::before,.enter::after,.orn{animation:none!important}
   /* 无限循环的装饰直接停掉：不然 .001s 的循环会变成频闪 */
-  .bl,.cute .art,.cake .flame,.shot,.shot .sticker,.head .headin{animation:none!important}
+  .bl,.cute .art,.cake .flame,.shot,.shot .sticker,.head .headin,.dgo{animation:none!important}
   .confetti{display:none!important}
 }
 @media (max-width:390px){
@@ -614,10 +634,10 @@ body.on20 #s2 .stage{transform:none}
 
 <!-- 两张照片 -->
 <div class="shots" id="shots" aria-hidden="true">
-  <figure class="shot a"><img src="__PHOTO_A__" alt=""></figure>
+  <figure class="shot a"><img src="__PHOTO_A__" alt=""><span class="dgo d1 art art-5"></span></figure>
   <figure class="shot b"><img src="__PHOTO_B__" alt=""><span class="sticker art art-3"></span></figure>
-  <figure class="shot c"><img src="__PHOTO_C__" alt=""></figure>
-  <figure class="shot d"><img src="__PHOTO_D__" alt=""></figure>
+  <figure class="shot c"><img src="__PHOTO_C__" alt=""><span class="dgo d2 art art-6"></span></figure>
+  <figure class="shot d"><img src="__PHOTO_D__" alt=""><span class="dgo d3 art art-7"></span></figure>
 </div>
 
 <main>

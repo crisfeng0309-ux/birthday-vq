@@ -27,6 +27,9 @@ ASSET_MAP = [
     ("__CUTE_2__", "cinnamo-2.png", "image/png"),   # 眯眼偷笑
     ("__CUTE_3__", "cinnamo-3.png", "image/png"),   # 招手（拍立得上的贴纸）
     ("__CUTE_4__", "head.png", "image/png"),        # 大头照贴纸
+    ("__CUTE_5__", "dog-1.png", "image/png"),       # 西高地
+    ("__CUTE_6__", "dog-2.png", "image/png"),       # 博美
+    ("__CUTE_7__", "dog-3.png", "image/png"),       # 哈士奇
 ]
 
 
