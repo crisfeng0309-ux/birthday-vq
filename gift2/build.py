@@ -30,6 +30,8 @@ ASSET_MAP = [
     ("__CUTE_5__", "dog-1.png", "image/png"),       # 西高地
     ("__CUTE_6__", "dog-2.png", "image/png"),       # 博美
     ("__CUTE_7__", "dog-3.png", "image/png"),       # 哈士奇
+    ("__CUTE_8__", "dog-4.png", "image/png"),       # 萨摩耶 1
+    ("__CUTE_9__", "dog-5.png", "image/png"),       # 萨摩耶 2
 ]
 
 
